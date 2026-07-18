@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
+import ftaLogo from "@/app/fonts/icons/FTAlogo.jpg";
 
 const navItems = [
   ["Home", "#home"],
@@ -36,9 +38,12 @@ export function AcademyHeader() {
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0e0d0c]/90 backdrop-blur-[10px]">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-6 py-3.5">
         <a className="flex items-center gap-3" href="#home" onClick={closeMenu}>
-          <span className="flex size-[46px] shrink-0 items-center justify-center rounded-full border-2 border-gold bg-[#141210] font-display text-sm font-bold text-gold">
-            FTA
-          </span>
+          <Image
+            alt="Future Talents Academy logo"
+            className="size-[46px] shrink-0 rounded-full object-cover"
+            priority
+            src={ftaLogo}
+          />
           <span className="font-display text-[15px] font-semibold uppercase leading-[1.15]">
             Future Talents
             <br />

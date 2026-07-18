@@ -1,4 +1,8 @@
 import { AcademyHeader } from "@/components/academy-header";
+import Image from "next/image";
+import ftaLogo from "@/app/fonts/icons/FTAlogo.jpg";
+import instagramLogo from "@/app/fonts/icons/instagram.png";
+import twitterLogo from "@/app/fonts/icons/twitter.png";
 
 const programs = [
   {
@@ -118,15 +122,15 @@ function SectionLabel({
 }
 
 function Brand({ compact = false }: { compact?: boolean }) {
-  const size = compact ? "size-[42px] text-[13px]" : "size-[46px] text-sm";
+  const size = compact ? "size-[42px]" : "size-[46px]";
 
   return (
     <div className="flex items-center gap-3">
-      <span
-        className={`${size} flex shrink-0 items-center justify-center rounded-full border-2 border-gold font-display font-bold text-gold`}
-      >
-        FTA
-      </span>
+      <Image
+        alt="Future Talents Academy logo"
+        className={`${size} shrink-0 rounded-full object-cover`}
+        src={ftaLogo}
+      />
       <span className="font-display text-sm font-semibold uppercase leading-[1.15]">
         Future Talents
         <br />
@@ -140,7 +144,7 @@ export default function Home() {
   const tickerLoop = [...tickerItems, ...tickerItems];
 
   return (
-    <main className="overflow-x-hidden bg-[#0e0d0c] text-[#f7f5f0]">
+    <main className="relative min-h-screen bg-[#0e0d0c] text-[#f7f5f0]">
       <AcademyHeader />
 
       <section
@@ -412,13 +416,13 @@ export default function Home() {
           </p>
           <div className="mt-1.5 flex flex-wrap justify-center gap-3.5">
             <a
-              className="button button-cta bg-[#161310] text-[#f7f5f0]"
+              className="button button-cta bg-[#000000] !text-[#f7f5f0] hover:bg-[#25201a] "
               href="tel:+971551416261"
             >
               Book a Trial
             </a>
             <a
-              className="button button-cta border-[1.5px] border-[#161310]/40 bg-transparent text-[#161310] hover:border-[#161310]"
+              className="button button-cta border-[1.5px] border-[#161310]/40 bg-transparent text-[#141311] hover:border-[#161310]"
               href="https://instagram.com/futuretalents.academy"
               rel="noopener noreferrer"
               target="_blank"
@@ -445,10 +449,22 @@ export default function Home() {
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                IG
+                <Image
+                  alt=""
+                  className="size-5 object-contain"
+                  src={instagramLogo}
+                />
               </a>
-              <a aria-label="Future Talents Academy on TikTok" className="social-link" href="#home">
-                TT
+              <a
+                aria-label="Future Talents Academy on Twitter"
+                className="social-link"
+                href="#home"
+              >
+                <Image
+                  alt=""
+                  className="size-5 object-contain"
+                  src={twitterLogo}
+                />
               </a>
             </div>
           </div>
