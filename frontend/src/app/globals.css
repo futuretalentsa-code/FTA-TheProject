@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0e0d0c;
+  --foreground: #f7f5f0;
+  --gold: #cda45a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-manrope);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-display {
+  font-family: var(--font-oswald), sans-serif;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  border-radius: 999px;
+  padding: 11px 22px;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    filter 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.button-gold {
+  background: var(--gold);
+  color: #161310;
+}
+
+.button-gold:hover {
+  filter: brightness(1.08);
+}
+
+.button-large {
+  min-height: 52px;
+  padding: 16px 30px;
+  font-size: 14px;
+}
+
+.button-cta {
+  min-height: 54px;
+  padding: 17px 32px;
+  font-size: 14px;
+}
+
+.button-mobile {
+  min-height: 52px;
+  padding: 16px;
+  font-size: 15px;
+}
+
+.button-outline {
+  border: 1.5px solid rgb(247 245 240 / 50%);
+  background: transparent;
+  color: #f7f5f0;
+  padding: 16px 30px;
+  font-size: 14px;
+}
+
+.button-outline:hover {
+  border-color: #f7f5f0;
+  background: rgb(247 245 240 / 8%);
+}
+
+.hero-stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    #141210 0,
+    #141210 14px,
+    #1a1815 14px,
+    #1a1815 28px
+  );
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgb(14 13 12 / 15%) 0%,
+    rgb(14 13 12 / 35%) 45%,
+    rgb(14 13 12 / 92%) 100%
+  );
+}
+
+.placeholder-dark {
+  background: repeating-linear-gradient(
+    45deg,
+    #1c1a17 0,
+    #1c1a17 12px,
+    #211e19 12px,
+    #211e19 24px
+  );
+}
+
+.placeholder-light {
+  background: repeating-linear-gradient(
+    45deg,
+    #e7e0d0 0,
+    #e7e0d0 12px,
+    #dfd6c1 12px,
+    #dfd6c1 24px
+  );
+}
+
+.social-link {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(247 245 240 / 20%);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color 160ms ease;
+}
+
+.social-link:hover {
+  border-color: var(--gold);
+}
+
+.program-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.coach-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.gallery-grid {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.testimonial-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.ticker-track {
+  animation: fta-marquee 26s linear infinite;
+}
+
+@keyframes fta-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ticker-track {
+    animation-play-state: paused;
+  }
+}

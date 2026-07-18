@@ -1,0 +1,22 @@
+.DS_Store
+
+# Dependencies and Next.js build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Environment files and local deployment state
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Logs and TypeScript cache
+*.log
+*.tsbuildinfo
+
+# Private key material
+*.pem
+
