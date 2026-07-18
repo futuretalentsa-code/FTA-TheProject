@@ -1,8 +1,8 @@
 import { AcademyHeader } from "@/components/academy-header";
 import Image from "next/image";
-import ftaLogo from "@/app/fonts/icons/FTAlogo.jpg";
-import instagramLogo from "@/app/fonts/icons/instagram.png";
-import twitterLogo from "@/app/fonts/icons/twitter.png";
+import ftaLogo from "@/assets/icons/FTAlogo.jpg";
+import instagramLogo from "@/assets/icons/instagram.png";
+import twitterLogo from "@/assets/icons/twitter.png";
 
 const programs = [
   {
@@ -88,14 +88,12 @@ function MediaPlaceholder({
 }) {
   return (
     <div
-      className={`${
-        variant === "light" ? "placeholder-light" : "placeholder-dark"
-      } flex items-center justify-center text-center ${className}`}
+      className={`${variant === "light" ? "placeholder-light" : "placeholder-dark"
+        } flex items-center justify-center text-center ${className}`}
     >
       <span
-        className={`px-4 font-mono text-[11px] leading-5 ${
-          variant === "light" ? "text-[#8a7f66]" : "text-white/35"
-        }`}
+        className={`px-4 font-mono text-[11px] leading-5 ${variant === "light" ? "text-[#8a7f66]" : "text-white/35"
+          }`}
       >
         {children}
       </span>
@@ -112,9 +110,8 @@ function SectionLabel({
 }) {
   return (
     <div
-      className={`font-display text-[13px] font-medium uppercase ${
-        light ? "text-[#a3812f]" : "text-gold"
-      }`}
+      className={`font-display text-[13px] font-medium uppercase ${light ? "text-[#a3812f]" : "text-gold"
+        }`}
     >
       {children}
     </div>

@@ -4,13 +4,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A website for a real football academy client, built by two developers against a hard deadline of **2026-08-04** (kickoff 2026-07-16). Mohamed leads backend/full-stack; a teammate leads frontend/design. A static HTML/CSS prototype exists and the client approved its direction — this project turns it into a working application. The client has real content ready (logo, coach photos and bios, program info, sponsor logos), so avoid building around placeholder assumptions.
+A website for **Future Talents Academy** — a real football academy in Damac Hills, Dubai, coaching players aged 4–18 — built by two developers against a hard deadline of **2026-08-04** (kickoff 2026-07-16). Mohamed leads backend/full-stack; a teammate leads frontend/design. A static HTML/CSS prototype existed and the client approved its direction; this project turns it into a working application. The client has real content ready (logo, coach photos and bios, program info, sponsor logos), so avoid building around placeholder assumptions — the placeholders currently in the code are stand-ins for assets the client is delivering.
 
-This repo (`FTA-TheProject/`) is the **execution room** — all code and build output lives here. Planning and reference material live in a **sibling folder, `../FTA-Docs/`**, which is not part of this repo. Do not write code into `../FTA-Docs/`.
-
-**`../FTA-Docs/source.md` is the authoritative brief** — scope, client decisions, open questions, team split, risks. Read it before planning any work, and update it there when decisions change. This file covers how to work in the code; `source.md` covers what is being built and why.
+This repo (`FTA-TheProject/`) is the **execution room** — all code and build output lives here. Broad planning and reference material live in a **sibling folder, `../FTA-Docs/`**, which is not part of this repo. Do not write code into `../FTA-Docs/`.
 
 Scope: public pages (Home, About, Contact, Programs, Coaches, Sponsors), a registration/enrollment form, an admin dashboard for managing Programs/Coaches/Sponsors/Registrations, and online payments. English only — no i18n or RTL.
+
+## Planning & design docs — read before building
+
+Three levels of authority, most-specific-wins:
+
+- **`../FTA-Docs/source.md`** — the overall brief: full scope, stack rationale, team split, risks, deployment. Read it before planning any work. It is *broader but older* than the two docs below, and some of its "open questions" are now answered here — trust the code and the in-repo docs over it, and update it there when decisions change.
+- **`PRODUCT.md`** (in this repo) — the product spec for the **admin dashboard**: who the users are, what it's for, its brand register. Authoritative for dashboard product decisions.
+- **`DESIGN.md`** (in this repo) — the design system for the **admin dashboard**: palette, type, elevation, and per-component rules, all derived from the public site's tokens. Its YAML frontmatter holds the canonical tokens. Follow it when building any dashboard UI.
+
+`.impeccable/` holds machine-generated design-system artifacts (`design.json` is the token/component export behind `DESIGN.md`; `live/config.json` points the tooling at `frontend/src/app/layout.tsx`). Treat these as generated — don't hand-edit them.
 
 ## Commands
 
@@ -18,7 +26,7 @@ All work happens in `frontend/`; there is no root-level package.json.
 
 ```bash
 cd frontend
-npm run dev     # Turbopack dev server on http://localhost:3000
+npm run dev     # dev server on http://localhost:3000 (Next 16 uses Turbopack by default)
 npm run build   # production build
 npm run start   # serve the production build
 npm run lint    # eslint (flat config: eslint-config-next core-web-vitals + typescript)
@@ -37,11 +45,28 @@ No test framework is installed, so there is no test suite or single-test command
 Two consequences of that history are easy to trip over:
 
 - **`backend/` is an empty leftover** from the abandoned Vite+Express plan. Do not populate it. Do not add an Express API without the user explicitly reopening the stack decision.
-- **The setup guides in `../FTA-Docs/docs/setup-guides/` are mostly historical.** Only `source/nextjs-stack-installation.txt` matches the live stack. The rest (`00-start-here.txt`, `03-express-backend.txt`, `04-react-vite-frontend.txt`, their PDFs, and that folder's `README.md`) describe the abandoned MERN path and will actively contradict this file. The `pdf/` copies are generated from `source/*.txt` — edit the text sources, never the PDFs.
+- **The setup guides in `../FTA-Docs/docs/setup-guides/` are mostly historical.** Only `source/nextjs-stack-installation.txt` matches the live stack. The rest describe the abandoned MERN path and will actively contradict this file. The `pdf/` copies are generated from `source/*.txt` — edit the text sources, never the PDFs.
 
-Current shape: App Router with `src/`, `@/*` aliased to `./src/*`, Tailwind CSS v4 (via `@import "tailwindcss"` in `src/app/globals.css` and `postcss.config.mjs` — there is no `tailwind.config`), Geist fonts as CSS variables in `src/app/layout.tsx`. Everything under `src/app/` is still stock create-next-app output.
+Current shape: App Router with `src/`, `@/*` aliased to `./src/*`, Tailwind CSS v4 (via `@import "tailwindcss"` in `src/app/globals.css` and `postcss.config.mjs` — there is no `tailwind.config`). `next.config.ts` pins the Turbopack root to `frontend/`.
 
-Planned per `source.md`: MongoDB Atlas (free M0) + Mongoose, JWT + bcrypt with roles (admin / parent), Cloudinary for media uploads.
+Planned per `source.md`: MongoDB Atlas (free M0) + Mongoose, JWT + bcrypt with roles, Cloudinary for media uploads.
+
+## Current state of the code
+
+**The public marketing homepage is built; nothing server-side exists yet.** No API routes, no Mongoose, no auth — the app is presentation-only so far.
+
+- **`src/app/page.tsx`** — the whole public site as one long single-page layout: hero, marquee ticker, About, Programs, Coaches, Facilities, Gallery, testimonials, contact CTA, footer. Navigation is in-page anchors (`#home`, `#about`, …), not separate routes. Real academy content is inline (programs, contact details, Dubai venue); coach names, gallery images, testimonials, and section photos are placeholders (`MediaPlaceholder`, bracketed `[ … ]` copy) awaiting client assets.
+- **`src/components/academy-header.tsx`** — the sticky header, a `"use client"` component (mobile menu state, Escape-to-close, scroll lock). Shared components live under `src/components/`.
+- **Fonts:** local **Manrope** (body/data) and **Oswald** (display, via the `.font-display` class) woff2 files in `src/app/fonts/`, wired as CSS variables in `src/app/layout.tsx`. **Not Geist.**
+- **`src/app/globals.css`** — Tailwind v4 plus the site's design tokens: charcoal background `#0e0d0c`, cream foreground `#f7f5f0`, gold accent `#cda45a`, exposed to Tailwind via `@theme inline`. Also holds hand-written utility/component classes (`.button*`, `.hero-*`, `.placeholder-*`, `.social-link`, the marquee `.ticker-track`, grid helpers). The dashboard's design tokens in `DESIGN.md` are derived from these exact hex values — keep them in sync.
+
+## Admin dashboard — the current work
+
+The active branch is `feature/admin-dashboard`. The dashboard is **fully spec'd but not yet built in code** — see `PRODUCT.md` and `DESIGN.md`. Key product decisions already locked (these supersede the matching "open questions" in `source.md`):
+
+- **Exactly two users**, both with identical complete access: the academy owner and the head coach. "Position" is a label for identification only — never a permission tier. No third-party staff access.
+- **No parent/player-facing surface and no parent accounts in this version** — the dashboard is a private operational workspace, not a second marketing site.
+- It borrows the public site's identity (gold/charcoal/cream, Oswald+Manrope) but in a quiet, dense, work-first register: light workspace canvas, dark sidebar, gold reserved for focus/active-nav/primary-action only, status communicated by color **and** text.
 
 ## Database (planned, not yet installed)
 
@@ -54,15 +79,14 @@ Mongoose is not in `package.json` yet. When adding it, `../FTA-Docs/docs/setup-g
 
 Draft models: `Program`, `Coach`, `Sponsor`, `Registration`, `Payment`, `User`. Treat them as provisional — several depend on unanswered client questions (see below).
 
-## Open client questions that block real work
+## Open client questions that still block real work
 
-`source.md` tracks six unresolved questions. These are not polish; they change the data model and auth scope, so flag them rather than guessing an answer into the schema:
+Two of `source.md`'s original six are resolved (above: no parent accounts, two equal admins). These remain open and change the data model or auth scope, so flag them rather than guessing an answer into the schema:
 
 - The client's "bank link" for payments — provider unknown, and whether it supports webhooks/API confirmation or is a static link needing manual admin reconciliation. **Treat payment integration as provisional.**
-- Whether parents need real accounts (login + dashboard) or a one-time enrollment form suffices — this decides whether the `User` parent role and auth exist at all.
 - Registration form fields (DOB, medical info, emergency contact, consent).
-- Whether admin access is client-only or staff too, and whether roles are restricted.
 - Whether Hostinger's plan supports Node.js — see Deployment.
+- Rough counts of programs/coaches/sponsors at launch (affects whether lists need pagination/search).
 
 ## Deployment
 
@@ -70,4 +94,4 @@ The client owns a domain on Hostinger. Because the app is full-stack Next.js, it
 
 ## Repository state
 
-Git is initialized inside `frontend/` only (one commit, `Initial commit from Create Next App`); the project root is not a repository, so `source.md`, `CLAUDE.md`, and `docs/` are untracked. The installation guide expects `git init` at the root with a root `.gitignore` covering `.DS_Store`, `node_modules/`, `.next/`, `.env*.local`, and `*.log`. Resolving this needs the user's call — it means dealing with the nested repo in `frontend/`.
+One git repository, rooted at `FTA-TheProject/`, tracking the whole project — `frontend/`, the empty `backend/`, and the root docs (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.impeccable/`). The earlier nested repo inside `frontend/` has been resolved; there is no `frontend/.git`. The root `.gitignore` covers `.DS_Store`, `node_modules/`, build output, `.env*`, logs, and key material. Branches: `main` and the active `feature/admin-dashboard`.

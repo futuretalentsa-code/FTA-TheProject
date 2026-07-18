@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import ftaLogo from "@/app/fonts/icons/FTAlogo.jpg";
+import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 
 const navItems = [
   ["Home", "#home"],
