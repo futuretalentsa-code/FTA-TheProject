@@ -1,8 +1,11 @@
 import { AcademyHeader } from "@/components/academy-header";
 import Image from "next/image";
-import ftaLogo from "@/app/fonts/icons/FTAlogo.jpg";
-import instagramLogo from "@/app/fonts/icons/instagram.png";
-import twitterLogo from "@/app/fonts/icons/twitter.png";
+import Link from "next/link";
+import ftaLogo from "@/assets/icons/FTAlogo.jpg";
+import instagramLogo from "@/assets/icons/instagram.png";
+import twitterLogo from "@/assets/icons/twitter.png";
+import { SponsorsStrip } from "@/components/sponsors-strip";
+import { StaffCard, type StaffMember } from "@/components/staff-card";
 
 const programs = [
   {
@@ -27,12 +30,68 @@ const programs = [
   },
 ] as const;
 
-const coaches = [
-  { name: "[Coach name]", role: "[Role — e.g. Head Coach]" },
-  { name: "[Coach name]", role: "[Role — e.g. Foundation Lead]" },
-  { name: "[Coach name]", role: "[Role — e.g. Goalkeeping Coach]" },
-  { name: "[Coach name]", role: "[Role — e.g. Fitness Coach]" },
-] as const;
+const staffData = {
+  leadership: [
+    {
+      name: "[Founder Name]",
+      role: "Founder & CEO",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Guides the academy's vision, culture, and long-term mission to create meaningful football pathways for young players in Dubai.",
+    },
+  ],
+  technical: [
+    {
+      name: "[Head Coach Name]",
+      role: "Head Coach",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Leads the academy's coaching methodology and ensures every age group follows a clear, progressive development pathway.",
+    },
+    {
+      name: "[Coach Name]",
+      role: "Senior Coach",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Builds technically confident players through purposeful sessions focused on decision-making, movement, and game understanding.",
+    },
+    {
+      name: "[Coach Name]",
+      role: "Foundation Coach",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Creates an energetic learning environment that develops strong fundamentals, confidence, and a lasting love of football.",
+    },
+    {
+      name: "[Coach Name]",
+      role: "Goalkeeping Coach",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Provides specialist training in positioning, handling, distribution, communication, and match-ready decision-making.",
+    },
+  ],
+  specialists: [
+    {
+      name: "[Specialist Name]",
+      role: "Baby Group Specialist",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Introduces our youngest players to movement and the ball through welcoming, age-appropriate sessions built around play.",
+    },
+    {
+      name: "[Staff Name]",
+      role: "Media Manager",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Captures academy life and shares the stories, milestones, and matchday moments that connect our football community.",
+    },
+    {
+      name: "[Staff Name]",
+      role: "Admin Assistant",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Supports players and families with registrations, schedules, communications, and the details that keep the academy moving.",
+    },
+    {
+      name: "[Staff Name]",
+      role: "Operations Coordinator",
+      imageUrl: "/images/coaches/coach-placeholder.svg",
+      bio: "Coordinates training logistics, matchday requirements, and academy operations across every program and age group.",
+    },
+  ],
+} satisfies Record<"leadership" | "technical" | "specialists", StaffMember[]>;
 
 const gallery = [
   "Portraits",
@@ -88,14 +147,12 @@ function MediaPlaceholder({
 }) {
   return (
     <div
-      className={`${
-        variant === "light" ? "placeholder-light" : "placeholder-dark"
-      } flex items-center justify-center text-center ${className}`}
+      className={`${variant === "light" ? "placeholder-light" : "placeholder-dark"
+        } flex items-center justify-center text-center ${className}`}
     >
       <span
-        className={`px-4 font-mono text-[11px] leading-5 ${
-          variant === "light" ? "text-[#8a7f66]" : "text-white/35"
-        }`}
+        className={`px-4 font-mono text-[11px] leading-5 ${variant === "light" ? "text-[#8a7f66]" : "text-white/35"
+          }`}
       >
         {children}
       </span>
@@ -112,9 +169,8 @@ function SectionLabel({
 }) {
   return (
     <div
-      className={`font-display text-[13px] font-medium uppercase ${
-        light ? "text-[#a3812f]" : "text-gold"
-      }`}
+      className={`font-display text-[13px] font-medium uppercase ${light ? "text-[#a3812f]" : "text-gold"
+        }`}
     >
       {children}
     </div>
@@ -170,9 +226,12 @@ export default function Home() {
             than the scoreline.
           </p>
           <div className="mt-2 flex flex-wrap gap-3.5">
-            <a className="button button-gold button-large" href="#contact">
+            <Link
+              className="button button-gold button-large"
+              href="/book-trial"
+            >
               Book a Trial
-            </a>
+            </Link>
             <a className="button button-large button-outline" href="#programs">
               View Programs
             </a>
@@ -284,28 +343,65 @@ export default function Home() {
         className="scroll-mt-[74px] bg-[#141210] px-6 py-[100px]"
       >
         <div className="mx-auto max-w-[1320px]">
-          <div className="mb-[52px] flex flex-col gap-3.5">
+          <div className="mb-16 flex flex-col gap-3.5">
             <SectionLabel>Our Coaches</SectionLabel>
             <h2 className="max-w-[20ch] font-display text-[clamp(30px,4vw,46px)] font-bold uppercase">
               Certified staff who care about every player
             </h2>
+            <p className="max-w-[56ch] text-[14.5px] leading-[1.7] text-white/55">
+              Meet the leadership, technical team, and specialist staff working
+              together to create an outstanding academy experience.
+            </p>
           </div>
-          <div className="coach-grid grid gap-6">
-            {coaches.map((coach, index) => (
-              <article className="flex flex-col gap-3.5" key={index}>
-                <MediaPlaceholder className="aspect-square rounded-[14px]">
-                  [ coach headshot ]
-                </MediaPlaceholder>
-                <div>
-                  <h3 className="font-display text-[17px] font-semibold uppercase">
-                    {coach.name}
-                  </h3>
-                  <p className="mt-0.5 text-[13.5px] text-white/55">
-                    {coach.role}
-                  </p>
-                </div>
-              </article>
-            ))}
+
+          <div>
+            <div className="mb-7 flex items-center gap-4">
+              <h3 className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
+                Leadership
+              </h3>
+              <span className="h-px w-full bg-gradient-to-r from-gold/35 to-transparent" />
+            </div>
+            <div className="mx-auto max-w-[620px]">
+              {staffData.leadership.map((member) => (
+                <StaffCard
+                  key={member.role}
+                  member={member}
+                  variant="featured"
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-20">
+            <div className="mb-7 flex items-center gap-4">
+              <h3 className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
+                Technical Staff
+              </h3>
+              <span className="h-px w-full bg-gradient-to-r from-gold/35 to-transparent" />
+            </div>
+            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+              {staffData.technical.map((member) => (
+                <StaffCard key={member.role} member={member} />
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-20">
+            <div className="mb-7 flex items-center gap-4">
+              <h3 className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
+                Specialists &amp; Support
+              </h3>
+              <span className="h-px w-full bg-gradient-to-r from-gold/35 to-transparent" />
+            </div>
+            <div className="grid gap-6 lg:grid-cols-2">
+              {staffData.specialists.map((member) => (
+                <StaffCard
+                  key={member.role}
+                  member={member}
+                  variant="support"
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -373,6 +469,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section
+        id="partners"
+        className="scroll-mt-[74px] border-y border-white/[0.08] bg-black px-6 py-[88px]"
+      >
+        <div className="mx-auto max-w-[1320px]">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+            <div className="flex flex-col gap-3.5">
+              <SectionLabel>Our Sponsors</SectionLabel>
+              <h2 className="font-display text-[clamp(30px,4vw,46px)] font-bold uppercase">
+                Partners in our mission
+              </h2>
+            </div>
+            <Link
+              className="text-sm font-bold text-gold transition-colors hover:text-[#e0b563]"
+              href="/partners"
+            >
+              Meet our ambassadors →
+            </Link>
+          </div>
+          <SponsorsStrip />
+        </div>
+      </section>
+
       <section className="bg-[#f4efe4] px-6 py-[100px] text-[#181511]">
         <div className="mx-auto max-w-[1320px]">
           <div className="mx-auto mb-[52px] flex max-w-[46ch] flex-col items-center gap-3.5 text-center">
@@ -415,12 +534,12 @@ export default function Home() {
             Future Talents Academy.
           </p>
           <div className="mt-1.5 flex flex-wrap justify-center gap-3.5">
-            <a
+            <Link
               className="button button-cta bg-[#000000] !text-[#f7f5f0] hover:bg-[#25201a] "
-              href="tel:+971551416261"
+              href="/book-trial"
             >
               Book a Trial
-            </a>
+            </Link>
             <a
               className="button button-cta border-[1.5px] border-[#161310]/40 bg-transparent text-[#141311] hover:border-[#161310]"
               href="https://instagram.com/futuretalents.academy"
@@ -475,13 +594,14 @@ export default function Home() {
               ["Coaches", "#coaches"],
               ["Facilities", "#facilities"],
               ["Gallery", "#gallery"],
+              ["Partners", "/partners"],
             ]}
           />
           <FooterLinks
             heading="Academy"
             links={[
               ["About Us", "#about"],
-              ["Book a Trial", "#contact"],
+              ["Book a Trial", "/book-trial"],
               ["Contact", "#contact"],
             ]}
           />

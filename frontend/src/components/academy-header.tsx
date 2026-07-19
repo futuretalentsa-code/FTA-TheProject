@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import ftaLogo from "@/app/fonts/icons/FTAlogo.jpg";
+import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 
 const navItems = [
-  ["Home", "#home"],
-  ["About", "#about"],
-  ["Programs", "#programs"],
-  ["Coaches", "#coaches"],
-  ["Facilities", "#facilities"],
-  ["Gallery", "#gallery"],
+  ["Home", "/#home"],
+  ["About", "/#about"],
+  ["Programs", "/#programs"],
+  ["Coaches", "/#coaches"],
+  ["Facilities", "/#facilities"],
+  ["Gallery", "/#gallery"],
+  ["Partners", "/partners"],
 ] as const;
 
 export function AcademyHeader() {
@@ -37,7 +39,7 @@ export function AcademyHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#0e0d0c]/90 backdrop-blur-[10px]">
       <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4 px-6 py-3.5">
-        <a className="flex items-center gap-3" href="#home" onClick={closeMenu}>
+        <Link className="flex items-center gap-3" href="/" onClick={closeMenu}>
           <Image
             alt="Future Talents Academy logo"
             className="size-[46px] shrink-0 rounded-full object-cover"
@@ -49,7 +51,7 @@ export function AcademyHeader() {
             <br />
             <span className="text-[11px] text-gold">Academy</span>
           </span>
-        </a>
+        </Link>
 
         <nav
           aria-label="Primary navigation"
@@ -57,7 +59,7 @@ export function AcademyHeader() {
         >
           {navItems.map(([label, href]) => (
             <a
-              className="text-[13px] font-semibold uppercase text-white/80 transition-colors hover:text-gold"
+              className="relative py-2 text-[13px] font-semibold uppercase text-white/80 transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-200 hover:text-gold hover:after:scale-x-100"
               href={href}
               key={label}
             >
@@ -66,9 +68,12 @@ export function AcademyHeader() {
           ))}
         </nav>
 
-        <a className="button button-gold hidden min-[880px]:inline-flex" href="#contact">
+        <Link
+          className="button button-gold hidden min-[880px]:inline-flex"
+          href="/book-trial"
+        >
           Book a Trial
-        </a>
+        </Link>
 
         <button
           aria-controls="mobile-navigation"
@@ -104,7 +109,7 @@ export function AcademyHeader() {
         >
           {navItems.map(([label, href]) => (
             <a
-              className="border-b border-white/[0.08] px-1 py-4 font-display text-[26px] font-semibold uppercase"
+              className="border-b border-white/[0.08] px-1 py-4 font-display text-[26px] font-semibold uppercase transition-[color,background-color,transform,padding] duration-200 hover:translate-x-1 hover:bg-gold/[0.06] hover:pl-3 hover:text-gold"
               href={href}
               key={label}
               onClick={closeMenu}
@@ -112,13 +117,13 @@ export function AcademyHeader() {
               {label}
             </a>
           ))}
-          <a
+          <Link
             className="button button-gold button-mobile mt-5 justify-center"
-            href="#contact"
+            href="/book-trial"
             onClick={closeMenu}
           >
             Book a Trial
-          </a>
+          </Link>
           <div className="mt-auto pt-6 text-[13px] text-white/55">
             Damac Hills, Dubai, UAE · +971 55 141 6261
           </div>
