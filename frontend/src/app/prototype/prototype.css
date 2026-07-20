@@ -1,0 +1,442 @@
+/* ==========================================================================
+   FTA prototype — scoped design system.
+   Every selector is nested under [data-proto] so nothing here can reach the
+   live site, which shares the same global stylesheet.
+   ========================================================================== */
+
+[data-proto] {
+  /* Ink ramp — deeper than the live site so photography reads as the light source */
+  --p-ink: #0a0908;
+  --p-ink-raised: #121110;
+  --p-ink-edge: #1c1a17;
+
+  --p-cream: #f7f5f0;
+  --p-cream-70: rgb(247 245 240 / 72%);
+  --p-cream-50: rgb(247 245 240 / 58%);
+  --p-hairline: rgb(247 245 240 / 14%);
+
+  --p-gold: #cda45a;
+  --p-gold-bright: #e3bd76;
+  --p-gold-dim: rgb(205 164 90 / 34%);
+  --p-on-gold: #12100c;
+
+  /* Modular scale, ~1.3 ratio. Display ceiling stays at 6rem.
+     Min is tuned so the longest hero line ("Build your future.") clears a
+     360px viewport without overflowing — the viewport is part of the design. */
+  --p-display: clamp(2.3rem, 8.6vw, 6rem);
+  --p-h2: clamp(2rem, 5.2vw, 3.6rem);
+  --p-h3: clamp(1.15rem, 1.6vw, 1.4rem);
+  --p-body: clamp(1rem, 0.95vw, 1.125rem);
+  --p-meta: clamp(0.7rem, 0.78vw, 0.8rem);
+
+  /* Rhythm — deliberately two different section rates, not one uniform pad */
+  --p-bay: clamp(5.5rem, 11vw, 10rem);
+  --p-bay-tight: clamp(3.5rem, 6vw, 5.5rem);
+  --p-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --p-max: 1400px;
+
+  /* Semantic z-scale — no arbitrary 9999 */
+  --z-base: 0;
+  --z-media-overlay: 10;
+  --z-sticky: 20;
+  --z-nav-panel: 30;
+
+  --p-ease: cubic-bezier(0.16, 1, 0.3, 1); /* ease-out-expo */
+
+  background: var(--p-ink);
+  color: var(--p-cream);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+[data-proto] ::selection {
+  background: var(--p-gold);
+  color: var(--p-on-gold);
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+
+[data-proto] .p-display,
+[data-proto] .p-h2,
+[data-proto] .p-h3 {
+  font-family: var(--font-oswald), "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[data-proto] .p-display {
+  font-size: var(--p-display);
+  line-height: 0.86;
+  letter-spacing: -0.03em; /* floor is -0.04em; this stays clear of collisions */
+}
+
+[data-proto] .p-h2 {
+  font-size: var(--p-h2);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+
+[data-proto] .p-h3 {
+  font-size: var(--p-h3);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+[data-proto] .p-body {
+  font-size: var(--p-body);
+  line-height: 1.72; /* light-on-dark gets the extra leading */
+  color: var(--p-cream-70);
+  max-width: 68ch; /* inside the 65-75ch band */
+  text-wrap: pretty;
+}
+
+/* The one meta voice: wide-tracked small caps, tabular figures for real data.
+   Used for coordinates, ages and counts — never as a decorative section eyebrow. */
+[data-proto] .p-meta {
+  font-size: var(--p-meta);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--p-cream-50);
+}
+
+/* Squad-number numerals — the brand's signature display device */
+[data-proto] .p-numeral {
+  font-family: var(--font-oswald), "Arial Narrow", sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   Rules — the section-divider system that replaces the uppercase eyebrow
+   -------------------------------------------------------------------------- */
+
+[data-proto] .p-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+[data-proto] .p-rule::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  background: var(--p-gold);
+}
+
+[data-proto] .p-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--p-gold-dim),
+    rgb(247 245 240 / 6%) 60%,
+    transparent
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+[data-proto] .p-btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--p-cream);
+  --btn-line: rgb(247 245 240 / 32%);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 54px;
+  padding: 0 1.9rem;
+  border: 1px solid var(--btn-line);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color 420ms var(--p-ease),
+    border-color 420ms var(--p-ease);
+}
+
+/* Wipe fill — the hover reads as a stadium light sweeping across, not a tint */
+[data-proto] .p-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--p-gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--p-ease);
+}
+
+[data-proto] .p-btn:hover::before,
+[data-proto] .p-btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+[data-proto] .p-btn:hover,
+[data-proto] .p-btn:focus-visible {
+  color: var(--p-on-gold);
+  border-color: var(--p-gold);
+}
+
+[data-proto] .p-btn-primary {
+  --btn-bg: var(--p-gold);
+  --btn-fg: var(--p-on-gold);
+  --btn-line: var(--p-gold);
+}
+
+[data-proto] .p-btn-primary::before {
+  background: var(--p-cream);
+}
+
+[data-proto] .p-btn-primary:hover,
+[data-proto] .p-btn-primary:focus-visible {
+  color: var(--p-on-gold);
+  border-color: var(--p-cream);
+}
+
+/* On the gold CTA band the polarity inverts */
+[data-proto] .p-btn-on-gold {
+  --btn-bg: var(--p-on-gold);
+  --btn-fg: var(--p-cream);
+  --btn-line: var(--p-on-gold);
+}
+
+[data-proto] .p-btn-on-gold::before {
+  background: var(--p-cream);
+}
+
+[data-proto] .p-btn-on-gold:hover,
+[data-proto] .p-btn-on-gold:focus-visible {
+  color: var(--p-on-gold);
+  border-color: var(--p-cream);
+}
+
+[data-proto] .p-btn-ghost-dark {
+  --btn-fg: var(--p-on-gold);
+  --btn-line: rgb(18 16 12 / 38%);
+}
+
+[data-proto] .p-btn-ghost-dark::before {
+  background: var(--p-on-gold);
+}
+
+[data-proto] .p-btn-ghost-dark:hover,
+[data-proto] .p-btn-ghost-dark:focus-visible {
+  color: var(--p-gold);
+  border-color: var(--p-on-gold);
+}
+
+/* Text link with a rule that draws in from the left */
+[data-proto] .p-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--p-gold);
+  padding-bottom: 0.4rem;
+  background-image: linear-gradient(var(--p-gold), var(--p-gold));
+  background-size: 0% 1px;
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  transition: background-size 480ms var(--p-ease);
+}
+
+[data-proto] .p-link:hover,
+[data-proto] .p-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+[data-proto] .p-link .p-arrow {
+  transition: transform 480ms var(--p-ease);
+}
+
+[data-proto] .p-link:hover .p-arrow {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   Focus — one visible treatment everywhere
+   -------------------------------------------------------------------------- */
+
+[data-proto] :focus-visible {
+  outline: 2px solid var(--p-gold);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   Media
+   -------------------------------------------------------------------------- */
+
+[data-proto] .p-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--p-ink-edge);
+}
+
+[data-proto] .p-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Photography sits slightly desaturated and cooled so gold stays the only
+   saturated thing on the page. Hover restores it. */
+[data-proto] .p-media-tone img {
+  filter: saturate(0.72) contrast(1.06) brightness(0.9);
+  transition:
+    filter 700ms var(--p-ease),
+    transform 900ms var(--p-ease);
+}
+
+[data-proto] .p-media-hover:hover .p-media-tone img,
+[data-proto] .p-media-hover:focus-within .p-media-tone img {
+  filter: saturate(1) contrast(1.02) brightness(1);
+  transform: scale(1.04);
+}
+
+[data-proto] .p-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-media-overlay);
+  pointer-events: none;
+}
+
+[data-proto] .p-scrim-hero {
+  background:
+    linear-gradient(
+      180deg,
+      rgb(10 9 8 / 72%) 0%,
+      rgb(10 9 8 / 22%) 32%,
+      rgb(10 9 8 / 78%) 76%,
+      var(--p-ink) 100%
+    ),
+    radial-gradient(
+      120% 80% at 50% 0%,
+      transparent 40%,
+      rgb(10 9 8 / 55%) 100%
+    );
+}
+
+[data-proto] .p-scrim-card {
+  background: linear-gradient(
+    180deg,
+    rgb(10 9 8 / 8%) 0%,
+    rgb(10 9 8 / 45%) 55%,
+    rgb(10 9 8 / 92%) 100%
+  );
+}
+
+[data-proto] .p-scrim-band {
+  background: linear-gradient(
+    100deg,
+    rgb(10 9 8 / 92%) 0%,
+    rgb(10 9 8 / 70%) 45%,
+    rgb(10 9 8 / 30%) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Ticker
+   -------------------------------------------------------------------------- */
+
+[data-proto] .p-ticker {
+  display: flex;
+  width: max-content;
+  animation: p-marquee 42s linear infinite;
+}
+
+[data-proto] .p-ticker-wrap:hover .p-ticker {
+  animation-play-state: paused;
+}
+
+@keyframes p-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveals.
+   The DEFAULT state is fully visible — the hidden start state is only applied
+   once JS has confirmed motion is wanted (see the head script in layout.tsx).
+   No JS, a headless renderer, or reduced-motion all render the finished page.
+   -------------------------------------------------------------------------- */
+
+[data-proto-motion="on"] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 900ms var(--p-ease),
+    transform 900ms var(--p-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-proto-motion="on"] [data-reveal="mask"] {
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 12px, 0);
+  transition:
+    clip-path 1000ms var(--p-ease),
+    opacity 700ms var(--p-ease),
+    transform 1000ms var(--p-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-proto-motion="on"] [data-reveal][data-inview="true"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion — everything resolves instantly to its final state
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-proto] *,
+  [data-proto] *::before,
+  [data-proto] *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-proto] .p-ticker {
+    animation: none;
+  }
+
+  [data-proto] .p-media-tone img {
+    transform: none !important;
+  }
+}

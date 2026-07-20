@@ -1,635 +1,694 @@
-import { AcademyHeader } from "@/components/academy-header";
+"use client";
+
 import Image from "next/image";
-import Link from "next/link";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import instagramLogo from "@/assets/icons/instagram.png";
 import twitterLogo from "@/assets/icons/twitter.png";
-import { SponsorsStrip } from "@/components/sponsors-strip";
-import { StaffCard, type StaffMember } from "@/components/staff-card";
 
-const programs = [
-  {
-    age: "4–6",
-    name: "Little Talents",
-    description: "First touches, coordination, and the joy of the game.",
-  },
-  {
-    age: "7–9",
-    name: "Foundation",
-    description: "Core technique and game understanding begin here.",
-  },
-  {
-    age: "10–13",
-    name: "Development",
-    description: "Tactical growth and competitive league play.",
-  },
-  {
-    age: "14–18",
-    name: "Elite Pathway",
-    description: "High-performance training for serious players.",
-  },
-] as const;
+import "./prototype/prototype.css";
+import { ProtoHeader } from "./prototype/header";
+import { Hero } from "./prototype/hero";
+import { Img, Reveal, ScrollProgress, SmoothScroll } from "./prototype/parts";
+import {
+  coaches,
+  commitments,
+  contact,
+  galleryItems,
+  navLinks,
+  partners,
+  pathway,
+  photos,
+  testimonials,
+  tickerItems,
+} from "./prototype/content";
 
-const staffData = {
-  leadership: [
-    {
-      name: "[Founder Name]",
-      role: "Founder & CEO",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Guides the academy's vision, culture, and long-term mission to create meaningful football pathways for young players in Dubai.",
-    },
-  ],
-  technical: [
-    {
-      name: "[Head Coach Name]",
-      role: "Head Coach",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Leads the academy's coaching methodology and ensures every age group follows a clear, progressive development pathway.",
-    },
-    {
-      name: "[Coach Name]",
-      role: "Senior Coach",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Builds technically confident players through purposeful sessions focused on decision-making, movement, and game understanding.",
-    },
-    {
-      name: "[Coach Name]",
-      role: "Foundation Coach",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Creates an energetic learning environment that develops strong fundamentals, confidence, and a lasting love of football.",
-    },
-    {
-      name: "[Coach Name]",
-      role: "Goalkeeping Coach",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Provides specialist training in positioning, handling, distribution, communication, and match-ready decision-making.",
-    },
-  ],
-  specialists: [
-    {
-      name: "[Specialist Name]",
-      role: "Baby Group Specialist",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Introduces our youngest players to movement and the ball through welcoming, age-appropriate sessions built around play.",
-    },
-    {
-      name: "[Staff Name]",
-      role: "Media Manager",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Captures academy life and shares the stories, milestones, and matchday moments that connect our football community.",
-    },
-    {
-      name: "[Staff Name]",
-      role: "Admin Assistant",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Supports players and families with registrations, schedules, communications, and the details that keep the academy moving.",
-    },
-    {
-      name: "[Staff Name]",
-      role: "Operations Coordinator",
-      imageUrl: "/images/coaches/coach-placeholder.svg",
-      bio: "Coordinates training logistics, matchday requirements, and academy operations across every program and age group.",
-    },
-  ],
-} satisfies Record<"leadership" | "technical" | "specialists", StaffMember[]>;
+/* ==========================================================================
+   Public marketing homepage — the redesigned public site.
 
-const gallery = [
-  "Portraits",
-  "Camp 24/25",
-  "DOFA League",
-  "YFL League",
-  "Beach Sessions",
-  "Bare Foot",
-] as const;
+   All of the redesign's styling lives under [data-proto] (see prototype.css),
+   and the wrapper below is the only place that attribute is set on a page. That
+   keeps the dark/gold marketing look fully contained to this route: the admin
+   dashboard and every other page render untouched.
+   ========================================================================== */
 
-const testimonials = Array.from({ length: 3 }, () => ({
-  quote: "[Placeholder — add a real parent testimonial here.]",
-  name: "Academy Parent",
-}));
-
-const pillars = [
-  {
-    title: "Certified Coaches",
-    description: "Qualified staff focused on technique and character.",
-  },
-  {
-    title: "Structured Pathway",
-    description: "Clear progression from first steps to elite level.",
-  },
-  {
-    title: "Competitive Leagues",
-    description: "Regular fixtures across Dubai and the region.",
-  },
-  {
-    title: "Family Community",
-    description: "A welcoming club atmosphere for players and parents.",
-  },
-] as const;
-
-const tickerItems = [
-  "DOFA League",
-  "YFL League",
-  "Camp 24/25",
-  "Beach Sessions",
-  "Bare Foot Challenge",
-  "Street Foot Challenge",
-  "Talents in Action",
-] as const;
-
-function MediaPlaceholder({
-  children,
-  variant = "dark",
-  className = "",
-}: {
-  children: React.ReactNode;
-  variant?: "dark" | "light";
-  className?: string;
-}) {
-  return (
-    <div
-      className={`${variant === "light" ? "placeholder-light" : "placeholder-dark"
-        } flex items-center justify-center text-center ${className}`}
-    >
-      <span
-        className={`px-4 font-mono text-[11px] leading-5 ${variant === "light" ? "text-[#8a7f66]" : "text-white/35"
-          }`}
-      >
-        {children}
-      </span>
-    </div>
-  );
-}
-
-function SectionLabel({
-  children,
-  light = false,
-}: {
-  children: React.ReactNode;
-  light?: boolean;
-}) {
-  return (
-    <div
-      className={`font-display text-[13px] font-medium uppercase ${light ? "text-[#a3812f]" : "text-gold"
-        }`}
-    >
-      {children}
-    </div>
-  );
-}
-
-function Brand({ compact = false }: { compact?: boolean }) {
-  const size = compact ? "size-[42px]" : "size-[46px]";
-
-  return (
-    <div className="flex items-center gap-3">
-      <Image
-        alt="Future Talents Academy logo"
-        className={`${size} shrink-0 rounded-full object-cover`}
-        src={ftaLogo}
-      />
-      <span className="font-display text-sm font-semibold uppercase leading-[1.15]">
-        Future Talents
-        <br />
-        <span className="text-[10px] text-gold">Academy</span>
-      </span>
-    </div>
-  );
-}
+/* Motion gate: before paint, mark the document as motion-capable ONLY when the
+   client actually wants motion. That arms the hidden reveal start-states in
+   prototype.css. Without it (no-JS, reduced-motion, headless) everything paints
+   in its final, visible state — content is never gated on an animation. */
+const motionGate = `(function(){try{
+  if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.setAttribute('data-proto-motion','on');
+  }
+}catch(e){}})();`;
 
 export default function Home() {
-  const tickerLoop = [...tickerItems, ...tickerItems];
-
   return (
-    <main className="relative min-h-screen bg-[#0e0d0c] text-[#f7f5f0]">
-      <AcademyHeader />
+    <div data-proto id="top">
+      <script dangerouslySetInnerHTML={{ __html: motionGate }} />
+      <SmoothScroll />
+      <ScrollProgress />
+      <ProtoHeader />
 
-      <section
-        id="home"
-        className="hero-stripes relative flex min-h-[88vh] scroll-mt-[74px] items-end"
-      >
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <span className="px-6 text-center font-mono text-xs text-white/35">
-            [ hero photo — players training on the pitch, Damac Hills ]
+      <main>
+        <Hero />
+        <Ticker />
+        <Academy />
+        <Pathway />
+        <EliteBand />
+        <Coaches />
+        <Venue />
+        <Gallery />
+        <Partners />
+        <Testimonials />
+        <ContactCTA />
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
+function SectionHead({
+  index,
+  kicker,
+  title,
+  intro,
+  dark = true,
+}: {
+  index: string;
+  kicker: string;
+  title: React.ReactNode;
+  intro?: string;
+  dark?: boolean;
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="p-rule" />
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+        <div className="flex items-baseline gap-5">
+          <span
+            className="p-numeral"
+            style={{ fontSize: "clamp(1.6rem, 2.4vw, 2.2rem)", color: "var(--p-gold)" }}
+          >
+            {index}
           </span>
-        </div>
-        <div className="hero-overlay absolute inset-0" />
-        <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-[22px] px-6 pb-[72px]">
-          <SectionLabel>Dubai, UAE · Damac Hills</SectionLabel>
-          <h1 className="max-w-[16ch] font-display text-[clamp(42px,8vw,104px)] font-bold uppercase leading-[0.98]">
-            Build Your Game.
-            <br />
-            Build Your Future.
-          </h1>
-          <p className="max-w-[52ch] text-[clamp(15px,1.6vw,19px)] leading-[1.6] text-white/80">
-            A structured football pathway for players aged 4–18 — certified
-            coaching, competitive leagues, and a community that plays for more
-            than the scoreline.
-          </p>
-          <div className="mt-2 flex flex-wrap gap-3.5">
-            <Link
-              className="button button-gold button-large"
-              href="/book-trial"
-            >
-              Book a Trial
-            </Link>
-            <a className="button button-large button-outline" href="#programs">
-              View Programs
-            </a>
+          <div className="flex flex-col gap-3">
+            <span className="p-meta">{kicker}</span>
+            <Reveal as="h2" variant="mask" className="p-h2" style={{ maxWidth: "18ch" }}>
+              {title}
+            </Reveal>
           </div>
         </div>
-      </section>
+        {intro && (
+          <p
+            className="p-body"
+            style={{ maxWidth: "38ch", color: dark ? "var(--p-cream-70)" : "#4a4436" }}
+          >
+            {intro}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
 
-      <div className="overflow-hidden border-y border-black/10 bg-gold py-3.5 text-[#161310]">
-        <div className="ticker-track flex w-max">
-          {tickerLoop.map((item, index) => (
-            <span
-              className="flex items-center gap-[22px] whitespace-nowrap px-[22px] font-display text-[15px] font-semibold uppercase"
-              key={`${item}-${index}`}
-            >
-              {item} <span className="opacity-50">★</span>
+function Shell({
+  id,
+  children,
+  bg = "var(--p-ink)",
+  tight = false,
+}: {
+  id?: string;
+  children: React.ReactNode;
+  bg?: string;
+  tight?: boolean;
+}) {
+  return (
+    <section
+      id={id}
+      style={{
+        background: bg,
+        paddingBlock: tight ? "var(--p-bay-tight)" : "var(--p-bay)",
+        scrollMarginTop: 90,
+      }}
+    >
+      <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+/* --- Ticker ---------------------------------------------------------------- */
+
+function Ticker() {
+  const loop = [...tickerItems, ...tickerItems];
+  return (
+    <div
+      className="p-ticker-wrap overflow-hidden"
+      style={{ background: "var(--p-gold)", color: "var(--p-on-gold)", borderBlock: "1px solid rgb(18 16 12 / 14%)" }}
+    >
+      <div className="p-ticker" style={{ paddingBlock: "0.9rem" }}>
+        {loop.map((item, i) => (
+          <span
+            key={i}
+            className="p-h3 flex items-center whitespace-nowrap"
+            style={{ paddingInline: "1.6rem", fontSize: "0.95rem", fontWeight: 600 }}
+          >
+            {item}
+            <span className="p-numeral" style={{ marginLeft: "1.6rem", opacity: 0.4, fontSize: "0.7rem" }}>
+              ✦
             </span>
-          ))}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* --- Academy (about) ------------------------------------------------------- */
+
+function Academy() {
+  return (
+    <Shell id="academy">
+      <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+        <div className="flex flex-col gap-9">
+          <SectionHead
+            index="01"
+            kicker="The Academy"
+            title={<>More than a football academy</>}
+          />
+          <Reveal as="p" className="p-body" style={{ fontSize: "clamp(1.1rem, 1.5vw, 1.35rem)", color: "var(--p-cream)", lineHeight: 1.6 }}>
+            We build confident, skillful players through structured coaching and a real
+            community — where a child&apos;s development matters every bit as much as the
+            result on matchday.
+          </Reveal>
+
+          <div className="mt-2 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+            {commitments.map((c, i) => (
+              <Reveal key={c.title} delay={i * 80} className="flex flex-col gap-3">
+                <div className="flex items-center gap-3">
+                  <span style={{ width: 7, height: 7, background: "var(--p-gold)" }} />
+                  <h3 className="p-h3">{c.title}</h3>
+                </div>
+                <p className="p-body" style={{ fontSize: "0.95rem", paddingLeft: "1.25rem" }}>
+                  {c.body}
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <Reveal variant="mask" className="relative">
+          <figure className="p-media p-media-hover relative h-full min-h-[420px]">
+            <div className="p-media-tone h-full">
+              <Img
+                photo={photos.bootlace}
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="p-scrim p-scrim-card" />
+            <figcaption
+              className="absolute bottom-0 left-0 flex items-end gap-4 p-6"
+              style={{ zIndex: "var(--z-media-overlay)" }}
+            >
+              <span className="p-numeral" style={{ fontSize: "clamp(2.6rem, 5vw, 4rem)", color: "var(--p-gold)" }}>
+                12
+              </span>
+              <span className="p-meta" style={{ maxWidth: "16ch", lineHeight: 1.5, color: "var(--p-cream)" }}>
+                years of a single, unbroken pathway
+              </span>
+            </figcaption>
+          </figure>
+        </Reveal>
+      </div>
+    </Shell>
+  );
+}
+
+/* --- Pathway --------------------------------------------------------------- */
+
+function Pathway() {
+  return (
+    <Shell id="pathway" bg="var(--p-ink-raised)">
+      <SectionHead
+        index="02"
+        kicker="The Pathway"
+        title={<>A stage for every age</>}
+        intro="From first touches to elite competition — every group trains to an age-appropriate curriculum with a clear route to the next stage."
+      />
+
+      <div className="mt-16 flex flex-col">
+        {pathway.map((stage) => (
+          <Reveal
+            key={stage.name}
+            className="group grid items-stretch gap-6 border-t md:grid-cols-[7rem_1fr_1.1fr] md:gap-10"
+            style={{ borderColor: "var(--p-hairline)", paddingBlock: "clamp(1.75rem, 3vw, 2.75rem)" }}
+          >
+            <div className="flex items-start gap-4 md:flex-col md:gap-3">
+              <span className="p-numeral" style={{ fontSize: "clamp(2.5rem, 4vw, 3.4rem)" }}>
+                {stage.step}
+              </span>
+              <span
+                className="p-meta self-center rounded-full md:self-start"
+                style={{
+                  color: "var(--p-gold)",
+                  border: "1px solid var(--p-gold-dim)",
+                  padding: "0.3rem 0.7rem",
+                }}
+              >
+                Ages {stage.age}
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <h3 className="p-h2" style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)" }}>
+                {stage.name}
+              </h3>
+              <p className="p-body" style={{ maxWidth: "44ch" }}>
+                {stage.summary}
+              </p>
+              <div className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+                {stage.detail.map((d) => (
+                  <span key={d} className="p-meta" style={{ color: "var(--p-cream-70)" }}>
+                    {d}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <figure className="p-media p-media-hover relative min-h-[220px] overflow-hidden">
+              <div className="p-media-tone h-full">
+                <Img
+                  photo={stage.photo}
+                  sizes="(max-width: 768px) 100vw, 36vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="p-scrim p-scrim-card" style={{ opacity: 0.6 }} />
+            </figure>
+          </Reveal>
+        ))}
+        <div style={{ borderTop: "1px solid var(--p-hairline)" }} />
+      </div>
+    </Shell>
+  );
+}
+
+/* --- Elite full-bleed band ------------------------------------------------- */
+
+function EliteBand() {
+  return (
+    <section className="relative overflow-hidden" style={{ minHeight: "72vh" }}>
+      <div className="absolute inset-0">
+        <div className="p-media-tone h-full">
+          <Img photo={photos.keeperDive} sizes="100vw" className="h-full w-full object-cover" />
         </div>
       </div>
-
-      <section
-        id="about"
-        className="scroll-mt-[74px] bg-[#f4efe4] px-6 py-[100px] text-[#181511]"
+      <div className="p-scrim p-scrim-band" />
+      <div
+        className="relative mx-auto flex h-full min-h-[72vh] flex-col justify-center gap-8"
+        style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)", paddingBlock: "var(--p-bay)", zIndex: "var(--z-media-overlay)" }}
       >
-        <div className="mx-auto grid max-w-[1320px] items-center gap-12 min-[880px]:grid-cols-[minmax(280px,1fr)_minmax(300px,1.1fr)] min-[880px]:gap-16">
-          <MediaPlaceholder
-            variant="light"
-            className="aspect-[4/5] rounded-[14px]"
-          >
-            [ coach guiding young players, warm candid shot ]
-          </MediaPlaceholder>
-          <div className="flex flex-col gap-[22px]">
-            <SectionLabel light>Why Future Talents</SectionLabel>
-            <h2 className="font-display text-[clamp(30px,4vw,46px)] font-bold uppercase leading-[1.05]">
-              More than a football academy
-            </h2>
-            <p className="max-w-[56ch] text-base leading-[1.7] text-[#4a4436]">
-              We build confident, skillful players through structured coaching
-              and a genuine community — where every child&apos;s development
-              matters as much as the result on matchday.
-            </p>
-            <div className="mt-2.5 grid gap-5 sm:grid-cols-2">
-              {pillars.map((pillar) => (
-                <div className="flex items-start gap-3" key={pillar.title}>
-                  <span className="mt-[7px] size-[9px] shrink-0 rounded-full bg-[#a3812f]" />
-                  <p className="text-[14.5px] leading-[1.5] text-[#2a2620]">
-                    <strong className="font-extrabold">{pillar.title}</strong>
-                    <br />
-                    <span className="text-[#6b6252]">{pillar.description}</span>
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
+        <div className="p-rule" style={{ maxWidth: 320 }} />
+        <Reveal as="h2" variant="mask" className="p-display" style={{ fontSize: "clamp(2.6rem, 8vw, 5rem)", maxWidth: "13ch" }}>
+          Where potential
+          <br />
+          meets the <span style={{ color: "var(--p-gold)" }}>pressure.</span>
+        </Reveal>
+        <Reveal as="p" className="p-body" style={{ fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)", color: "var(--p-cream)", maxWidth: "46ch" }}>
+          The Elite Pathway trains the players who want the next level — conditioning,
+          video analysis, and scouted fixtures against the strongest sides in the region.
+        </Reveal>
+        <div>
+          <a href="#contact" className="p-btn p-btn-primary">
+            Ask about trials
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <section
-        id="programs"
-        className="scroll-mt-[74px] bg-[#0e0d0c] px-6 py-[100px]"
+/* --- Coaches --------------------------------------------------------------- */
+
+function Coaches() {
+  return (
+    <Shell id="coaches">
+      <SectionHead
+        index="03"
+        kicker="The Staff"
+        title={<>Coaches who know every player by name</>}
+        intro="Certified staff working to a shared curriculum — the same faces, season after season."
+      />
+      <div
+        className="mt-16 grid gap-x-6 gap-y-12"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}
       >
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-[52px] flex flex-wrap items-end justify-between gap-5">
-            <div className="flex flex-col gap-3.5">
-              <SectionLabel>Programs</SectionLabel>
-              <h2 className="font-display text-[clamp(30px,4vw,46px)] font-bold uppercase">
-                A pathway for every age
-              </h2>
-            </div>
-            <p className="max-w-[40ch] text-[14.5px] leading-[1.6] text-white/60">
-              From first touches to elite competition — every group trains with
-              age-appropriate coaching and clear progression.
-            </p>
-          </div>
-          <div className="program-grid grid gap-6">
-            {programs.map((program) => (
-              <article
-                className="flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#171512]"
-                key={program.name}
-              >
-                <MediaPlaceholder className="aspect-[16/11]">
-                  [ {program.name} session photo ]
-                </MediaPlaceholder>
-                <div className="flex flex-1 flex-col gap-2.5 p-6">
-                  <span className="self-start rounded-full bg-gold/15 px-3 py-[5px] font-display text-xs font-semibold uppercase text-gold">
-                    Ages {program.age}
-                  </span>
-                  <h3 className="mt-1 font-display text-[21px] font-semibold uppercase">
-                    {program.name}
-                  </h3>
-                  <p className="text-sm leading-[1.6] text-white/60">
-                    {program.description}
-                  </p>
-                  <a
-                    className="mt-auto inline-flex pt-1.5 text-[13px] font-bold text-gold transition-colors hover:text-[#e0b563]"
-                    href="#contact"
-                  >
-                    Learn more →
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="coaches"
-        className="scroll-mt-[74px] bg-[#141210] px-6 py-[100px]"
-      >
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-16 flex flex-col gap-3.5">
-            <SectionLabel>Our Coaches</SectionLabel>
-            <h2 className="max-w-[20ch] font-display text-[clamp(30px,4vw,46px)] font-bold uppercase">
-              Certified staff who care about every player
-            </h2>
-            <p className="max-w-[56ch] text-[14.5px] leading-[1.7] text-white/55">
-              Meet the leadership, technical team, and specialist staff working
-              together to create an outstanding academy experience.
-            </p>
-          </div>
-
-          <div>
-            <div className="mb-7 flex items-center gap-4">
-              <h3 className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
-                Leadership
-              </h3>
-              <span className="h-px w-full bg-gradient-to-r from-gold/35 to-transparent" />
-            </div>
-            <div className="mx-auto max-w-[620px]">
-              {staffData.leadership.map((member) => (
-                <StaffCard
-                  key={member.role}
-                  member={member}
-                  variant="featured"
+        {coaches.map((coach, i) => (
+          <Reveal key={coach.role} delay={i * 90} className="p-media-hover group flex flex-col gap-5">
+            <figure className="p-media relative overflow-hidden" style={{ aspectRatio: "3 / 4" }}>
+              <div className="p-media-tone h-full">
+                <Img
+                  photo={coach.photo}
+                  sizes="(max-width: 640px) 100vw, 22vw"
+                  className="h-full w-full object-cover"
                 />
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-20">
-            <div className="mb-7 flex items-center gap-4">
-              <h3 className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
-                Technical Staff
-              </h3>
-              <span className="h-px w-full bg-gradient-to-r from-gold/35 to-transparent" />
-            </div>
-            <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {staffData.technical.map((member) => (
-                <StaffCard key={member.role} member={member} />
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-20">
-            <div className="mb-7 flex items-center gap-4">
-              <h3 className="shrink-0 font-display text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">
-                Specialists &amp; Support
-              </h3>
-              <span className="h-px w-full bg-gradient-to-r from-gold/35 to-transparent" />
-            </div>
-            <div className="grid gap-6 lg:grid-cols-2">
-              {staffData.specialists.map((member) => (
-                <StaffCard
-                  key={member.role}
-                  member={member}
-                  variant="support"
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="facilities"
-        className="scroll-mt-[74px] bg-[#0e0d0c] px-6 py-[100px]"
-      >
-        <div className="mx-auto grid max-w-[1320px] items-center gap-12 min-[880px]:grid-cols-2 min-[880px]:gap-16">
-          <div className="flex flex-col gap-[22px]">
-            <SectionLabel>Our Venue</SectionLabel>
-            <h2 className="font-display text-[clamp(30px,4vw,46px)] font-bold uppercase leading-[1.05]">
-              Damac Hills, Dubai
-            </h2>
-            <p className="max-w-[50ch] text-base leading-[1.7] text-white/65">
-              Full-size grass and floodlit pitches, changing facilities, and
-              easy parking — purpose-built for training sessions, matchdays and
-              holiday camps.
-            </p>
-            <div className="mt-2 flex flex-col gap-3 text-[14.5px] text-white/80">
-              <div>📍 Damac Hills, Dubai, United Arab Emirates</div>
-              <div>📞 +971 55 141 6261 · +971 52 722 1443</div>
-              <div>🌐 www.futuretalents.ae</div>
-            </div>
-          </div>
-          <MediaPlaceholder className="aspect-[4/3] rounded-[14px]">
-            [ venue photo or map — Damac Hills pitch ]
-          </MediaPlaceholder>
-        </div>
-      </section>
-
-      <section
-        id="gallery"
-        className="scroll-mt-[74px] bg-[#141210] px-6 py-[100px]"
-      >
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-11 flex flex-wrap items-end justify-between gap-5">
-            <div className="flex flex-col gap-3.5">
-              <SectionLabel>From the Pitch</SectionLabel>
-              <h2 className="font-display text-[clamp(30px,4vw,46px)] font-bold uppercase">
-                Life at the academy
-              </h2>
-            </div>
-            <a
-              className="inline-flex text-sm font-bold text-gold transition-colors hover:text-[#e0b563]"
-              href="https://instagram.com/futuretalents.academy"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              @futuretalents.academy →
-            </a>
-          </div>
-          <div className="gallery-grid grid gap-4">
-            {gallery.map((item) => (
-              <div
-                className="placeholder-dark flex aspect-[4/5] items-end rounded-xl p-3.5"
-                key={item}
-              >
-                <span className="rounded-md bg-black/45 px-2.5 py-1.5 font-display text-[13px] font-semibold uppercase">
-                  {item}
-                </span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="partners"
-        className="scroll-mt-[74px] border-y border-white/[0.08] bg-black px-6 py-[88px]"
-      >
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-            <div className="flex flex-col gap-3.5">
-              <SectionLabel>Our Sponsors</SectionLabel>
-              <h2 className="font-display text-[clamp(30px,4vw,46px)] font-bold uppercase">
-                Partners in our mission
-              </h2>
-            </div>
-            <Link
-              className="text-sm font-bold text-gold transition-colors hover:text-[#e0b563]"
-              href="/partners"
-            >
-              Meet our ambassadors →
-            </Link>
-          </div>
-          <SponsorsStrip />
-        </div>
-      </section>
-
-      <section className="bg-[#f4efe4] px-6 py-[100px] text-[#181511]">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mx-auto mb-[52px] flex max-w-[46ch] flex-col items-center gap-3.5 text-center">
-            <SectionLabel light>Testimonials</SectionLabel>
-            <h2 className="font-display text-[clamp(30px,4vw,42px)] font-bold uppercase">
-              What parents say
-            </h2>
-          </div>
-          <div className="testimonial-grid grid gap-6">
-            {testimonials.map((testimonial, index) => (
-              <article
-                className="flex flex-col gap-4 rounded-2xl bg-white p-[30px] shadow-[0_1px_3px_rgba(0,0,0,0.05)]"
-                key={index}
+              <div className="p-scrim p-scrim-card" />
+              <span
+                className="p-numeral absolute left-4 top-4"
+                style={{ fontSize: "1.4rem", color: "var(--p-cream)", zIndex: "var(--z-media-overlay)", opacity: 0.55 }}
               >
-                <span className="font-display text-[32px] leading-none text-[#a3812f]">
-                  “
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </figure>
+            <div className="flex flex-col gap-1.5">
+              <h3 className="p-h3">{coach.name}</h3>
+              <span className="p-meta" style={{ color: "var(--p-gold)" }}>
+                {coach.role}
+              </span>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* --- Venue ----------------------------------------------------------------- */
+
+function Venue() {
+  return (
+    <Shell id="venue" bg="var(--p-ink-raised)">
+      <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <Reveal variant="mask" className="order-2 lg:order-1">
+          <figure className="p-media p-media-hover relative h-full min-h-[400px]">
+            <div className="p-media-tone h-full">
+              <Img photo={photos.venue} sizes="(max-width: 1024px) 100vw, 48vw" className="h-full w-full object-cover" />
+            </div>
+            <div className="p-scrim p-scrim-card" />
+            <figcaption
+              className="p-meta absolute bottom-6 left-6"
+              style={{ zIndex: "var(--z-media-overlay)", color: "var(--p-cream)" }}
+            >
+              Floodlit · Full-size grass · Matchday-ready
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        <div className="order-1 flex flex-col gap-9 lg:order-2">
+          <SectionHead index="04" kicker="The Venue" title={<>Damac Hills, Dubai</>} />
+          <Reveal as="p" className="p-body" style={{ fontSize: "1.1rem", color: "var(--p-cream)", lineHeight: 1.65 }}>
+            Full-size grass and floodlit pitches, changing facilities and easy parking —
+            purpose-built for training, matchdays and holiday camps.
+          </Reveal>
+          <div className="flex flex-col divide-y" style={{ borderColor: "var(--p-hairline)" }}>
+            {[
+              ["Location", contact.location],
+              ["Call", `${contact.phonePrimary} · ${contact.phoneSecondary}`],
+              ["Online", contact.site],
+            ].map(([label, value]) => (
+              <Reveal key={label} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8" style={{ borderTop: "1px solid var(--p-hairline)" }}>
+                <span className="p-meta" style={{ minWidth: 90 }}>
+                  {label}
                 </span>
-                <p className="text-[15px] leading-[1.65] text-[#3a3529]">
-                  {testimonial.quote}
-                </p>
-                <div className="mt-auto text-[13.5px] font-bold">
-                  {testimonial.name}
-                </div>
-              </article>
+                <span className="p-body" style={{ fontSize: "1rem", color: "var(--p-cream)", margin: 0 }}>
+                  {value}
+                </span>
+              </Reveal>
             ))}
           </div>
         </div>
-      </section>
+      </div>
+    </Shell>
+  );
+}
 
-      <section
-        id="contact"
-        className="scroll-mt-[74px] bg-gold px-6 py-[88px] text-[#161310]"
+/* --- Gallery --------------------------------------------------------------- */
+
+function Gallery() {
+  return (
+    <Shell id="gallery">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <SectionHead index="05" kicker="From the Pitch" title={<>Life at the academy</>} />
+      </div>
+      <a
+        href={`https://instagram.com/${contact.instagram}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="p-link mt-6 inline-flex"
       >
-        <div className="mx-auto flex max-w-[1000px] flex-col items-center gap-[22px] text-center">
-          <h2 className="font-display text-[clamp(30px,5vw,54px)] font-bold uppercase leading-[1.05]">
+        @{contact.instagram}
+        <span className="p-arrow">→</span>
+      </a>
+
+      <div
+        className="mt-14 grid auto-rows-[220px] gap-4"
+        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}
+      >
+        {galleryItems.map((item, i) => (
+          <Reveal
+            key={i}
+            delay={(i % 3) * 80}
+            className="p-media p-media-hover group relative"
+            style={{
+              gridColumn: item.span === "wide" ? "span 2" : undefined,
+              gridRow: item.span === "tall" ? "span 2" : undefined,
+            }}
+          >
+            <div className="p-media-tone h-full">
+              <Img
+                photo={item.photo}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="p-scrim p-scrim-card" />
+            <span
+              className="p-meta absolute bottom-4 left-4"
+              style={{ zIndex: "var(--z-media-overlay)", color: "var(--p-cream)" }}
+            >
+              {item.caption}
+            </span>
+          </Reveal>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* --- Partners / Sponsors --------------------------------------------------- */
+
+function Partners() {
+  return (
+    <Shell id="partners" bg="var(--p-ink-raised)">
+      <SectionHead
+        index="06"
+        kicker="Our Partners"
+        title={<>Backed by the community</>}
+        intro="Local partners and sponsors who help make the academy possible. Real logos drop in here as the client delivers them."
+      />
+      <div
+        className="mt-14 grid gap-px overflow-hidden"
+        style={{
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          background: "var(--p-hairline)",
+          border: "1px solid var(--p-hairline)",
+        }}
+      >
+        {partners.map((name, i) => (
+          <Reveal
+            key={name}
+            delay={(i % 3) * 80}
+            className="flex items-center justify-center"
+            style={{ background: "var(--p-ink-raised)", minHeight: 132, padding: "1.5rem" }}
+          >
+            <span
+              className="p-h3"
+              style={{ color: "var(--p-cream-50)", fontSize: "1rem", textAlign: "center" }}
+            >
+              {name}
+            </span>
+          </Reveal>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* --- Testimonials ---------------------------------------------------------- */
+
+function Testimonials() {
+  return (
+    <Shell bg="var(--p-ink-raised)" tight>
+      <div className="p-rule mb-12" style={{ maxWidth: 420 }} />
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+        {testimonials.map((t, i) => (
+          <Reveal key={i} delay={i * 120} className="flex flex-col gap-6">
+            <span className="p-numeral" style={{ fontSize: "3rem", color: "var(--p-gold)", lineHeight: 0.6 }}>
+              &ldquo;
+            </span>
+            <p
+              className="p-h3"
+              style={{ fontFamily: "var(--font-manrope)", fontWeight: 400, textTransform: "none", fontSize: "clamp(1.2rem, 2vw, 1.6rem)", lineHeight: 1.45, letterSpacing: "-0.01em", color: "var(--p-cream)" }}
+            >
+              {t.quote}
+            </p>
+            <div className="mt-auto flex items-center gap-3">
+              <span className="h-8 w-px" style={{ background: "var(--p-gold)" }} />
+              <div className="flex flex-col">
+                <span className="p-h3" style={{ fontSize: "0.95rem" }}>
+                  {t.name}
+                </span>
+                <span className="p-meta">{t.meta}</span>
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Shell>
+  );
+}
+
+/* --- Contact CTA ----------------------------------------------------------- */
+
+function ContactCTA() {
+  return (
+    <section
+      id="contact"
+      style={{ background: "var(--p-gold)", color: "var(--p-on-gold)", paddingBlock: "var(--p-bay)", scrollMarginTop: 90 }}
+    >
+      <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
+        <div className="flex flex-col items-start gap-9">
+          <div className="flex w-full items-center gap-4">
+            <span style={{ width: 7, height: 7, background: "var(--p-on-gold)" }} />
+            <span className="p-meta" style={{ color: "rgb(18 16 12 / 65%)" }}>
+              Book a trial
+            </span>
+            <span className="h-px flex-1" style={{ background: "rgb(18 16 12 / 22%)" }} />
+          </div>
+          <Reveal
+            as="h2"
+            variant="mask"
+            className="p-display"
+            style={{ fontSize: "clamp(2.8rem, 8.5vw, 5.5rem)", maxWidth: "14ch" }}
+          >
             Ready to join the academy?
-          </h2>
-          <p className="max-w-[44ch] text-base leading-[1.6] text-[#161310]/75">
-            Book a free trial session and see why families across Dubai choose
-            Future Talents Academy.
+          </Reveal>
+          <p className="p-body" style={{ color: "rgb(18 16 12 / 78%)", maxWidth: "46ch", fontSize: "1.1rem" }}>
+            Book a free trial session and see why families across Dubai choose Future
+            Talents. One session on the pitch tells you everything.
           </p>
-          <div className="mt-1.5 flex flex-wrap justify-center gap-3.5">
-            <Link
-              className="button button-cta bg-[#000000] !text-[#f7f5f0] hover:bg-[#25201a] "
-              href="/book-trial"
-            >
-              Book a Trial
-            </Link>
+          <div className="flex flex-wrap gap-3">
+            <a href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`} className="p-btn p-btn-on-gold">
+              Call {contact.phonePrimary}
+            </a>
             <a
-              className="button button-cta border-[1.5px] border-[#161310]/40 bg-transparent text-[#141311] hover:border-[#161310]"
-              href="https://instagram.com/futuretalents.academy"
-              rel="noopener noreferrer"
+              href={`https://instagram.com/${contact.instagram}`}
               target="_blank"
+              rel="noopener noreferrer"
+              className="p-btn p-btn-ghost-dark"
             >
-              @futuretalents.academy
+              @{contact.instagram}
             </a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <footer className="bg-[#0b0a09] px-6 pb-8 pt-16">
-        <div className="mx-auto grid max-w-[1320px] gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(220px,1.3fr)_repeat(2,minmax(160px,1fr))_minmax(220px,1.2fr)]">
-          <div className="flex flex-col gap-4">
-            <Brand compact />
-            <p className="max-w-[32ch] text-[13.5px] leading-[1.6] text-white/50">
-              Developing skillful, confident footballers in Dubai — one session
-              at a time.
+/* --- Footer ---------------------------------------------------------------- */
+
+function Footer() {
+  return (
+    <footer style={{ background: "var(--p-ink)", paddingTop: "var(--p-bay-tight)", paddingBottom: "2.5rem" }}>
+      <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-20">
+          <div className="flex flex-col gap-5">
+            <div className="flex items-center gap-3">
+              <span className="grid place-items-center overflow-hidden rounded-full" style={{ width: 46, height: 46, border: "1px solid var(--p-hairline)" }}>
+                <Image src={ftaLogo} alt="Future Talents Academy crest" width={46} height={46} className="object-cover" />
+              </span>
+              <span className="p-h3" style={{ fontSize: 15 }}>
+                Future Talents
+                <span className="block p-meta" style={{ color: "var(--p-gold)", marginTop: 3 }}>
+                  Academy
+                </span>
+              </span>
+            </div>
+            <p className="p-body" style={{ fontSize: "0.9rem", maxWidth: "34ch" }}>
+              Developing skillful, confident footballers in Dubai — one session at a time.
             </p>
-            <div className="mt-1.5 flex gap-2.5">
-              <a
-                aria-label="Future Talents Academy on Instagram"
-                className="social-link"
-                href="https://instagram.com/futuretalents.academy"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <Image
-                  alt=""
-                  className="size-5 object-contain"
-                  src={instagramLogo}
-                />
-              </a>
-              <a
-                aria-label="Future Talents Academy on Twitter"
-                className="social-link"
-                href="#home"
-              >
-                <Image
-                  alt=""
-                  className="size-5 object-contain"
-                  src={twitterLogo}
-                />
-              </a>
+            <div className="mt-1 flex gap-2.5">
+              {[
+                [instagramLogo, `https://instagram.com/${contact.instagram}`, "Instagram"],
+                [twitterLogo, "#top", "X / Twitter"],
+              ].map(([src, href, label], i) => (
+                <a
+                  key={i}
+                  href={href as string}
+                  aria-label={`Future Talents Academy on ${label}`}
+                  target={typeof href === "string" && href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="grid place-items-center rounded-full transition-colors"
+                  style={{ width: 40, height: 40, border: "1px solid var(--p-hairline)" }}
+                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = "var(--p-gold)")}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "var(--p-hairline)")}
+                >
+                  <Image src={src as typeof instagramLogo} alt="" width={18} height={18} className="object-contain" />
+                </a>
+              ))}
             </div>
           </div>
-          <FooterLinks
+
+          <FooterCol
             heading="Explore"
-            links={[
-              ["Programs", "#programs"],
-              ["Coaches", "#coaches"],
-              ["Facilities", "#facilities"],
-              ["Gallery", "#gallery"],
-              ["Partners", "/partners"],
-            ]}
+            links={navLinks.map(([l, h]) => [l, h] as const)}
           />
-          <FooterLinks
-            heading="Academy"
-            links={[
-              ["About Us", "#about"],
-              ["Book a Trial", "/book-trial"],
-              ["Contact", "#contact"],
-            ]}
-          />
-          <div className="flex flex-col gap-3 text-sm text-white/75">
-            <h3 className="mb-1.5 font-display text-xs font-semibold uppercase text-white/40">
+          <div className="flex flex-col gap-4">
+            <h3 className="p-meta" style={{ color: "var(--p-cream-50)" }}>
               Contact
             </h3>
-            <address className="not-italic leading-[1.7]">
-              Damac Hills, Dubai, UAE
+            <address className="p-body not-italic" style={{ fontSize: "0.9rem", lineHeight: 1.9 }}>
+              {contact.location}
               <br />
-              <a href="tel:+971551416261">+971 55 141 6261</a>
+              <a href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`} className="hover:text-[color:var(--p-gold)]">
+                {contact.phonePrimary}
+              </a>
               <br />
-              <a href="tel:+971527221443">+971 52 722 1443</a>
+              <a href={`tel:${contact.phoneSecondary.replace(/\s/g, "")}`} className="hover:text-[color:var(--p-gold)]">
+                {contact.phoneSecondary}
+              </a>
               <br />
-              <a href="https://www.futuretalents.ae">www.futuretalents.ae</a>
+              <a href={`https://${contact.site}`} className="hover:text-[color:var(--p-gold)]">
+                {contact.site}
+              </a>
             </address>
           </div>
         </div>
-        <div className="mx-auto mt-12 flex max-w-[1320px] flex-wrap justify-between gap-3 border-t border-white/[0.08] pt-6 text-[12.5px] text-white/40">
-          <span>© 2026 Future Talents Academy. All rights reserved.</span>
-          <span>Dubai, United Arab Emirates</span>
+
+        <div
+          className="mt-16 flex flex-wrap items-center justify-between gap-3 pt-6"
+          style={{ borderTop: "1px solid var(--p-hairline)" }}
+        >
+          <span className="p-meta" style={{ color: "var(--p-cream-50)" }}>
+            © 2026 Future Talents Academy
+          </span>
+          <span className="p-meta" style={{ color: "var(--p-cream-50)" }}>
+            Prototype — Damac Hills, Dubai
+          </span>
         </div>
-      </footer>
-    </main>
+      </div>
+    </footer>
   );
 }
 
-function FooterLinks({
+function FooterCol({
   heading,
   links,
 }: {
@@ -637,15 +696,24 @@ function FooterLinks({
   links: ReadonlyArray<readonly [string, string]>;
 }) {
   return (
-    <nav className="flex flex-col gap-3 text-sm text-white/75" aria-label={heading}>
-      <h3 className="mb-1.5 font-display text-xs font-semibold uppercase text-white/40">
+    <nav className="flex flex-col gap-4" aria-label={heading}>
+      <h3 className="p-meta" style={{ color: "var(--p-cream-50)" }}>
         {heading}
       </h3>
-      {links.map(([label, href]) => (
-        <a className="transition-colors hover:text-gold" href={href} key={label}>
-          {label}
-        </a>
-      ))}
+      <div className="flex flex-col gap-3">
+        {links.map(([label, href]) => (
+          <a
+            key={label}
+            href={href}
+            className="p-body transition-colors"
+            style={{ fontSize: "0.9rem", margin: 0 }}
+            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--p-gold)")}
+            onMouseLeave={(e) => (e.currentTarget.style.color = "")}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
     </nav>
   );
 }
