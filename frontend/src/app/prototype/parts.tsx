@@ -63,7 +63,7 @@ export function Reveal({
   id,
 }: {
   children: ReactNode;
-  as?: "div" | "section" | "article" | "figure" | "h2" | "p" | "span" | "li";
+  as?: "div" | "section" | "article" | "figure" | "h1" | "h2" | "p" | "span" | "li";
   variant?: "mask";
   delay?: number;
   className?: string;

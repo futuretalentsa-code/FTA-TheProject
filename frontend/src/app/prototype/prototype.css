@@ -281,6 +281,95 @@
 }
 
 /* --------------------------------------------------------------------------
+   Forms — squared, hairline, gold on focus. Same register as the rest.
+   -------------------------------------------------------------------------- */
+
+[data-proto] .p-label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--p-cream-70);
+}
+
+[data-proto] .p-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.85rem 1rem;
+  background: var(--p-ink);
+  border: 1px solid var(--p-hairline);
+  color: var(--p-cream);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1rem;
+  outline: none;
+  color-scheme: dark;
+  transition:
+    border-color 200ms var(--p-ease),
+    background-color 200ms var(--p-ease);
+}
+
+[data-proto] .p-input::placeholder {
+  color: rgb(247 245 240 / 34%);
+}
+
+[data-proto] .p-input:hover {
+  border-color: rgb(247 245 240 / 26%);
+}
+
+[data-proto] .p-input:focus {
+  border-color: var(--p-gold);
+  background: var(--p-ink-raised);
+}
+
+/* Selectable pill (radio dressed as a button) */
+[data-proto] .p-choice {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0 1rem;
+  border: 1px solid var(--p-hairline);
+  background: var(--p-ink);
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--p-cream-70);
+  transition:
+    border-color 200ms var(--p-ease),
+    color 200ms var(--p-ease),
+    background-color 200ms var(--p-ease);
+}
+
+[data-proto] .p-choice:hover {
+  border-color: rgb(247 245 240 / 26%);
+}
+
+[data-proto] .p-choice-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgb(247 245 240 / 26%);
+  transition: background-color 200ms var(--p-ease);
+}
+
+[data-proto] .p-choice[data-selected="true"] {
+  border-color: var(--p-gold);
+  color: var(--p-gold);
+  background: var(--p-gold-tint, rgb(205 164 90 / 12%));
+}
+
+[data-proto] .p-choice[data-selected="true"] .p-choice-dot {
+  background: var(--p-gold);
+}
+
+/* --------------------------------------------------------------------------
    Focus — one visible treatment everywhere
    -------------------------------------------------------------------------- */
 

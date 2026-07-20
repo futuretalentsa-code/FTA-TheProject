@@ -1,23 +1,17 @@
 "use client";
 
-import Image from "next/image";
-import ftaLogo from "@/assets/icons/FTAlogo.jpg";
-import instagramLogo from "@/assets/icons/instagram.png";
-import twitterLogo from "@/assets/icons/twitter.png";
-
-import "./prototype/prototype.css";
-import { ProtoHeader } from "./prototype/header";
+import Link from "next/link";
+import { MarketingShell } from "./prototype/shell";
 import { Hero } from "./prototype/hero";
-import { Img, Reveal, ScrollProgress, SmoothScroll } from "./prototype/parts";
+import { Img, Reveal } from "./prototype/parts";
 import {
   coaches,
   commitments,
   contact,
   galleryItems,
-  navLinks,
-  partners,
   pathway,
   photos,
+  sponsors,
   testimonials,
   tickerItems,
 } from "./prototype/content";
@@ -25,30 +19,15 @@ import {
 /* ==========================================================================
    Public marketing homepage — the redesigned public site.
 
-   All of the redesign's styling lives under [data-proto] (see prototype.css),
-   and the wrapper below is the only place that attribute is set on a page. That
-   keeps the dark/gold marketing look fully contained to this route: the admin
-   dashboard and every other page render untouched.
+   The shared MarketingShell provides the [data-proto] styling scope, smooth
+   scroll, sticky header and footer — the same shell every marketing page uses,
+   and the only place [data-proto] is set. The dark/gold look never reaches the
+   admin dashboard or any other route.
    ========================================================================== */
-
-/* Motion gate: before paint, mark the document as motion-capable ONLY when the
-   client actually wants motion. That arms the hidden reveal start-states in
-   prototype.css. Without it (no-JS, reduced-motion, headless) everything paints
-   in its final, visible state — content is never gated on an animation. */
-const motionGate = `(function(){try{
-  if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.documentElement.setAttribute('data-proto-motion','on');
-  }
-}catch(e){}})();`;
 
 export default function Home() {
   return (
-    <div data-proto id="top">
-      <script dangerouslySetInnerHTML={{ __html: motionGate }} />
-      <SmoothScroll />
-      <ScrollProgress />
-      <ProtoHeader />
-
+    <MarketingShell>
       <main>
         <Hero />
         <Ticker />
@@ -62,9 +41,7 @@ export default function Home() {
         <Testimonials />
         <ContactCTA />
       </main>
-
-      <Footer />
-    </div>
+    </MarketingShell>
   );
 }
 
@@ -324,9 +301,9 @@ function EliteBand() {
           video analysis, and scouted fixtures against the strongest sides in the region.
         </Reveal>
         <div>
-          <a href="#contact" className="p-btn p-btn-primary">
+          <Link href="/book-trial" className="p-btn p-btn-primary">
             Ask about trials
-          </a>
+          </Link>
         </div>
       </div>
     </section>
@@ -490,7 +467,7 @@ function Partners() {
         index="06"
         kicker="Our Partners"
         title={<>Backed by the community</>}
-        intro="Local partners and sponsors who help make the academy possible. Real logos drop in here as the client delivers them."
+        intro="Local partners and sponsors who help make the academy possible — alongside football ambassadors who inspire our players."
       />
       <div
         className="mt-14 grid gap-px overflow-hidden"
@@ -500,21 +477,38 @@ function Partners() {
           border: "1px solid var(--p-hairline)",
         }}
       >
-        {partners.map((name, i) => (
+        {sponsors.map((sponsor, i) => (
           <Reveal
-            key={name}
+            key={sponsor.name}
             delay={(i % 3) * 80}
-            className="flex items-center justify-center"
+            className="flex flex-col items-center justify-center gap-1"
             style={{ background: "var(--p-ink-raised)", minHeight: 132, padding: "1.5rem" }}
+            aria-label={sponsor.name}
           >
             <span
               className="p-h3"
-              style={{ color: "var(--p-cream-50)", fontSize: "1rem", textAlign: "center" }}
+              style={{
+                color: "var(--p-cream)",
+                fontSize: sponsor.name === "Adidas" ? "1.5rem" : "1.35rem",
+                fontStyle: sponsor.name === "Adidas" ? "italic" : "normal",
+                textTransform: sponsor.name === "Adidas" ? "lowercase" : "uppercase",
+              }}
             >
-              {name}
+              {sponsor.mark}
             </span>
+            {sponsor.detail && (
+              <span className="p-meta" style={{ color: "var(--p-cream-50)", fontSize: "0.6rem" }}>
+                {sponsor.detail}
+              </span>
+            )}
           </Reveal>
         ))}
+      </div>
+      <div className="mt-8">
+        <Link href="/partners" className="p-link">
+          Meet our sponsors &amp; ambassadors
+          <span className="p-arrow">→</span>
+        </Link>
       </div>
     </Shell>
   );
@@ -584,136 +578,15 @@ function ContactCTA() {
             Talents. One session on the pitch tells you everything.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`} className="p-btn p-btn-on-gold">
+            <Link href="/book-trial" className="p-btn p-btn-on-gold">
+              Book a free trial
+            </Link>
+            <a href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`} className="p-btn p-btn-ghost-dark">
               Call {contact.phonePrimary}
-            </a>
-            <a
-              href={`https://instagram.com/${contact.instagram}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-btn p-btn-ghost-dark"
-            >
-              @{contact.instagram}
             </a>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-/* --- Footer ---------------------------------------------------------------- */
-
-function Footer() {
-  return (
-    <footer style={{ background: "var(--p-ink)", paddingTop: "var(--p-bay-tight)", paddingBottom: "2.5rem" }}>
-      <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] lg:gap-20">
-          <div className="flex flex-col gap-5">
-            <div className="flex items-center gap-3">
-              <span className="grid place-items-center overflow-hidden rounded-full" style={{ width: 46, height: 46, border: "1px solid var(--p-hairline)" }}>
-                <Image src={ftaLogo} alt="Future Talents Academy crest" width={46} height={46} className="object-cover" />
-              </span>
-              <span className="p-h3" style={{ fontSize: 15 }}>
-                Future Talents
-                <span className="block p-meta" style={{ color: "var(--p-gold)", marginTop: 3 }}>
-                  Academy
-                </span>
-              </span>
-            </div>
-            <p className="p-body" style={{ fontSize: "0.9rem", maxWidth: "34ch" }}>
-              Developing skillful, confident footballers in Dubai — one session at a time.
-            </p>
-            <div className="mt-1 flex gap-2.5">
-              {[
-                [instagramLogo, `https://instagram.com/${contact.instagram}`, "Instagram"],
-                [twitterLogo, "#top", "X / Twitter"],
-              ].map(([src, href, label], i) => (
-                <a
-                  key={i}
-                  href={href as string}
-                  aria-label={`Future Talents Academy on ${label}`}
-                  target={typeof href === "string" && href.startsWith("http") ? "_blank" : undefined}
-                  rel="noopener noreferrer"
-                  className="grid place-items-center rounded-full transition-colors"
-                  style={{ width: 40, height: 40, border: "1px solid var(--p-hairline)" }}
-                  onMouseEnter={(e) => (e.currentTarget.style.borderColor = "var(--p-gold)")}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = "var(--p-hairline)")}
-                >
-                  <Image src={src as typeof instagramLogo} alt="" width={18} height={18} className="object-contain" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          <FooterCol
-            heading="Explore"
-            links={navLinks.map(([l, h]) => [l, h] as const)}
-          />
-          <div className="flex flex-col gap-4">
-            <h3 className="p-meta" style={{ color: "var(--p-cream-50)" }}>
-              Contact
-            </h3>
-            <address className="p-body not-italic" style={{ fontSize: "0.9rem", lineHeight: 1.9 }}>
-              {contact.location}
-              <br />
-              <a href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`} className="hover:text-[color:var(--p-gold)]">
-                {contact.phonePrimary}
-              </a>
-              <br />
-              <a href={`tel:${contact.phoneSecondary.replace(/\s/g, "")}`} className="hover:text-[color:var(--p-gold)]">
-                {contact.phoneSecondary}
-              </a>
-              <br />
-              <a href={`https://${contact.site}`} className="hover:text-[color:var(--p-gold)]">
-                {contact.site}
-              </a>
-            </address>
-          </div>
-        </div>
-
-        <div
-          className="mt-16 flex flex-wrap items-center justify-between gap-3 pt-6"
-          style={{ borderTop: "1px solid var(--p-hairline)" }}
-        >
-          <span className="p-meta" style={{ color: "var(--p-cream-50)" }}>
-            © 2026 Future Talents Academy
-          </span>
-          <span className="p-meta" style={{ color: "var(--p-cream-50)" }}>
-            Prototype — Damac Hills, Dubai
-          </span>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
-function FooterCol({
-  heading,
-  links,
-}: {
-  heading: string;
-  links: ReadonlyArray<readonly [string, string]>;
-}) {
-  return (
-    <nav className="flex flex-col gap-4" aria-label={heading}>
-      <h3 className="p-meta" style={{ color: "var(--p-cream-50)" }}>
-        {heading}
-      </h3>
-      <div className="flex flex-col gap-3">
-        {links.map(([label, href]) => (
-          <a
-            key={label}
-            href={href}
-            className="p-body transition-colors"
-            style={{ fontSize: "0.9rem", margin: 0 }}
-            onMouseEnter={(e) => (e.currentTarget.style.color = "var(--p-gold)")}
-            onMouseLeave={(e) => (e.currentTarget.style.color = "")}
-          >
-            {label}
-          </a>
-        ))}
-      </div>
-    </nav>
   );
 }

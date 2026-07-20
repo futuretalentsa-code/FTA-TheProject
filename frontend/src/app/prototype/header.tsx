@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import { navLinks } from "./content";
@@ -66,7 +67,7 @@ export function ProtoHeader() {
           height: 76,
         }}
       >
-        <a href="#top" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <span
             className="grid place-items-center overflow-hidden rounded-full"
             style={{ width: 44, height: 44, border: "1px solid var(--p-hairline)" }}
@@ -79,11 +80,11 @@ export function ProtoHeader() {
               Academy
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {navLinks.map(([label, href]) => (
-            <a
+            <Link
               key={href}
               href={href}
               className="p-meta transition-colors"
@@ -92,7 +93,7 @@ export function ProtoHeader() {
               onMouseLeave={(e) => (e.currentTarget.style.color = "var(--p-cream-70)")}
             >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -100,9 +101,9 @@ export function ProtoHeader() {
             display rule outranks Tailwind's `hidden`, so hiding the button
             directly wouldn't take. */}
         <div className="hidden lg:block">
-          <a href="#contact" className="p-btn p-btn-primary" style={{ minHeight: 46, padding: "0 1.4rem" }}>
+          <Link href="/book-trial" className="p-btn p-btn-primary" style={{ minHeight: 46, padding: "0 1.4rem" }}>
             Book a Trial
-          </a>
+          </Link>
         </div>
 
         <button
@@ -163,7 +164,7 @@ export function ProtoHeader() {
         }}
       >
         {navLinks.map(([label, href], i) => (
-          <a
+          <Link
             key={href}
             href={href}
             onClick={() => setOpen(false)}
@@ -177,11 +178,11 @@ export function ProtoHeader() {
               {String(i + 1).padStart(2, "0")}
             </span>
             {label}
-          </a>
+          </Link>
         ))}
-        <a href="#contact" onClick={() => setOpen(false)} className="p-btn p-btn-primary" style={{ marginTop: "1.5rem" }}>
+        <Link href="/book-trial" onClick={() => setOpen(false)} className="p-btn p-btn-primary" style={{ marginTop: "1.5rem" }}>
           Book a Trial
-        </a>
+        </Link>
       </div>
     </header>
   );

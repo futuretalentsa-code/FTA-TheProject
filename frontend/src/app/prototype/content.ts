@@ -184,25 +184,40 @@ export const testimonials = [
   },
 ] as const;
 
+// Anchors are absolute (/#…) so the nav works from every page, not just home.
 export const navLinks = [
-  ["Academy", "#academy"],
-  ["Pathway", "#pathway"],
-  ["Coaches", "#coaches"],
-  ["Venue", "#venue"],
-  ["Partners", "#partners"],
+  ["Academy", "/#academy"],
+  ["Pathway", "/#pathway"],
+  ["Coaches", "/#coaches"],
+  ["Venue", "/#venue"],
+  ["Partners", "/partners"],
 ] as const;
 
 /**
- * Sponsor/partner names are placeholders for the client's real logo assets.
- * When those arrive, render each as an <Img>/logo swap in the Partners section.
+ * Real academy sponsors. `mark` is a text stand-in for the logo — swap each for
+ * the client's real logo asset (an <Img> or <Image>) when they arrive.
  */
-export const partners = [
-  "[Partner 1]",
-  "[Partner 2]",
-  "[Partner 3]",
-  "[Partner 4]",
-  "[Partner 5]",
-  "[Partner 6]",
+export const sponsors = [
+  { name: "First Access Properties", mark: "FA", detail: "Properties" },
+  { name: "YAY Food", mark: "YAY", detail: "Food" },
+  { name: "YAY Portal", mark: "YAY", detail: "Portal" },
+  { name: "YAY Drive", mark: "YAY", detail: "Drive" },
+  { name: "Adidas", mark: "adidas", detail: "" },
+] as const;
+
+export const ambassadors = [
+  {
+    name: "Madjid Bougherra",
+    initials: "MB",
+    role: "Ambassador",
+    bio: "Current manager of the Algeria A' National Team and a former professional for the same side with 70 international caps — he captained Algeria at the 2014 FIFA World Cup.",
+  },
+  {
+    name: "Islam Slimani",
+    initials: "IS",
+    role: "Ambassador",
+    bio: "An active professional currently playing in Brazil and Algeria's all-time leading scorer. His experience across the Premier League and Ligue 1 brings invaluable insight and inspiration to our young talents.",
+  },
 ] as const;
 
 export const contact = {

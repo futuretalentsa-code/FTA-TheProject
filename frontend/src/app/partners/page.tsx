@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { AcademyHeader } from "@/components/academy-header";
-import { AmbassadorCard } from "@/components/ambassador-card";
-import { SponsorsStrip } from "@/components/sponsors-strip";
+import { MarketingShell } from "../prototype/shell";
+import { Reveal } from "../prototype/parts";
+import { ambassadors, sponsors } from "../prototype/content";
 
 export const metadata: Metadata = {
   title: "Sponsors & Ambassadors | Future Talents Academy",
@@ -10,95 +9,143 @@ export const metadata: Metadata = {
     "Meet the sponsors and football ambassadors supporting Future Talents Academy in Dubai.",
 };
 
-const ambassadors = [
-  {
-    name: "Madjid Bougherra",
-    initials: "MB",
-    bio: "One of the ambassadors of Future Talents Academy is the current football manager of Algeria A' National Team and a former professional football player of the same team with 70 international caps and, and he served as team's captain for the 2014 FIFA World Cup.",
-  },
-  {
-    name: "Islam Slimani",
-    initials: "IS",
-    bio: "Islam Slimani, the ambassador for Future Talent Academy, is an active professional footballer currently playing for Coritiba in Brazil. With a storied career, he has been Algeria's all-time leading scorer, and his experience in top leagues such as the Premier League and Ligue 1 brings invaluable insights and inspiration to our young talents.",
-  },
-] as const;
-
 export default function PartnersPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#0e0d0c] text-[#f7f5f0]">
-      <AcademyHeader />
-
-      <section className="relative overflow-hidden border-b border-white/10 px-6 py-24 sm:py-32">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgba(205,164,90,0.17),transparent_32%)]" />
-        <div className="absolute -right-20 top-10 size-[360px] rounded-full border border-gold/10" />
-        <div className="absolute -right-4 top-24 size-[230px] rounded-full border border-gold/10" />
-        <div className="relative mx-auto max-w-[1320px]">
-          <span className="font-display text-[13px] font-medium uppercase tracking-[0.16em] text-gold">
-            The team behind the team
-          </span>
-          <h1 className="mt-5 max-w-[12ch] font-display text-[clamp(48px,9vw,112px)] font-bold uppercase leading-[0.9] tracking-[-0.025em]">
-            Sponsors &amp; Ambassadors
-          </h1>
-          <p className="mt-8 max-w-[58ch] text-base leading-[1.75] text-white/60 sm:text-lg">
-            Proudly supported by partners and football leaders who share our
-            commitment to developing the next generation of talent.
-          </p>
-        </div>
-      </section>
-
-      <section id="sponsors" className="bg-black px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-[1320px]">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-            <div>
-              <span className="font-display text-[13px] font-medium uppercase tracking-[0.16em] text-gold">
-                Our Sponsors
-              </span>
-              <h2 className="mt-3 font-display text-[clamp(32px,5vw,52px)] font-bold uppercase leading-none">
-                Partners in our mission
-              </h2>
-            </div>
-            <p className="max-w-[42ch] text-sm leading-[1.7] text-white/50">
-              Organizations helping us create more opportunities for young
-              footballers to learn, compete, and grow.
+    <MarketingShell>
+      <main>
+        {/* Hero */}
+        <section
+          style={{
+            paddingTop: "calc(76px + clamp(2.5rem, 7vw, 5rem))",
+            paddingBottom: "clamp(3rem, 7vw, 5.5rem)",
+            borderBottom: "1px solid var(--p-hairline)",
+          }}
+        >
+          <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
+            <div className="p-rule" style={{ maxWidth: 340, marginBottom: "1.5rem" }} />
+            <span className="p-meta" style={{ color: "var(--p-gold)" }}>
+              The team behind the team
+            </span>
+            <Reveal as="h1" variant="mask" className="p-display" style={{ marginTop: "1rem", maxWidth: "12ch" }}>
+              Sponsors &amp; ambassadors
+            </Reveal>
+            <p className="p-body" style={{ marginTop: "1.5rem", maxWidth: "56ch" }}>
+              Proudly supported by partners and football leaders who share our commitment
+              to developing the next generation of talent.
             </p>
           </div>
-          <SponsorsStrip />
-        </div>
-      </section>
+        </section>
 
-      <section id="ambassadors" className="px-6 py-20 sm:py-28">
-        <div className="mx-auto max-w-[1180px]">
-          <div className="mb-12 text-center sm:mb-16">
-            <span className="font-display text-[13px] font-medium uppercase tracking-[0.16em] text-gold">
-              Our Ambassadors
-            </span>
-            <h2 className="mt-3 font-display text-[clamp(34px,6vw,62px)] font-bold uppercase leading-none">
-              Experience that inspires
-            </h2>
+        {/* Sponsors */}
+        <section id="sponsors" style={{ background: "var(--p-ink-raised)", paddingBlock: "var(--p-bay)" }}>
+          <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+              <div className="flex flex-col gap-3">
+                <div className="p-rule" style={{ maxWidth: 260 }} />
+                <span className="p-meta" style={{ color: "var(--p-gold)" }}>
+                  Our sponsors
+                </span>
+                <h2 className="p-h2" style={{ maxWidth: "16ch" }}>
+                  Partners in our mission
+                </h2>
+              </div>
+              <p className="p-body" style={{ maxWidth: "40ch" }}>
+                Organizations helping us create more opportunities for young footballers to
+                learn, compete, and grow.
+              </p>
+            </div>
+
+            <div
+              className="mt-14 grid gap-px overflow-hidden"
+              style={{
+                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                background: "var(--p-hairline)",
+                border: "1px solid var(--p-hairline)",
+              }}
+            >
+              {sponsors.map((sponsor, i) => (
+                <Reveal
+                  key={sponsor.name}
+                  delay={(i % 3) * 80}
+                  className="flex flex-col items-center justify-center gap-1.5"
+                  style={{ background: "var(--p-ink-raised)", minHeight: 160, padding: "1.75rem" }}
+                  aria-label={sponsor.name}
+                >
+                  <span
+                    className="p-h3"
+                    style={{
+                      color: "var(--p-cream)",
+                      fontSize: sponsor.name === "Adidas" ? "1.9rem" : "1.7rem",
+                      fontStyle: sponsor.name === "Adidas" ? "italic" : "normal",
+                      textTransform: sponsor.name === "Adidas" ? "lowercase" : "uppercase",
+                    }}
+                  >
+                    {sponsor.mark}
+                  </span>
+                  {sponsor.detail && (
+                    <span className="p-meta" style={{ color: "var(--p-cream-50)", fontSize: "0.62rem" }}>
+                      {sponsor.detail}
+                    </span>
+                  )}
+                </Reveal>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="flex flex-col gap-8 sm:gap-12">
-            {ambassadors.map((ambassador, index) => (
-              <AmbassadorCard
-                bio={ambassador.bio}
-                initials={ambassador.initials}
-                key={ambassador.name}
-                name={ambassador.name}
-                reverse={index % 2 === 1}
-              />
-            ))}
+        {/* Ambassadors */}
+        <section id="ambassadors" style={{ paddingBlock: "var(--p-bay)" }}>
+          <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
+            <div className="flex flex-col gap-3">
+              <div className="p-rule" style={{ maxWidth: 260 }} />
+              <span className="p-meta" style={{ color: "var(--p-gold)" }}>
+                Our ambassadors
+              </span>
+              <h2 className="p-h2" style={{ maxWidth: "16ch" }}>
+                Experience that inspires
+              </h2>
+            </div>
+
+            <div className="mt-16 flex flex-col">
+              {ambassadors.map((amb) => (
+                <Reveal
+                  key={amb.name}
+                  className="grid items-start gap-6 border-t md:grid-cols-[10rem_1fr] md:gap-12"
+                  style={{ borderColor: "var(--p-hairline)", paddingBlock: "clamp(2rem, 4vw, 3.25rem)" }}
+                >
+                  <div
+                    className="grid place-items-center"
+                    style={{
+                      width: 120,
+                      height: 120,
+                      border: "1px solid var(--p-gold-dim)",
+                      background: "var(--p-ink-raised)",
+                    }}
+                  >
+                    <span className="p-numeral" style={{ fontSize: "3rem", color: "var(--p-gold)" }}>
+                      {amb.initials}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-4">
+                    <div className="flex flex-col gap-1.5">
+                      <span className="p-meta" style={{ color: "var(--p-gold)" }}>
+                        {amb.role}
+                      </span>
+                      <h3 className="p-h2" style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)" }}>
+                        {amb.name}
+                      </h3>
+                    </div>
+                    <p className="p-body" style={{ maxWidth: "62ch" }}>
+                      {amb.bio}
+                    </p>
+                  </div>
+                </Reveal>
+              ))}
+              <div style={{ borderTop: "1px solid var(--p-hairline)" }} />
+            </div>
           </div>
-        </div>
-      </section>
-
-      <footer className="border-t border-white/10 bg-black px-6 py-8">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 text-sm text-white/45">
-          <span>© 2026 Future Talents Academy</span>
-          <Link className="font-semibold text-gold hover:text-[#e0b563]" href="/">
-            Back to home →
-          </Link>
-        </div>
-      </footer>
-    </main>
+        </section>
+      </main>
+    </MarketingShell>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Img, Reveal, useParallax } from "./parts";
 import { photos } from "./content";
 
@@ -89,9 +90,9 @@ export function Hero() {
             real league competition, and a club that plays for more than the scoreline.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#contact" className="p-btn p-btn-primary">
+            <Link href="/book-trial" className="p-btn p-btn-primary">
               Book a free trial
-            </a>
+            </Link>
             <a href="#pathway" className="p-btn">
               See the pathway
             </a>
