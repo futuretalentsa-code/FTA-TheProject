@@ -90,7 +90,7 @@ Two of `source.md`'s original six are resolved (above: no parent accounts, two e
 
 ## Deployment
 
-The client owns a domain on Hostinger. Because the app is full-stack Next.js, it **cannot** be split into "static frontend on Hostinger + API elsewhere" the way a Vite+Express build could — Server Components and Route Handlers need a Node host. Expect to deploy to Vercel or Render and point the Hostinger domain there via DNS.
+The client owns a domain on Hostinger. **Confirmed 2026-07-20: Hostinger's plan supports Node.js app hosting**, via hPanel's Node.js App Manager — a persistent Node process (not serverless), similar in shape to Render. The whole application deploys there directly: `npm run build` then `npm run start`, env vars set in the panel, domain pointed at the app. No separate Vercel/Render host is needed. Full deploy walkthrough: `../FTA-Docs/backend-plan/source/backend-plan.md`, Section 14. Some panel-specific details (exact build/start command fields, HTTPS provisioning) still need confirming once actually inside hPanel — that section flags what to double-check.
 
 ## Repository state
 
