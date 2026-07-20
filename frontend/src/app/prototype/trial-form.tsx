@@ -1,7 +1,6 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Reveal } from "./parts";
 
 /* Age from a YYYY-MM-DD string, computed client-side as the DOB is entered. */
 function calculateAge(dateOfBirth: string) {
@@ -64,12 +63,13 @@ export function TrialForm() {
   }
 
   return (
-    <Reveal variant="mask">
-      <form
-        onSubmit={handleSubmit}
-        style={{ border: "1px solid var(--p-hairline)", background: "var(--p-ink-raised)" }}
-      >
-        {/* Step 01 — player */}
+    // The form is always visible — critical, interactive content is never gated
+    // behind a scroll-reveal (it can fail to fire and leave the page blank).
+    <form
+      onSubmit={handleSubmit}
+      style={{ border: "1px solid var(--p-hairline)", background: "var(--p-ink-raised)" }}
+    >
+      {/* Step 01 — player */}
         <fieldset style={{ padding: "clamp(1.5rem, 4vw, 2.75rem)", border: 0, margin: 0 }}>
           <legend className="sr-only">Player details</legend>
           <StepHead step="01" kicker="Registration" title="Player details" />
@@ -275,6 +275,5 @@ export function TrialForm() {
           </p>
         </div>
       </form>
-    </Reveal>
   );
 }
