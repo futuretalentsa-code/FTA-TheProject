@@ -22,14 +22,27 @@ export const metadata: Metadata = {
     "Structured football coaching for players aged 4–18 at Damac Hills, Dubai.",
 };
 
+/* Runs before paint on every page, so the public site's reveal animations have
+   their motion state resolved before first paint (no flash), while marking the
+   <html> element — which is why <html> carries suppressHydrationWarning. It only
+   affects [data-proto] [data-reveal] elements, so admin/other pages are inert. */
+const motionGate = `(function(){try{
+  if(!window.matchMedia||!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.documentElement.setAttribute('data-proto-motion','on');
+  }
+}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html className={`${manrope.variable} ${oswald.variable}`} lang="en">
-      <body>{children}</body>
+    <html className={`${manrope.variable} ${oswald.variable}`} lang="en" suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: motionGate }} />
+        {children}
+      </body>
     </html>
   );
 }
