@@ -1,11 +1,10 @@
 import { Schema, model, models, type HydratedDocument } from "mongoose";
 import { getNextSequence } from "./Counter";
 
-// Field list follows admin-dashboard-content.md section 7. Exact fields,
-// required consent language, and retention rules are still open client
-// decisions (source.md open questions #4) — treat this shape as the current
-// working draft, not final. Emergency/medical fields are sensitive: never
-// project them in list-view queries, only in the single-record detail fetch.
+// Mirrors the client-approved trial-registration form exactly (see
+// src/app/prototype/trial-form.tsx). Fields the form does not collect are
+// intentionally absent. `status` and `notes` are here for the admin dashboard
+// workflow, not the public form.
 export type RegistrationStatus = "new" | "reviewing" | "approved" | "rejected" | "archived";
 
 const noteSchema = new Schema(
@@ -18,46 +17,24 @@ const noteSchema = new Schema(
 
 const registrationSchema = new Schema(
   {
+    // Human-readable id shown in the dashboard, e.g. REG-1042. Set on first save.
     reference: { type: String, unique: true },
 
     player: {
-      fullName: { type: String, required: true },
+      fullName: { type: String, required: true, trim: true },
       dob: { type: Date, required: true },
-      gender: String,
-      nationality: String,
-      school: String,
-      previousExperience: String,
-      preferredPosition: String,
+      age: { type: Number, required: true, min: 3, max: 99 },
     },
 
-    program: { type: Schema.Types.ObjectId, ref: "Program", required: true },
+    previousTeam: {
+      played: { type: Boolean, required: true },
+      teamName: { type: String, trim: true },
+    },
 
     guardian: {
-      fullName: { type: String, required: true },
-      relationship: { type: String, required: true },
-      email: { type: String, required: true },
-      primaryPhone: { type: String, required: true },
-      altPhone: String,
-      address: String,
-    },
-
-    // Sensitive — see module comment above.
-    emergency: {
-      contactName: String,
-      relationship: String,
-      phone: String,
-      medicalConditions: String,
-      allergies: String,
-      medication: String,
-      notes: String,
-    },
-
-    consent: {
-      termsAccepted: { type: Boolean, required: true },
-      medicalDeclarationAccepted: { type: Boolean, required: true },
-      photoConsent: { type: Boolean, default: false },
-      consentVersion: { type: String, default: "1.0" },
-      submittedAt: { type: Date, default: Date.now },
+      relationship: { type: String, required: true, trim: true },
+      email: { type: String, required: true, trim: true, lowercase: true },
+      phone: { type: String, required: true, trim: true },
     },
 
     status: {
@@ -65,11 +42,11 @@ const registrationSchema = new Schema(
       enum: ["new", "reviewing", "approved", "rejected", "archived"] satisfies RegistrationStatus[],
       default: "new",
     },
-    rejectionReason: String,
 
+    // Added by admins in the dashboard; empty when a registration first arrives.
     notes: { type: [noteSchema], default: [] },
   },
-  { timestamps: true },
+  { timestamps: true }, // createdAt is the submission time; updatedAt tracks admin edits
 );
 
 registrationSchema.pre("save", async function (this: HydratedDocument<{ reference?: string }>) {
@@ -79,6 +56,7 @@ registrationSchema.pre("save", async function (this: HydratedDocument<{ referenc
   }
 });
 
-registrationSchema.index({ program: 1, status: 1 });
+// The dashboard list is "newest first, filtered by status".
+registrationSchema.index({ status: 1, createdAt: -1 });
 
 export default models.Registration || model("Registration", registrationSchema);
