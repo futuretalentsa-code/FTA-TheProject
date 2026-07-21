@@ -67,7 +67,7 @@ export function ProtoHeader() {
           height: 76,
         }}
       >
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+        <Link href="/#top" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <span
             className="grid place-items-center overflow-hidden rounded-full"
             style={{ width: 44, height: 44, border: "1px solid var(--p-hairline)" }}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { MarketingShell } from "../prototype/shell";
-import { TrialForm } from "../prototype/trial-form";
-import { Reveal } from "../prototype/parts";
+import { MarketingShell } from "../components/shell";
+import { TrialForm } from "../components/trial-form";
+import { Reveal } from "../components/parts";
 
 export const metadata: Metadata = {
   title: "Book a Trial | Future Talents Academy",

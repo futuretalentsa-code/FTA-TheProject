@@ -281,7 +281,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Forms — squared, hairline, gold on focus. Same register as the rest.
+   Forms — minimal transparent fields, hairline underline, gold on focus.
    -------------------------------------------------------------------------- */
 
 [data-proto] .p-label {
@@ -292,23 +292,26 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--p-cream-70);
+  color: var(--p-cream-50);
+  transition: color 500ms var(--p-ease);
 }
 
 [data-proto] .p-input {
   width: 100%;
   min-height: 52px;
-  padding: 0.85rem 1rem;
-  background: var(--p-ink);
-  border: 1px solid var(--p-hairline);
+  padding: 0.85rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(247 245 240 / 20%);
+  border-radius: 0;
   color: var(--p-cream);
   font-family: var(--font-manrope), sans-serif;
   font-size: 1rem;
   outline: none;
   color-scheme: dark;
   transition:
-    border-color 200ms var(--p-ease),
-    background-color 200ms var(--p-ease);
+    border-color 500ms var(--p-ease),
+    color 500ms var(--p-ease);
 }
 
 [data-proto] .p-input::placeholder {
@@ -316,12 +319,13 @@
 }
 
 [data-proto] .p-input:hover {
-  border-color: rgb(247 245 240 / 26%);
+  border-color: rgb(247 245 240 / 42%);
 }
 
 [data-proto] .p-input:focus {
-  border-color: var(--p-gold);
-  background: var(--p-ink-raised);
+  border-color: #e2c044;
+  background: transparent;
+  outline: none;
 }
 
 /* Selectable pill (radio dressed as a button) */
@@ -329,12 +333,13 @@
   display: flex;
   cursor: pointer;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.6rem;
   min-height: 52px;
   padding: 0 1rem;
-  border: 1px solid var(--p-hairline);
-  background: var(--p-ink);
+  border: 0;
+  border-bottom: 1px solid rgb(247 245 240 / 20%);
+  background: transparent;
   font-family: var(--font-oswald), sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
@@ -342,13 +347,14 @@
   text-transform: uppercase;
   color: var(--p-cream-70);
   transition:
-    border-color 200ms var(--p-ease),
-    color 200ms var(--p-ease),
-    background-color 200ms var(--p-ease);
+    border-color 500ms var(--p-ease),
+    color 500ms var(--p-ease),
+    transform 500ms var(--p-ease);
 }
 
 [data-proto] .p-choice:hover {
-  border-color: rgb(247 245 240 / 26%);
+  border-color: rgb(247 245 240 / 42%);
+  transform: translateY(-1px);
 }
 
 [data-proto] .p-choice-dot {
@@ -360,9 +366,9 @@
 }
 
 [data-proto] .p-choice[data-selected="true"] {
-  border-color: var(--p-gold);
-  color: var(--p-gold);
-  background: var(--p-gold-tint, rgb(205 164 90 / 12%));
+  border-color: #e2c044;
+  color: #e2c044;
+  background: transparent;
 }
 
 [data-proto] .p-choice[data-selected="true"] .p-choice-dot {

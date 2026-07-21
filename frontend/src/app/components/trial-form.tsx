@@ -66,8 +66,8 @@ export function TrialForm() {
     // The form is always visible — critical, interactive content is never gated
     // behind a scroll-reveal (it can fail to fire and leave the page blank).
     <form
+      className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] shadow-[0_28px_90px_rgba(0,0,0,0.22)] backdrop-blur-sm"
       onSubmit={handleSubmit}
-      style={{ border: "1px solid var(--p-hairline)", background: "var(--p-ink-raised)" }}
     >
       {/* Step 01 — player */}
         <fieldset style={{ padding: "clamp(1.5rem, 4vw, 2.75rem)", border: 0, margin: 0 }}>
@@ -182,7 +182,7 @@ export function TrialForm() {
             border: 0,
             borderTop: "1px solid var(--p-hairline)",
             margin: 0,
-            background: "rgb(10 9 8 / 35%)",
+            background: "transparent",
           }}
         >
           <legend className="sr-only">Parent contact</legend>
@@ -266,7 +266,11 @@ export function TrialForm() {
               API to store and send trial requests.
             </div>
           )}
-          <button type="submit" className="p-btn p-btn-primary" style={{ width: "100%" }}>
+          <button
+            type="submit"
+            className="p-btn p-btn-primary rounded-full transition-all duration-500 ease-out hover:scale-[1.01]"
+            style={{ width: "100%" }}
+          >
             Submit trial request
           </button>
           <p className="p-body" style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--p-cream-50)" }}>

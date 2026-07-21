@@ -126,12 +126,77 @@ export const pathway = [
   },
 ] as const;
 
-export const coaches = [
-  { name: "[Coach name]", role: "Head Coach", photo: photos.huddleWhite },
-  { name: "[Coach name]", role: "Foundation Lead", photo: photos.touchline },
-  { name: "[Coach name]", role: "Goalkeeping", photo: photos.cityPitch },
-  { name: "[Coach name]", role: "Strength & Conditioning", photo: photos.bootlace },
-] as const;
+export type StaffMember = {
+  name: string;
+  role: string;
+  imageUrl: string;
+  bio: string;
+};
+
+const staffPlaceholder = "/images/staff-placeholder.svg";
+
+export const staffData = {
+  leadership: [
+    {
+      name: "[Founder Name]",
+      role: "Founder & CEO",
+      imageUrl: staffPlaceholder,
+      bio: "Guides the academy's vision, culture, and long-term mission to create meaningful football pathways for young players in Dubai.",
+    },
+  ],
+  technical: [
+    {
+      name: "[Head Coach Name]",
+      role: "Head Coach",
+      imageUrl: staffPlaceholder,
+      bio: "Leads the academy's coaching methodology and ensures every age group follows a clear, progressive player-development pathway.",
+    },
+    {
+      name: "[Coach Name]",
+      role: "Senior Coach",
+      imageUrl: staffPlaceholder,
+      bio: "Builds technically confident players through purposeful sessions focused on decision-making, movement, and game understanding.",
+    },
+    {
+      name: "[Coach Name]",
+      role: "Foundation Coach",
+      imageUrl: staffPlaceholder,
+      bio: "Creates an energetic learning environment that develops strong fundamentals, confidence, and a lasting love of football.",
+    },
+    {
+      name: "[Coach Name]",
+      role: "Goalkeeping Coach",
+      imageUrl: staffPlaceholder,
+      bio: "Provides specialist training in positioning, handling, distribution, communication, and match-ready decision-making.",
+    },
+  ],
+  specialists: [
+    {
+      name: "[Specialist Name]",
+      role: "Baby Group Specialist",
+      imageUrl: staffPlaceholder,
+      bio: "Introduces our youngest players to movement and the ball through welcoming, age-appropriate sessions built around play.",
+    },
+    {
+      name: "[Staff Name]",
+      role: "Media Manager",
+      imageUrl: staffPlaceholder,
+      bio: "Captures academy life and shares the stories, milestones, and matchday moments that connect our football community.",
+    },
+    {
+      name: "[Staff Name]",
+      role: "Admin Assistant",
+      imageUrl: staffPlaceholder,
+      bio: "Supports players and families with registrations, schedules, communication, and the details that keep the academy moving.",
+    },
+    {
+      name: "[Staff Name]",
+      role: "Operations Coordinator",
+      imageUrl: staffPlaceholder,
+      bio: "Coordinates training logistics, matchday requirements, and academy operations across every program and age group.",
+    },
+  ],
+} satisfies Record<"leadership" | "technical" | "specialists", StaffMember[]>;
 
 export const galleryItems = [
   { photo: photos.keeperGolden, caption: "Portraits", span: "wide" },
@@ -187,8 +252,10 @@ export const testimonials = [
 // Anchors are absolute (/#…) so the nav works from every page, not just home.
 export const navLinks = [
   ["Academy", "/#academy"],
+  ["About Us", "/about"],
   ["Pathway", "/#pathway"],
   ["Coaches", "/#coaches"],
+  ["Schedule", "/schedule"],
   ["Venue", "/#venue"],
   ["Partners", "/partners"],
 ] as const;
@@ -210,13 +277,13 @@ export const ambassadors = [
     name: "Madjid Bougherra",
     initials: "MB",
     role: "Ambassador",
-    bio: "Current manager of the Algeria A' National Team and a former professional for the same side with 70 international caps — he captained Algeria at the 2014 FIFA World Cup.",
+    bio: "One of the ambassadors of Future Talents Academy is the current football manager of Algeria A' National Team and a former professional football player of the same team with 70 international caps and, and he served as team's captain for the 2014 FIFA World Cup.",
   },
   {
     name: "Islam Slimani",
     initials: "IS",
     role: "Ambassador",
-    bio: "An active professional currently playing in Brazil and Algeria's all-time leading scorer. His experience across the Premier League and Ligue 1 brings invaluable insight and inspiration to our young talents.",
+    bio: "Islam Slimani, the ambassador for Future Talent Academy, is an active professional footballer currently playing for Coritiba in Brazil. With a storied career, he has been Algeria's all-time leading scorer, and his experience in top leagues such as the Premier League and Ligue 1 brings invaluable insights and inspiration to our young talents.",
   },
 ] as const;
 

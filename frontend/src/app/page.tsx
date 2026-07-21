@@ -1,20 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { MarketingShell } from "./prototype/shell";
-import { Hero } from "./prototype/hero";
-import { Img, Reveal } from "./prototype/parts";
+import { MarketingShell } from "./components/shell";
+import { Hero } from "./components/hero";
+import { Img, Reveal } from "./components/parts";
+import { SponsorsStrip } from "./components/sponsors-strip";
+import { StaffCard } from "./components/staff-card";
+import { ContactSection } from "./components/contact-section";
 import {
-  coaches,
   commitments,
   contact,
   galleryItems,
   pathway,
   photos,
-  sponsors,
+  staffData,
   testimonials,
   tickerItems,
-} from "./prototype/content";
+} from "./components/content";
 
 /* ==========================================================================
    Public marketing homepage — the redesigned public site.
@@ -40,6 +42,7 @@ export default function Home() {
         <Partners />
         <Testimonials />
         <ContactCTA />
+        <ContactSection />
       </main>
     </MarketingShell>
   );
@@ -314,43 +317,64 @@ function EliteBand() {
 
 function Coaches() {
   return (
-    <Shell id="coaches">
+    <Shell id="coaches" bg="#141210">
       <SectionHead
         index="03"
         kicker="The Staff"
         title={<>Coaches who know every player by name</>}
         intro="Certified staff working to a shared curriculum — the same faces, season after season."
       />
-      <div
-        className="mt-16 grid gap-x-6 gap-y-12"
-        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}
-      >
-        {coaches.map((coach, i) => (
-          <Reveal key={coach.role} delay={i * 90} className="p-media-hover group flex flex-col gap-5">
-            <figure className="p-media relative overflow-hidden" style={{ aspectRatio: "3 / 4" }}>
-              <div className="p-media-tone h-full">
-                <Img
-                  photo={coach.photo}
-                  sizes="(max-width: 640px) 100vw, 22vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="p-scrim p-scrim-card" />
-              <span
-                className="p-numeral absolute left-4 top-4"
-                style={{ fontSize: "1.4rem", color: "var(--p-cream)", zIndex: "var(--z-media-overlay)", opacity: 0.55 }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-            </figure>
-            <div className="flex flex-col gap-1.5">
-              <h3 className="p-h3">{coach.name}</h3>
-              <span className="p-meta" style={{ color: "var(--p-gold)" }}>
-                {coach.role}
-              </span>
-            </div>
-          </Reveal>
-        ))}
+
+      <div className="mt-16">
+        <div className="mb-7 flex items-center gap-5">
+          <h3 className="p-meta shrink-0 text-[#e2c044]">Leadership</h3>
+          <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+        </div>
+        <div className="mx-auto max-w-[720px]">
+          {staffData.leadership.map((member) => (
+            <StaffCard
+              key={member.role}
+              member={member}
+              variant="leadership"
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-20 sm:mt-24">
+        <div className="mb-7 flex items-center gap-5">
+          <h3 className="p-meta shrink-0 text-[#e2c044]">Technical Staff</h3>
+          <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {staffData.technical.map((member, index) => (
+            <StaffCard
+              delay={index * 80}
+              key={member.role}
+              member={member}
+              variant="technical"
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-20 sm:mt-24">
+        <div className="mb-7 flex items-center gap-5">
+          <h3 className="p-meta shrink-0 text-[#e2c044]">
+            Specialists &amp; Support
+          </h3>
+          <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {staffData.specialists.map((member, index) => (
+            <StaffCard
+              delay={index * 80}
+              key={member.role}
+              member={member}
+              variant="specialist"
+            />
+          ))}
+        </div>
       </div>
     </Shell>
   );
@@ -469,41 +493,7 @@ function Partners() {
         title={<>Backed by the community</>}
         intro="Local partners and sponsors who help make the academy possible — alongside football ambassadors who inspire our players."
       />
-      <div
-        className="mt-14 grid gap-px overflow-hidden"
-        style={{
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          background: "var(--p-hairline)",
-          border: "1px solid var(--p-hairline)",
-        }}
-      >
-        {sponsors.map((sponsor, i) => (
-          <Reveal
-            key={sponsor.name}
-            delay={(i % 3) * 80}
-            className="flex flex-col items-center justify-center gap-1"
-            style={{ background: "var(--p-ink-raised)", minHeight: 132, padding: "1.5rem" }}
-            aria-label={sponsor.name}
-          >
-            <span
-              className="p-h3"
-              style={{
-                color: "var(--p-cream)",
-                fontSize: sponsor.name === "Adidas" ? "1.5rem" : "1.35rem",
-                fontStyle: sponsor.name === "Adidas" ? "italic" : "normal",
-                textTransform: sponsor.name === "Adidas" ? "lowercase" : "uppercase",
-              }}
-            >
-              {sponsor.mark}
-            </span>
-            {sponsor.detail && (
-              <span className="p-meta" style={{ color: "var(--p-cream-50)", fontSize: "0.6rem" }}>
-                {sponsor.detail}
-              </span>
-            )}
-          </Reveal>
-        ))}
-      </div>
+      <SponsorsStrip className="mt-12" />
       <div className="mt-8">
         <Link href="/partners" className="p-link">
           Meet our sponsors &amp; ambassadors
@@ -553,35 +543,49 @@ function Testimonials() {
 function ContactCTA() {
   return (
     <section
-      id="contact"
-      style={{ background: "var(--p-gold)", color: "var(--p-on-gold)", paddingBlock: "var(--p-bay)", scrollMarginTop: 90 }}
+      id="trial-cta"
+      className="relative isolate overflow-hidden border-y border-white/10 bg-[#0d0c0b]"
+      style={{ paddingBlock: "var(--p-bay)", scrollMarginTop: 90 }}
     >
-      <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
-        <div className="flex flex-col items-start gap-9">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_22%_45%,rgba(226,192,68,0.18),transparent_32%),radial-gradient(circle_at_78%_100%,rgba(226,192,68,0.08),transparent_35%)]" />
+      <div className="pointer-events-none absolute -left-32 top-1/2 -z-10 size-[420px] -translate-y-1/2 rounded-full border border-[#e2c044]/10" />
+      <div
+        className="mx-auto"
+        style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}
+      >
+        <div className="flex flex-col items-start gap-9 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)] lg:items-end lg:gap-16">
+          <div className="flex flex-col items-start gap-8">
           <div className="flex w-full items-center gap-4">
-            <span style={{ width: 7, height: 7, background: "var(--p-on-gold)" }} />
-            <span className="p-meta" style={{ color: "rgb(18 16 12 / 65%)" }}>
+            <span className="size-[7px] bg-[#e2c044] shadow-[0_0_18px_rgba(226,192,68,0.7)]" />
+            <span className="p-meta text-[#e2c044]">
               Book a trial
             </span>
-            <span className="h-px flex-1" style={{ background: "rgb(18 16 12 / 22%)" }} />
+            <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
           </div>
           <Reveal
             as="h2"
             variant="mask"
-            className="p-display"
-            style={{ fontSize: "clamp(2.8rem, 8.5vw, 5.5rem)", maxWidth: "14ch" }}
+            className="p-display text-[#f7f5f0]"
+            style={{ fontSize: "clamp(3rem, 8.5vw, 6.6rem)", maxWidth: "13ch" }}
           >
             Ready to join the academy?
           </Reveal>
-          <p className="p-body" style={{ color: "rgb(18 16 12 / 78%)", maxWidth: "46ch", fontSize: "1.1rem" }}>
+          <p className="p-body max-w-[52ch] text-white/60" style={{ fontSize: "1.1rem" }}>
             Book a free trial session and see why families across Dubai choose Future
-            Talents. One session on the pitch tells you everything.
+            Talents Academy. One session on the pitch tells you everything.
           </p>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/book-trial" className="p-btn p-btn-on-gold">
+          </div>
+          <div className="flex flex-col items-start gap-4 lg:items-end">
+            <Link
+              href="/book-trial"
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#e2c044] px-8 font-display text-sm font-bold uppercase tracking-[0.09em] text-black shadow-[0_16px_45px_rgba(226,192,68,0.18)] transition-all duration-500 ease-out hover:scale-[1.04] hover:bg-[#f0cf55] hover:shadow-[0_20px_60px_rgba(226,192,68,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c044] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d0c0b]"
+            >
               Book a free trial
             </Link>
-            <a href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`} className="p-btn p-btn-ghost-dark">
+            <a
+              href={`tel:${contact.phonePrimary.replace(/\s/g, "")}`}
+              className="p-link text-white/50 transition-all duration-500 ease-out hover:text-white"
+            >
               Call {contact.phonePrimary}
             </a>
           </div>

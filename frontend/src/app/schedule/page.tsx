@@ -1,0 +1,238 @@
+import type { Metadata } from "next";
+import { MarketingShell } from "../components/shell";
+import { Reveal } from "../components/parts";
+
+export const metadata: Metadata = {
+  title: "Schedule 25/26 | Future Talents Academy",
+  description:
+    "Future Talents Academy term dates, camps, holidays, and training schedules for Downtown, Studio City, and Silicon Oasis.",
+};
+
+type DateItem = {
+  label: string;
+  date: string;
+};
+
+type ScheduleRow = {
+  ages: string;
+  timing: string;
+  days: string;
+};
+
+const dateSections: Array<{ title: string; items: DateItem[] }> = [
+  {
+    title: "Term Dates",
+    items: [
+      { label: "1st Term", date: "25 Aug to 12 Dec 2025" },
+      { label: "2nd Term", date: "5 Jan to 20 Mar 2026" },
+      { label: "3rd Term", date: "6 Apr to 26 Jun 2026" },
+    ],
+  },
+  {
+    title: "Camp Dates",
+    items: [
+      { label: "Winter Camp", date: "15 to 31 Dec 2025" },
+      { label: "Spring Camp", date: "23 Mar to 6 Apr 2026" },
+      { label: "Summer Camp", date: "29 Jun to 21 Aug 2026" },
+    ],
+  },
+  {
+    title: "Public Holidays",
+    items: [
+      { label: "UAE National Day", date: "2nd Dec 2025" },
+      { label: "New Year", date: "1 Jan 2026" },
+      { label: "Eid Al Fitr", date: "20 Mar 2026" },
+      { label: "Eid Al Adha", date: "29 May 2026" },
+    ],
+  },
+];
+
+const downtownPrimary: ScheduleRow[] = [
+  { ages: "3YO–10YO", timing: "4PM TO 5PM", days: "MONDAY" },
+  { ages: "3YO–10YO", timing: "6PM TO 7PM", days: "WEDNESDAY" },
+  { ages: "3YO–10YO", timing: "5PM TO 6PM", days: "FRIDAY" },
+];
+
+const downtownSecondary: ScheduleRow[] = [
+  { ages: "11YO–12YO", timing: "5PM – 6PM", days: "MONDAY" },
+  { ages: "11YO–12YO", timing: "5PM – 6PM", days: "FRIDAY" },
+];
+
+const downtownElite: ScheduleRow[] = [
+  { ages: "13YO–15YO", timing: "6PM – 7:30PM", days: "MONDAY" },
+  { ages: "13YO–15YO", timing: "6PM – 7:30PM", days: "FRIDAY" },
+];
+
+const studioCity: ScheduleRow[] = [
+  { ages: "3YO–12YO", timing: "5PM – 6PM", days: "TUESDAY" },
+  { ages: "3YO–12YO", timing: "5PM – 6PM", days: "THURSDAY" },
+];
+
+const siliconOasis: ScheduleRow[] = [
+  { ages: "10YO–17YO", timing: "6PM – 7:30PM", days: "TUESDAY" },
+  { ages: "10YO–17YO", timing: "6PM – 7:30PM", days: "THURSDAY" },
+];
+
+function DividerLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-4 sm:gap-7">
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
+      <h2 className="shrink-0 font-display text-[12px] font-semibold uppercase tracking-[0.22em] text-white/50 sm:text-[13px]">
+        {children}
+      </h2>
+      <span className="h-px flex-1 bg-gradient-to-r from-white/20 to-transparent" />
+    </div>
+  );
+}
+
+function DatePills({ items }: { items: DateItem[] }) {
+  return (
+    <div
+      className={`mt-7 grid gap-3 ${
+        items.length === 4
+          ? "sm:grid-cols-2 xl:grid-cols-4"
+          : "md:grid-cols-3"
+      }`}
+    >
+      {items.map((item, index) => (
+        <Reveal delay={index * 70} key={item.label}>
+          <div className="flex min-h-[94px] flex-col items-center justify-center rounded-full border border-white/10 bg-black/50 px-6 py-5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#e2c044]/40 hover:bg-black/70 hover:shadow-[0_18px_50px_rgba(0,0,0,0.2)]">
+            <span className="font-display text-[17px] font-bold uppercase tracking-[0.06em] text-white">
+              {item.label}
+            </span>
+            <span className="mt-1.5 text-[12px] font-medium uppercase tracking-[0.08em] text-white/50">
+              {item.date}
+            </span>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+function LocationHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-5 sm:gap-8">
+      <span className="h-px flex-1 bg-white/30" />
+      <h2 className="shrink-0 font-display text-[clamp(1.7rem,5vw,3.2rem)] font-bold uppercase tracking-[0.08em] text-white">
+        {children}
+      </h2>
+      <span className="h-px flex-1 bg-white/30" />
+    </div>
+  );
+}
+
+const scheduleColumns = ["Ages", "Timing", "Days"] as const;
+
+function ScheduleGrid({ rows }: { rows: ScheduleRow[] }) {
+  return (
+    <div>
+      <div className="mb-3 hidden grid-cols-3 gap-3 px-2 sm:grid">
+        {scheduleColumns.map((column) => (
+          <span
+            className="text-center font-display text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+            key={column}
+          >
+            {column}
+          </span>
+        ))}
+      </div>
+
+      <div className="space-y-4">
+        {rows.map((row, rowIndex) => (
+          <Reveal delay={rowIndex * 65} key={`${row.ages}-${row.days}`}>
+            <div className="grid gap-2.5 sm:grid-cols-3 sm:gap-3">
+              {([row.ages, row.timing, row.days] as const).map(
+                (value, columnIndex) => (
+                  <div
+                    className="flex min-h-11 items-center justify-center rounded-full bg-white px-4 py-2.5 text-center font-display text-[13px] font-bold uppercase tracking-[0.045em] text-black shadow-[0_10px_28px_rgba(0,0,0,0.18)] transition-all duration-500 ease-out hover:scale-[1.025] hover:bg-[#e2c044]"
+                    key={scheduleColumns[columnIndex]}
+                  >
+                    <span className="mr-2 text-[9px] tracking-[0.14em] text-black/40 sm:hidden">
+                      {scheduleColumns[columnIndex]}
+                    </span>
+                    {value}
+                  </div>
+                ),
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function SchedulePage() {
+  return (
+    <MarketingShell>
+      <main className="bg-[#0b0a09]">
+        <section className="relative isolate overflow-hidden border-b border-white/10 px-5 pb-20 pt-[calc(76px+5rem)] sm:px-6 sm:pb-28 sm:pt-[calc(76px+7rem)]">
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_18%,rgba(226,192,68,0.17),transparent_32%),repeating-linear-gradient(135deg,transparent_0,transparent_22px,rgba(255,255,255,0.015)_22px,rgba(255,255,255,0.015)_44px)]" />
+          <div className="mx-auto max-w-[1200px] text-center">
+            <span className="p-meta text-[#e2c044]">Future Talents Academy</span>
+            <Reveal
+              as="h1"
+              className="mt-5 font-display text-[clamp(4rem,13vw,10rem)] font-bold uppercase leading-[0.78] tracking-[-0.035em] text-white"
+              variant="mask"
+            >
+              FTA Schedule
+            </Reveal>
+            <Reveal
+              as="p"
+              className="mt-8 font-display text-[clamp(1.5rem,4vw,3rem)] font-light tracking-[0.35em] text-white/55"
+            >
+              25 / 26
+            </Reveal>
+          </div>
+        </section>
+
+        <section className="bg-[#141210] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1200px] space-y-14 px-5 sm:space-y-16 sm:px-6">
+            {dateSections.map((section) => (
+              <div key={section.title}>
+                <DividerLabel>{section.title}</DividerLabel>
+                <DatePills items={section.items} />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-white/10 bg-[#090807] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1280px] space-y-24 px-5 sm:px-6 lg:space-y-32">
+            <section aria-labelledby="downtown-heading">
+              <div id="downtown-heading">
+                <LocationHeading>Downtown</LocationHeading>
+              </div>
+              <div className="mt-12 grid gap-12 lg:grid-cols-2 lg:gap-8">
+                <ScheduleGrid rows={downtownPrimary} />
+                <ScheduleGrid rows={downtownSecondary} />
+              </div>
+              <div className="mx-auto mt-12 max-w-[670px]">
+                <ScheduleGrid rows={downtownElite} />
+              </div>
+            </section>
+
+            <section aria-labelledby="studio-city-heading">
+              <div id="studio-city-heading">
+                <LocationHeading>Studio City</LocationHeading>
+              </div>
+              <div className="mx-auto mt-12 max-w-[880px]">
+                <ScheduleGrid rows={studioCity} />
+              </div>
+            </section>
+
+            <section aria-labelledby="silicon-oasis-heading">
+              <div id="silicon-oasis-heading">
+                <LocationHeading>Silicon Oasis</LocationHeading>
+              </div>
+              <div className="mx-auto mt-12 max-w-[880px]">
+                <ScheduleGrid rows={siliconOasis} />
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </MarketingShell>
+  );
+}

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { MarketingShell } from "../prototype/shell";
-import { Reveal } from "../prototype/parts";
-import { ambassadors, sponsors } from "../prototype/content";
+import { MarketingShell } from "../components/shell";
+import { Reveal } from "../components/parts";
+import { ambassadors } from "../components/content";
+import { AmbassadorCard } from "../components/ambassador-card";
+import { SponsorsStrip } from "../components/sponsors-strip";
 
 export const metadata: Metadata = {
   title: "Sponsors & Ambassadors | Future Talents Academy",
@@ -55,41 +57,7 @@ export default function PartnersPage() {
               </p>
             </div>
 
-            <div
-              className="mt-14 grid gap-px overflow-hidden"
-              style={{
-                gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                background: "var(--p-hairline)",
-                border: "1px solid var(--p-hairline)",
-              }}
-            >
-              {sponsors.map((sponsor, i) => (
-                <Reveal
-                  key={sponsor.name}
-                  delay={(i % 3) * 80}
-                  className="flex flex-col items-center justify-center gap-1.5"
-                  style={{ background: "var(--p-ink-raised)", minHeight: 160, padding: "1.75rem" }}
-                  aria-label={sponsor.name}
-                >
-                  <span
-                    className="p-h3"
-                    style={{
-                      color: "var(--p-cream)",
-                      fontSize: sponsor.name === "Adidas" ? "1.9rem" : "1.7rem",
-                      fontStyle: sponsor.name === "Adidas" ? "italic" : "normal",
-                      textTransform: sponsor.name === "Adidas" ? "lowercase" : "uppercase",
-                    }}
-                  >
-                    {sponsor.mark}
-                  </span>
-                  {sponsor.detail && (
-                    <span className="p-meta" style={{ color: "var(--p-cream-50)", fontSize: "0.62rem" }}>
-                      {sponsor.detail}
-                    </span>
-                  )}
-                </Reveal>
-              ))}
-            </div>
+            <SponsorsStrip className="mt-12" />
           </div>
         </section>
 
@@ -106,42 +74,14 @@ export default function PartnersPage() {
               </h2>
             </div>
 
-            <div className="mt-16 flex flex-col">
-              {ambassadors.map((amb) => (
-                <Reveal
-                  key={amb.name}
-                  className="grid items-start gap-6 border-t md:grid-cols-[10rem_1fr] md:gap-12"
-                  style={{ borderColor: "var(--p-hairline)", paddingBlock: "clamp(2rem, 4vw, 3.25rem)" }}
-                >
-                  <div
-                    className="grid place-items-center"
-                    style={{
-                      width: 120,
-                      height: 120,
-                      border: "1px solid var(--p-gold-dim)",
-                      background: "var(--p-ink-raised)",
-                    }}
-                  >
-                    <span className="p-numeral" style={{ fontSize: "3rem", color: "var(--p-gold)" }}>
-                      {amb.initials}
-                    </span>
-                  </div>
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col gap-1.5">
-                      <span className="p-meta" style={{ color: "var(--p-gold)" }}>
-                        {amb.role}
-                      </span>
-                      <h3 className="p-h2" style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)" }}>
-                        {amb.name}
-                      </h3>
-                    </div>
-                    <p className="p-body" style={{ maxWidth: "62ch" }}>
-                      {amb.bio}
-                    </p>
-                  </div>
-                </Reveal>
+            <div className="mt-14 grid gap-7">
+              {ambassadors.map((ambassador, index) => (
+                <AmbassadorCard
+                  ambassador={ambassador}
+                  delay={index * 100}
+                  key={ambassador.name}
+                />
               ))}
-              <div style={{ borderTop: "1px solid var(--p-hairline)" }} />
             </div>
           </div>
         </section>
