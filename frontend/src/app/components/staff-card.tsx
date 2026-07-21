@@ -43,9 +43,11 @@ export function StaffCard({ member, variant, delay = 0 }: StaffCardProps) {
           <h4 className="mt-2 font-display text-[22px] font-semibold uppercase leading-none text-[#f7f5f0]">
             {member.name}
           </h4>
-          <p className="mt-4 translate-y-1 text-[13px] leading-[1.65] text-white/55 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:text-white/70">
-            {member.bio}
-          </p>
+          {member.bio && (
+            <p className="mt-4 translate-y-1 text-[13px] leading-[1.65] text-white/55 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:text-white/70">
+              {member.bio}
+            </p>
+          )}
         </div>
       </Reveal>
     );
@@ -71,6 +73,12 @@ export function StaffCard({ member, variant, delay = 0 }: StaffCardProps) {
             : "(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
         }
       />
+      {isLeadership && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[12%] top-[8%] size-[clamp(180px,34vw,380px)] rounded-full border border-fta-gold/35 bg-fta-gold/[0.06] shadow-[0_0_90px_rgba(205,164,90,0.12)]"
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#080706] via-[#080706]/35 to-transparent" />
       <div className={`absolute inset-x-0 bottom-0 ${isLeadership ? "p-7 sm:p-10" : "p-6"}`}>
         <span className="p-meta text-white/55">{member.role}</span>
@@ -81,13 +89,15 @@ export function StaffCard({ member, variant, delay = 0 }: StaffCardProps) {
         >
           {member.name}
         </h4>
-        <p
-          className={`max-h-32 translate-y-0 overflow-hidden text-[13.5px] leading-[1.65] text-white/65 opacity-100 transition-all duration-500 ease-out md:mt-0 md:max-h-0 md:translate-y-5 md:opacity-0 md:group-hover:mt-5 md:group-hover:max-h-32 md:group-hover:translate-y-0 md:group-hover:opacity-100 ${
-            isLeadership ? "max-w-[58ch]" : ""
-          }`}
-        >
-          {member.bio}
-        </p>
+        {member.bio && (
+          <p
+            className={`max-h-32 translate-y-0 overflow-hidden text-[13.5px] leading-[1.65] text-white/65 opacity-100 transition-all duration-500 ease-out md:mt-0 md:max-h-0 md:translate-y-5 md:opacity-0 md:group-hover:mt-5 md:group-hover:max-h-32 md:group-hover:translate-y-0 md:group-hover:opacity-100 ${
+              isLeadership ? "max-w-[58ch]" : ""
+            }`}
+          >
+            {member.bio}
+          </p>
+        )}
       </div>
     </Reveal>
   );

@@ -183,8 +183,10 @@ export function SmoothScroll() {
     import("lenis").then(({ default: Lenis }) => {
       if (cancelled) return;
       lenis = new Lenis({
+        anchors: true,
         duration: 1.1,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        stopInertiaOnNavigate: true,
         wheelMultiplier: 0.9,
       });
       const loop = (time: number) => {

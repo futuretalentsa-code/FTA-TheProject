@@ -6,29 +6,23 @@ import { useEffect, useState } from "react";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import { navLinks } from "./content";
 
-/* Prototype header — dark, minimal, with a hide-on-scroll-down / show-on-up
-   behaviour and a full-screen mobile overlay. Uses the real FTA crest. */
+const headerNavLinks = navLinks.filter(([label]) => label !== "Academy");
+
+/* Shared public header — fixed on every marketing page, with a translucent
+   background after scrolling and a full-screen mobile overlay. */
 export function ProtoHeader() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Sticky header that gets out of the way on scroll-down, returns on scroll-up.
+  // Keep the navbar visible while updating its background once content scrolls.
   useEffect(() => {
-    let last = window.scrollY;
     let raf = 0;
-    const update = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 320);
-        last = y;
-      }
-    };
+    const update = () => setScrolled(window.scrollY > 24);
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(update);
     };
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -52,8 +46,7 @@ export function ProtoHeader() {
       className="fixed inset-x-0 top-0"
       style={{
         zIndex: "var(--z-sticky)",
-        transform: hidden && !open ? "translateY(-100%)" : "translateY(0)",
-        transition: "transform 520ms var(--p-ease), background-color 400ms ease, border-color 400ms ease",
+        transition: "background-color 400ms ease, border-color 400ms ease, backdrop-filter 400ms ease",
         backgroundColor: scrolled || open ? "rgb(10 9 8 / 78%)" : "transparent",
         borderBottom: `1px solid ${scrolled ? "var(--p-hairline)" : "transparent"}`,
         backdropFilter: scrolled || open ? "blur(14px) saturate(1.4)" : "none",
@@ -83,18 +76,22 @@ export function ProtoHeader() {
         </Link>
 
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
-          {navLinks.map(([label, href]) => (
-            <Link
-              key={href}
-              href={href}
-              className="p-meta transition-colors"
-              style={{ color: "var(--p-cream-70)" }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--p-cream)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--p-cream-70)")}
-            >
-              {label}
-            </Link>
-          ))}
+          {headerNavLinks.map(([label, href]) => {
+            const NavigationLink = href.startsWith("/#") ? "a" : Link;
+
+            return (
+              <NavigationLink
+                key={href}
+                href={href}
+                className="p-meta transition-colors"
+                style={{ color: "var(--p-cream-70)" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--p-cream)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "var(--p-cream-70)")}
+              >
+                {label}
+              </NavigationLink>
+            );
+          })}
         </nav>
 
         {/* Toggle on a plain wrapper, not the anchor: the scoped `.p-btn`
@@ -163,23 +160,27 @@ export function ProtoHeader() {
           transition: "opacity 360ms var(--p-ease), transform 360ms var(--p-ease)",
         }}
       >
-        {navLinks.map(([label, href], i) => (
-          <Link
-            key={href}
-            href={href}
-            onClick={() => setOpen(false)}
-            className="p-h2 flex items-baseline gap-4"
-            style={{
-              paddingBlock: "0.55rem",
-              borderBottom: "1px solid var(--p-hairline)",
-            }}
-          >
-            <span className="p-meta" style={{ color: "var(--p-gold)" }}>
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            {label}
-          </Link>
-        ))}
+        {headerNavLinks.map(([label, href], i) => {
+          const NavigationLink = href.startsWith("/#") ? "a" : Link;
+
+          return (
+            <NavigationLink
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className="p-h2 flex items-baseline gap-4"
+              style={{
+                paddingBlock: "0.55rem",
+                borderBottom: "1px solid var(--p-hairline)",
+              }}
+            >
+              <span className="p-meta" style={{ color: "var(--p-gold)" }}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              {label}
+            </NavigationLink>
+          );
+        })}
         <Link href="/book-trial" onClick={() => setOpen(false)} className="p-btn p-btn-primary" style={{ marginTop: "1.5rem" }}>
           Book a Trial
         </Link>

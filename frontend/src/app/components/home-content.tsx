@@ -4,16 +4,13 @@ import Link from "next/link";
 import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
 import { Img, Reveal } from "./parts";
-import { SponsorsStrip } from "./sponsors-strip";
-import { StaffCard } from "./staff-card";
 import { ContactSection } from "./contact-section";
-import { usePublicData, type ContactInfo, type SponsorItem } from "./public-data";
+import { usePublicData, type ContactInfo } from "./public-data";
 import {
   commitments,
   galleryItems,
   pathway,
   photos,
-  staffData,
   testimonials,
   tickerItems,
 } from "./content";
@@ -27,19 +24,17 @@ import {
    admin dashboard or any other route.
    ========================================================================== */
 
-export function HomeContent({ contact, sponsors }: { contact: ContactInfo; sponsors: SponsorItem[] }) {
+export function HomeContent({ contact }: { contact: ContactInfo }) {
   return (
-    <MarketingShell contact={contact} sponsors={sponsors}>
+    <MarketingShell contact={contact}>
       <main>
         <Hero />
         <Ticker />
         <Academy />
         <Pathway />
         <EliteBand />
-        <Coaches />
         <Venue />
         <Gallery />
-        <Partners />
         <Testimonials />
         <ContactCTA />
         <ContactSection />
@@ -313,73 +308,6 @@ function EliteBand() {
   );
 }
 
-/* --- Coaches --------------------------------------------------------------- */
-
-function Coaches() {
-  return (
-    <Shell id="coaches" bg="#141210">
-      <SectionHead
-        index="03"
-        kicker="The Staff"
-        title={<>Coaches who know every player by name</>}
-        intro="Certified staff working to a shared curriculum — the same faces, season after season."
-      />
-
-      <div className="mt-16">
-        <div className="mb-7 flex items-center gap-5">
-          <h3 className="p-meta shrink-0 text-fta-gold">Leadership</h3>
-          <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
-        </div>
-        <div className="mx-auto max-w-[720px]">
-          {staffData.leadership.map((member) => (
-            <StaffCard
-              key={member.role}
-              member={member}
-              variant="leadership"
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-20 sm:mt-24">
-        <div className="mb-7 flex items-center gap-5">
-          <h3 className="p-meta shrink-0 text-fta-gold">Technical Staff</h3>
-          <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
-        </div>
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-          {staffData.technical.map((member, index) => (
-            <StaffCard
-              delay={index * 80}
-              key={member.role}
-              member={member}
-              variant="technical"
-            />
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-20 sm:mt-24">
-        <div className="mb-7 flex items-center gap-5">
-          <h3 className="p-meta shrink-0 text-fta-gold">
-            Specialists &amp; Support
-          </h3>
-          <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
-        </div>
-        <div className="grid gap-6 lg:grid-cols-2">
-          {staffData.specialists.map((member, index) => (
-            <StaffCard
-              delay={index * 80}
-              key={member.role}
-              member={member}
-              variant="specialist"
-            />
-          ))}
-        </div>
-      </div>
-    </Shell>
-  );
-}
-
 /* --- Venue ----------------------------------------------------------------- */
 
 function Venue() {
@@ -403,7 +331,7 @@ function Venue() {
         </Reveal>
 
         <div className="order-1 flex flex-col gap-9 lg:order-2">
-          <SectionHead index="04" kicker="The Venue" title={<>Damac Hills, Dubai</>} />
+          <SectionHead index="03" kicker="The Venue" title={<>Damac Hills, Dubai</>} />
           <Reveal as="p" className="p-body" style={{ fontSize: "1.1rem", color: "var(--p-cream)", lineHeight: 1.65 }}>
             Full-size grass and floodlit pitches, changing facilities and easy parking —
             purpose-built for training, matchdays and holiday camps.
@@ -437,7 +365,7 @@ function Gallery() {
   return (
     <Shell id="gallery">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHead index="05" kicker="From the Pitch" title={<>Life at the academy</>} />
+        <SectionHead index="04" kicker="From the Pitch" title={<>Life at the academy</>} />
       </div>
       <a
         href={`https://instagram.com/${contact.instagram}`}
@@ -479,29 +407,6 @@ function Gallery() {
             </span>
           </Reveal>
         ))}
-      </div>
-    </Shell>
-  );
-}
-
-/* --- Partners / Sponsors --------------------------------------------------- */
-
-function Partners() {
-  const { sponsors } = usePublicData();
-  return (
-    <Shell id="partners" bg="var(--p-ink-raised)">
-      <SectionHead
-        index="06"
-        kicker="Our Partners"
-        title={<>Backed by the community</>}
-        intro="Local partners and sponsors who help make the academy possible — alongside football ambassadors who inspire our players."
-      />
-      <SponsorsStrip className="mt-12" sponsors={sponsors} />
-      <div className="mt-8">
-        <Link href="/partners" className="p-link">
-          Meet our sponsors &amp; ambassadors
-          <span className="p-arrow">→</span>
-        </Link>
       </div>
     </Shell>
   );

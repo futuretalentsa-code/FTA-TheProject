@@ -130,7 +130,7 @@ export type StaffMember = {
   name: string;
   role: string;
   imageUrl: string;
-  bio: string;
+  bio?: string;
 };
 
 const staffPlaceholder = "/images/staff-placeholder.svg";
@@ -149,7 +149,6 @@ export const staffData = {
       name: "[Head Coach Name]",
       role: "Head Coach",
       imageUrl: staffPlaceholder,
-      bio: "Leads the academy's coaching methodology and ensures every age group follows a clear, progressive player-development pathway.",
     },
     {
       name: "[Coach Name]",
@@ -161,13 +160,12 @@ export const staffData = {
       name: "[Coach Name]",
       role: "Foundation Coach",
       imageUrl: staffPlaceholder,
-      bio: "Creates an energetic learning environment that develops strong fundamentals, confidence, and a lasting love of football.",
+      bio: "Creates an energetic learning environment that develops strong fundamentals, confidence, and a lasting love for the game.",
     },
     {
       name: "[Coach Name]",
       role: "Goalkeeping Coach",
       imageUrl: staffPlaceholder,
-      bio: "Provides specialist training in positioning, handling, distribution, communication, and match-ready decision-making.",
     },
   ],
   specialists: [
@@ -249,12 +247,12 @@ export const testimonials = [
   },
 ] as const;
 
-// Anchors are absolute (/#…) so the nav works from every page, not just home.
+// Homepage anchors are absolute (/#…) so the nav works from every page.
 export const navLinks = [
   ["Academy", "/#academy"],
   ["About Us", "/about"],
   ["Pathway", "/#pathway"],
-  ["Coaches", "/#coaches"],
+  ["Staff", "/staff"],
   ["Schedule", "/schedule"],
   ["Venue", "/#venue"],
   ["Partners", "/partners"],

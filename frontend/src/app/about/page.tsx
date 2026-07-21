@@ -168,7 +168,7 @@ export default async function AboutPage() {
                 {values.map((value, index) => (
                   <div className="group relative z-0 hover:z-50" key={value}>
                     <Reveal delay={index * 70}>
-                      <div className="relative flex min-h-[132px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-fta-sidebar-bg px-5 text-center backdrop-blur-sm transition-all duration-300 ease-in-out group-hover:scale-[1.03] group-hover:border-fta-gold group-hover:shadow-xl">
+                      <div className="relative flex min-h-[132px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-fta-sidebar-bg px-5 text-center backdrop-blur-sm transition-all duration-300 group-hover:scale-[1.0] group-hover:border-fta-gold group-hover:shadow-xl">
                         <span className="mb-3 flex size-8 items-center justify-center rounded-full border border-fta-gold/50 font-display text-sm font-bold text-fta-gold transition-all duration-500 ease-out group-hover:bg-fta-gold group-hover:text-black">
                           {String(index + 1).padStart(2, "0")}
                         </span>

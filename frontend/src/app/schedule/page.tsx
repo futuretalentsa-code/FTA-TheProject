@@ -101,7 +101,7 @@ function DatePills({ items }: { items: DateItem[] }) {
       {items.map((item, index) => (
         <div className="group relative z-0 hover:z-50" key={item.label}>
           <Reveal delay={index * 70}>
-            <div className="relative flex min-h-[94px] flex-col items-center justify-center rounded-full border border-white/10 bg-fta-sidebar-bg px-6 py-5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md transition-all duration-300 ease-out group-hover:scale-[1.03] group-hover:border-fta-gold group-hover:shadow-xl">
+            <div className="relative flex min-h-[94px] flex-col items-center justify-center rounded-full border border-white/10 bg-fta-sidebar-bg px-6 py-5 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.03)] backdrop-blur-md transition-all duration-300 group-hover:scale-[1.0] group-hover:border-fta-gold group-hover:shadow-xl">
               <span className="font-display text-[17px] font-bold uppercase tracking-[0.06em] text-white">
                 {item.label}
               </span>
