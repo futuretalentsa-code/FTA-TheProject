@@ -1,0 +1,118 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import ftaLogo from "@/assets/icons/FTAlogo.jpg";
+
+const POSITION_LABEL: Record<string, string> = { owner: "Academy Owner", head_coach: "Head Coach" };
+
+// Icons kept inline + consistent (1.7 stroke). Built pages link; the rest are
+// honestly marked "soon" until their models/pages exist.
+const ICONS: Record<string, React.ReactNode> = {
+  overview: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  registrations: (
+    <>
+      <rect x="5" y="3" width="14" height="18" rx="2" />
+      <path d="M9 8h6M9 12h6M9 16h3" />
+    </>
+  ),
+  programs: <path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5" />,
+  coaches: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+    </>
+  ),
+  sponsors: <path d="m12 3 2.5 5.5L20 9l-4 4 1 6-5-2.8L7 19l1-6-4-4 5.5-.5z" />,
+  settings: (
+    <>
+      <circle cx="12" cy="12" r="3.2" />
+      <path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" />
+    </>
+  ),
+};
+
+function Icon({ name }: { name: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      {ICONS[name]}
+    </svg>
+  );
+}
+
+export function Sidebar({
+  name,
+  position,
+  newCount,
+}: {
+  name: string;
+  position: string;
+  newCount: number;
+}) {
+  const pathname = usePathname();
+  const isOverview = pathname === "/admin";
+  const isRegs = pathname.startsWith("/admin/registrations");
+
+  return (
+    <aside className="a-sidebar">
+      <div className="a-sb-brand">
+        <span className="a-crest">
+          <Image src={ftaLogo} alt="" width={38} height={38} style={{ objectFit: "cover" }} />
+        </span>
+        <span className="a-sb-wm">
+          Future Talents<small>Academy · Admin</small>
+        </span>
+      </div>
+
+      <nav className="a-sb-nav" aria-label="Dashboard">
+        <Link href="/admin" className={`a-nav${isOverview ? " active" : ""}`}>
+          <Icon name="overview" />
+          Overview
+        </Link>
+        <Link href="/admin/registrations" className={`a-nav${isRegs ? " active" : ""}`}>
+          <Icon name="registrations" />
+          Registrations
+          {newCount > 0 && <span className="a-ct">{newCount}</span>}
+        </Link>
+
+        <div className="a-sb-sec">Content</div>
+        {[
+          ["programs", "Programs"],
+          ["coaches", "Coaches"],
+          ["sponsors", "Sponsors"],
+        ].map(([icon, label]) => (
+          <span key={label} className="a-nav" aria-disabled="true">
+            <Icon name={icon} />
+            {label}
+            <span className="a-soon">Soon</span>
+          </span>
+        ))}
+
+        <div className="a-sb-sec">Academy</div>
+        <span className="a-nav" aria-disabled="true">
+          <Icon name="settings" />
+          Settings
+          <span className="a-soon">Soon</span>
+        </span>
+      </nav>
+
+      <div className="a-sb-foot">
+        <div className="a-acct">
+          <span className="a-av av-gold">
+            {name
+              .split(/\s+/)
+              .map((p) => p[0])
+              .slice(0, 2)
+              .join("")
+              .toUpperCase()}
+          </span>
+          <span className="m">
+            <b>{name}</b>
+            <span>{POSITION_LABEL[position] ?? position}</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+  );
+}

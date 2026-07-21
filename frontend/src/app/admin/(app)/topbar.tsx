@@ -1,0 +1,34 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { LogoutButton } from "../logout-button";
+
+function sectionFromPath(pathname: string): string {
+  if (pathname.startsWith("/admin/registrations")) return "Registrations";
+  return "Overview";
+}
+
+export function Topbar({ name }: { name: string }) {
+  const pathname = usePathname();
+  const section = sectionFromPath(pathname);
+  const initials = name
+    .split(/\s+/)
+    .map((p) => p[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+  return (
+    <div className="a-topbar">
+      <div className="a-crumb">
+        Admin / <b>{section}</b>
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <span className="a-av av-gold" style={{ width: 34, height: 34 }} aria-hidden>
+          {initials}
+        </span>
+        <LogoutButton />
+      </div>
+    </div>
+  );
+}
