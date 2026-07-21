@@ -200,6 +200,15 @@
   border-color: var(--p-gold);
 }
 
+[data-proto] .p-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-proto] .p-btn:disabled::before {
+  transform: scaleX(0); /* no hover wipe while disabled */
+}
+
 [data-proto] .p-btn-primary {
   --btn-bg: var(--p-gold);
   --btn-fg: var(--p-on-gold);

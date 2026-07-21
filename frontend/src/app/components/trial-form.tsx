@@ -40,26 +40,71 @@ function StepHead({
   );
 }
 
+type SubmitState =
+  | { phase: "idle" }
+  | { phase: "submitting" }
+  | { phase: "success"; reference?: string }
+  | { phase: "error"; message: string };
+
 export function TrialForm() {
   const [hasPreviousTeam, setHasPreviousTeam] = useState<"yes" | "no" | "">("");
   const [relationship, setRelationship] = useState<"mom" | "dad" | "">("");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [age, setAge] = useState("");
-  const [submitted, setSubmitted] = useState(false);
+  const [submit, setSubmit] = useState<SubmitState>({ phase: "idle" });
 
   function handleDateChange(value: string) {
     setDateOfBirth(value);
     setAge(calculateAge(value));
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitted(true);
-    event.currentTarget.reset();
-    setHasPreviousTeam("");
-    setRelationship("");
-    setDateOfBirth("");
-    setAge("");
+    const form = event.currentTarget;
+    const data = new FormData(form);
+
+    // Map the form's field names to the API payload.
+    const payload = {
+      fullName: data.get("fullName"),
+      dob: data.get("dateOfBirth"),
+      age: data.get("age"),
+      hasPreviousTeam: data.get("hasPreviousTeam"),
+      teamName: data.get("teamName"),
+      relationship: data.get("relationship"),
+      email: data.get("parentEmail"),
+      phone: data.get("parentPhone"),
+    };
+
+    setSubmit({ phase: "submitting" });
+    try {
+      const res = await fetch("/api/registrations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        const message =
+          Array.isArray(result?.details) && result.details.length
+            ? result.details.join(" ")
+            : result?.error || "Something went wrong. Please try again.";
+        setSubmit({ phase: "error", message });
+        return;
+      }
+
+      form.reset();
+      setHasPreviousTeam("");
+      setRelationship("");
+      setDateOfBirth("");
+      setAge("");
+      setSubmit({ phase: "success", reference: result?.reference });
+    } catch {
+      setSubmit({
+        phase: "error",
+        message: "Couldn't reach the server. Check your connection and try again.",
+      });
+    }
   }
 
   return (
@@ -248,13 +293,13 @@ export function TrialForm() {
 
         {/* Submit */}
         <div style={{ padding: "clamp(1.5rem, 4vw, 2.75rem)", borderTop: "1px solid var(--p-hairline)" }}>
-          {submitted && (
+          {submit.phase === "success" && (
             <div
               role="status"
               aria-live="polite"
               className="p-body mb-5"
               style={{
-                margin: 0,
+                margin: "0 0 1.25rem",
                 padding: "0.85rem 1rem",
                 border: "1px solid var(--p-gold-dim)",
                 background: "rgb(205 164 90 / 10%)",
@@ -262,16 +307,35 @@ export function TrialForm() {
                 fontSize: "0.95rem",
               }}
             >
-              Your details have been validated. Connect this form to the registration
-              API to store and send trial requests.
+              Thanks — your trial request has been received. Our team will be in touch soon.
+              {submit.reference ? ` Your reference is ${submit.reference}.` : ""}
+            </div>
+          )}
+          {submit.phase === "error" && (
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="p-body mb-5"
+              style={{
+                margin: "0 0 1.25rem",
+                padding: "0.85rem 1rem",
+                border: "1px solid rgb(214 118 92 / 45%)",
+                background: "rgb(214 118 92 / 12%)",
+                color: "#e0a68f",
+                fontSize: "0.95rem",
+              }}
+            >
+              {submit.message}
             </div>
           )}
           <button
             type="submit"
-            className="p-btn p-btn-primary rounded-full transition-all duration-500 ease-out hover:scale-[1.01]"
+            className="p-btn p-btn-primary rounded-full transition-all duration-500 ease-out hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
             style={{ width: "100%" }}
+            disabled={submit.phase === "submitting"}
+            aria-busy={submit.phase === "submitting"}
           >
-            Submit trial request
+            {submit.phase === "submitting" ? "Submitting…" : "Submit trial request"}
           </button>
           <p className="p-body" style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--p-cream-50)" }}>
             By submitting this form, you agree to be contacted by Future Talents Academy

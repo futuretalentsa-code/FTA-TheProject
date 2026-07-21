@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Admin dashboard design foundation. Tokens are the canonical values from the
+   project DESIGN.md. Scoped under [data-admin] so the light workspace look is
+   fully isolated from the public site's [data-proto] dark theme.
+   ========================================================================== */
+
+[data-admin] {
+  --a-gold: #cda45a;
+  --a-gold-tint: rgba(205, 164, 90, 0.14);
+  --a-canvas: #f7f4ee;
+  --a-card: #ffffff;
+  --a-sunken: #f4efe4;
+  --a-ink: #181511;
+  --a-ink-muted: #6b6252;
+  --a-border: #e7e0d0;
+  --a-sidebar: #141210;
+  --a-sidebar-ink: #f7f5f0;
+
+  --a-radius-sm: 6px;
+  --a-radius-md: 8px;
+  --a-radius-lg: 14px;
+
+  min-height: 100vh;
+  background: var(--a-canvas);
+  color: var(--a-ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-admin] *,
+[data-admin] *::before,
+[data-admin] *::after {
+  box-sizing: border-box;
+}
+
+/* Type */
+[data-admin] .a-headline {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+[data-admin] .a-title {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+[data-admin] .a-label {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--a-ink-muted);
+}
+[data-admin] .a-body {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+[data-admin] .a-muted {
+  color: var(--a-ink-muted);
+}
+
+/* Surfaces */
+[data-admin] .a-card {
+  background: var(--a-card);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-lg);
+}
+
+/* Inputs */
+[data-admin] .a-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: var(--a-card);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-md);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 0.9375rem;
+  color: var(--a-ink);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+[data-admin] .a-input::placeholder {
+  color: #9a9284;
+}
+[data-admin] .a-input:focus {
+  border-color: var(--a-gold);
+  box-shadow: 0 0 0 3px var(--a-gold-tint);
+}
+
+/* Buttons */
+[data-admin] .a-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: var(--a-radius-md);
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: filter 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+[data-admin] .a-btn-primary {
+  background: var(--a-gold);
+  color: var(--a-sidebar);
+}
+[data-admin] .a-btn-primary:hover {
+  filter: brightness(1.05);
+}
+[data-admin] .a-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: none;
+}
+[data-admin] .a-btn-ghost {
+  background: transparent;
+  border-color: var(--a-border);
+  color: var(--a-ink);
+}
+[data-admin] .a-btn-ghost:hover {
+  background: var(--a-sunken);
+}
+
+/* Feedback */
+[data-admin] .a-error {
+  padding: 10px 14px;
+  border: 1px solid #e3b5b5;
+  background: #f5e4e4;
+  color: #8f2f2f;
+  border-radius: var(--a-radius-md);
+  font-size: 0.875rem;
+}
+
+[data-admin] a {
+  color: inherit;
+  text-decoration: none;
+}
+[data-admin] :focus-visible {
+  outline: 2px solid var(--a-gold);
+  outline-offset: 2px;
+}
