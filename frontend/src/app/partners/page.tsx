@@ -4,6 +4,10 @@ import { Reveal } from "../components/parts";
 import { ambassadors } from "../components/content";
 import { AmbassadorCard } from "../components/ambassador-card";
 import { SponsorsStrip } from "../components/sponsors-strip";
+import { getPublicSponsors } from "@/lib/public-content";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Sponsors & Ambassadors | Future Talents Academy",
@@ -11,7 +15,8 @@ export const metadata: Metadata = {
     "Meet the sponsors and football ambassadors supporting Future Talents Academy in Dubai.",
 };
 
-export default function PartnersPage() {
+export default async function PartnersPage() {
+  const sponsors = await getPublicSponsors();
   return (
     <MarketingShell>
       <main>
@@ -57,7 +62,7 @@ export default function PartnersPage() {
               </p>
             </div>
 
-            <SponsorsStrip className="mt-12" />
+            <SponsorsStrip className="mt-12" sponsors={sponsors} />
           </div>
         </section>
 
