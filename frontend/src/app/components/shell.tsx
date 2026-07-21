@@ -5,6 +5,7 @@ import "./prototype.css";
 import { ProtoHeader } from "./header";
 import { Footer } from "./footer";
 import { ScrollProgress, SmoothScroll } from "./parts";
+import { PublicDataProvider, type ContactInfo, type SponsorItem } from "./public-data";
 
 /**
  * The shared shell for every public marketing page: the [data-proto] styling
@@ -16,14 +17,24 @@ import { ScrollProgress, SmoothScroll } from "./parts";
  * layout (app/layout.tsx) — it must not be a script inside this client
  * component, or React won't run it and the <html> mutation breaks hydration.
  */
-export function MarketingShell({ children }: { children: ReactNode }) {
+export function MarketingShell({
+  children,
+  contact,
+  sponsors,
+}: {
+  children: ReactNode;
+  contact?: ContactInfo;
+  sponsors?: SponsorItem[];
+}) {
   return (
-    <div data-proto id="top">
-      <SmoothScroll />
-      <ScrollProgress />
-      <ProtoHeader />
-      {children}
-      <Footer />
-    </div>
+    <PublicDataProvider contact={contact} sponsors={sponsors}>
+      <div data-proto id="top">
+        <SmoothScroll />
+        <ScrollProgress />
+        <ProtoHeader />
+        {children}
+        <Footer />
+      </div>
+    </PublicDataProvider>
   );
 }

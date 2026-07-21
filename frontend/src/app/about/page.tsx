@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { MarketingShell } from "../components/shell";
+import { getPublicContact } from "@/lib/public-content";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 import { Img, Reveal } from "../components/parts";
 import { photos, type Photo } from "../components/content";
 
@@ -69,9 +73,10 @@ const values = [
   "Teamwork",
 ] as const;
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const contact = await getPublicContact();
   return (
-    <MarketingShell>
+    <MarketingShell contact={contact}>
       <main className="bg-[#0b0a09] text-white">
         <section className="relative isolate flex min-h-[90svh] items-center overflow-hidden px-5 pb-20 pt-32 sm:px-6 sm:pt-40">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(205,164,90,0.12),transparent_34%),repeating-linear-gradient(135deg,transparent_0,transparent_22px,rgba(255,255,255,0.015)_22px,rgba(255,255,255,0.015)_44px)]" />

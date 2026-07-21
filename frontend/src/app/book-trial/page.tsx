@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { MarketingShell } from "../components/shell";
+import { getPublicContact } from "@/lib/public-content";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 import { TrialForm } from "../components/trial-form";
 import { Reveal } from "../components/parts";
 
@@ -9,9 +13,10 @@ export const metadata: Metadata = {
     "Register for a football trial with Future Talents Academy in Damac Hills, Dubai.",
 };
 
-export default function BookTrialPage() {
+export default async function BookTrialPage() {
+  const contact = await getPublicContact();
   return (
-    <MarketingShell>
+    <MarketingShell contact={contact}>
       <main>
         <section
           style={{

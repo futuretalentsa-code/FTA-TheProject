@@ -5,10 +5,12 @@ import Link from "next/link";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import instagramLogo from "@/assets/icons/instagram.png";
 import twitterLogo from "@/assets/icons/twitter.png";
-import { contact, navLinks } from "./content";
+import { navLinks } from "./content";
+import { usePublicData } from "./public-data";
 
 /* Shared public-site footer. Used by every marketing page via MarketingShell. */
 export function Footer() {
+  const { contact } = usePublicData();
   return (
     <footer style={{ background: "var(--p-ink)", paddingTop: "var(--p-bay-tight)", paddingBottom: "2.5rem" }}>
       <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>

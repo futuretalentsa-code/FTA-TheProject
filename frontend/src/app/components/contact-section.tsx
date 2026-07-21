@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { contact } from "./content";
+import { usePublicData } from "./public-data";
 import { Reveal } from "./parts";
 
 const fieldClasses =
@@ -10,31 +10,32 @@ const fieldClasses =
 const labelClasses =
   "block font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45";
 
-const contactDetails = [
-  {
-    label: "Phone",
-    value: "+971 55 141 6261",
-    href: `tel:${contact.phonePrimary.replace(/\s/g, "")}`,
-  },
-  {
-    label: "Location",
-    value: "DAMAC Hills, Dubai",
-    href: "https://www.google.com/maps/search/?api=1&query=Damac+Hills+Dubai",
-  },
-  {
-    label: "Instagram",
-    value: "@FUTURETALENTS.ACADEMY",
-    href: `https://instagram.com/${contact.instagram}`,
-  },
-  {
-    label: "Website",
-    value: contact.site,
-    href: `https://${contact.site}`,
-  },
-] as const;
-
 export function ContactSection() {
+  const { contact } = usePublicData();
   const [submitted, setSubmitted] = useState(false);
+
+  const contactDetails = [
+    {
+      label: "Phone",
+      value: contact.phonePrimary,
+      href: `tel:${contact.phonePrimary.replace(/\s/g, "")}`,
+    },
+    {
+      label: "Location",
+      value: contact.location,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.location)}`,
+    },
+    {
+      label: "Instagram",
+      value: `@${contact.instagram}`,
+      href: `https://instagram.com/${contact.instagram}`,
+    },
+    {
+      label: "Website",
+      value: contact.site,
+      href: `https://${contact.site}`,
+    },
+  ];
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

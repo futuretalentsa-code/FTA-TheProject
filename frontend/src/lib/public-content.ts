@@ -3,22 +3,43 @@
 // DB is empty or unreachable, so the public site never breaks or goes blank.
 import { connectDatabase } from "@/lib/mongodb";
 import Sponsor from "@/models/Sponsor";
-import { sponsors as fallbackSponsors } from "@/app/components/content";
+import Settings from "@/models/Settings";
+import { sponsors as fallbackSponsors, contact as fallbackContact } from "@/app/components/content";
+import type { ContactInfo, SponsorItem } from "@/app/components/public-data";
 
-export type SponsorDisplay = {
-  name: string;
-  mark: string; // short display mark ("FA") or the name
-  detail: string; // tier / descriptor
-  logoUrl?: string;
-};
-
-const fallback: SponsorDisplay[] = fallbackSponsors.map((s) => ({
+const fallback: SponsorItem[] = fallbackSponsors.map((s) => ({
   name: s.name,
   mark: s.mark,
   detail: s.detail,
 }));
 
-export async function getPublicSponsors(): Promise<SponsorDisplay[]> {
+const contactFallback: ContactInfo = { ...fallbackContact };
+
+/** Academy contact/identity info from Settings, falling back to hardcoded. */
+export async function getPublicContact(): Promise<ContactInfo> {
+  try {
+    await connectDatabase();
+    const s = (await Settings.findOne({}).lean()) as {
+      phonePrimary?: string;
+      phoneSecondary?: string;
+      website?: string;
+      instagram?: string;
+      location?: string;
+    } | null;
+    if (!s) return contactFallback;
+    return {
+      phonePrimary: s.phonePrimary || contactFallback.phonePrimary,
+      phoneSecondary: s.phoneSecondary || contactFallback.phoneSecondary,
+      site: s.website || contactFallback.site,
+      instagram: s.instagram || contactFallback.instagram,
+      location: s.location || contactFallback.location,
+    };
+  } catch {
+    return contactFallback;
+  }
+}
+
+export async function getPublicSponsors(): Promise<SponsorItem[]> {
   try {
     await connectDatabase();
     const docs = (await Sponsor.find({ active: true })

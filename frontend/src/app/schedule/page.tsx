@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import { MarketingShell } from "../components/shell";
+import { getPublicContact } from "@/lib/public-content";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 import { Reveal } from "../components/parts";
 
 export const metadata: Metadata = {
@@ -165,9 +169,10 @@ function ScheduleGrid({ rows }: { rows: ScheduleRow[] }) {
   );
 }
 
-export default function SchedulePage() {
+export default async function SchedulePage() {
+  const contact = await getPublicContact();
   return (
-    <MarketingShell>
+    <MarketingShell contact={contact}>
       <main className="bg-[#0b0a09]">
         <section className="relative isolate overflow-hidden border-b border-white/10 px-5 pb-20 pt-[calc(76px+5rem)] sm:px-6 sm:pb-28 sm:pt-[calc(76px+7rem)]">
           <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_18%,rgba(205,164,90,0.17),transparent_32%),repeating-linear-gradient(135deg,transparent_0,transparent_22px,rgba(255,255,255,0.015)_22px,rgba(255,255,255,0.015)_44px)]" />
