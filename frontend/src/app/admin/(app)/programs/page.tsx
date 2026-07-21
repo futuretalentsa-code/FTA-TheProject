@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listPrograms } from "@/lib/programs-data";
 import { deleteProgram } from "./actions";
-import { DeleteButton } from "./delete-button";
+import { DeleteButton } from "../delete-button";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

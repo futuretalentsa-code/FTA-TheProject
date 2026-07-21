@@ -6,6 +6,9 @@ import { LogoutButton } from "../logout-button";
 function sectionFromPath(pathname: string): string {
   if (pathname.startsWith("/admin/registrations")) return "Registrations";
   if (pathname.startsWith("/admin/programs")) return "Programs";
+  if (pathname.startsWith("/admin/coaches")) return "Coaches";
+  if (pathname.startsWith("/admin/sponsors")) return "Sponsors";
+  if (pathname.startsWith("/admin/settings")) return "Settings";
   return "Overview";
 }
 

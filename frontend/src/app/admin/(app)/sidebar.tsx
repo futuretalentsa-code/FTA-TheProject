@@ -54,6 +54,9 @@ export function Sidebar({
   const isOverview = pathname === "/admin";
   const isRegs = pathname.startsWith("/admin/registrations");
   const isPrograms = pathname.startsWith("/admin/programs");
+  const isCoaches = pathname.startsWith("/admin/coaches");
+  const isSponsors = pathname.startsWith("/admin/sponsors");
+  const isSettings = pathname.startsWith("/admin/settings");
 
   return (
     <aside className="a-sidebar">
@@ -82,23 +85,20 @@ export function Sidebar({
           <Icon name="programs" />
           Programs
         </Link>
-        {[
-          ["coaches", "Coaches"],
-          ["sponsors", "Sponsors"],
-        ].map(([icon, label]) => (
-          <span key={label} className="a-nav" aria-disabled="true">
-            <Icon name={icon} />
-            {label}
-            <span className="a-soon">Soon</span>
-          </span>
-        ))}
+        <Link href="/admin/coaches" className={`a-nav${isCoaches ? " active" : ""}`}>
+          <Icon name="coaches" />
+          Coaches
+        </Link>
+        <Link href="/admin/sponsors" className={`a-nav${isSponsors ? " active" : ""}`}>
+          <Icon name="sponsors" />
+          Sponsors
+        </Link>
 
         <div className="a-sb-sec">Academy</div>
-        <span className="a-nav" aria-disabled="true">
+        <Link href="/admin/settings" className={`a-nav${isSettings ? " active" : ""}`}>
           <Icon name="settings" />
           Settings
-          <span className="a-soon">Soon</span>
-        </span>
+        </Link>
       </nav>
 
       <div className="a-sb-foot">
