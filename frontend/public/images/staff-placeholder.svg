@@ -20,6 +20,6 @@
   <rect width="800" height="1000" fill="url(#stripes)"/>
   <circle cx="400" cy="350" r="142" fill="url(#gold)"/>
   <path d="M116 910c18-230 125-360 284-360s266 130 284 360H116Z" fill="url(#gold)"/>
-  <circle cx="400" cy="440" r="280" fill="none" stroke="#e2c044" stroke-opacity="0.2" stroke-width="3"/>
+  <circle cx="400" cy="440" r="280" fill="none" stroke="#CDA45A" stroke-opacity="0.2" stroke-width="3"/>
   <text x="400" y="958" fill="#f7f5f0" fill-opacity="0.42" font-family="Arial, sans-serif" font-size="21" letter-spacing="6" text-anchor="middle">STAFF PORTRAIT</text>
 </svg>

@@ -32,7 +32,7 @@ export function StaffCard({ member, variant, delay = 0 }: StaffCardProps) {
       <Reveal
         as="article"
         delay={delay}
-        className="group grid overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.05] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#e2c044]/45 hover:shadow-[0_20px_60px_rgba(226,192,68,0.1)] focus-within:border-[#e2c044]/45 sm:grid-cols-[150px_minmax(0,1fr)]"
+        className="group grid overflow-hidden rounded-[14px] border border-white/10 bg-white/[0.05] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-fta-gold/45 hover:shadow-[0_20px_60px_rgba(205,164,90,0.1)] focus-within:border-fta-gold/45 sm:grid-cols-[150px_minmax(0,1fr)]"
       >
         <figure className="relative min-h-[230px] overflow-hidden sm:min-h-full">
           <StaffImage member={member} sizes="(min-width: 640px) 150px, 100vw" />
@@ -57,9 +57,9 @@ export function StaffCard({ member, variant, delay = 0 }: StaffCardProps) {
     <Reveal
       as="article"
       delay={delay}
-      className={`group relative isolate overflow-hidden rounded-[14px] border bg-white/[0.05] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#e2c044]/55 hover:shadow-[0_24px_70px_rgba(226,192,68,0.12)] focus-within:border-[#e2c044]/55 ${
+      className={`group relative isolate overflow-hidden rounded-[14px] border bg-white/[0.05] transition-all duration-500 ease-out hover:-translate-y-1 hover:border-fta-gold/55 hover:shadow-[0_24px_70px_rgba(205,164,90,0.12)] focus-within:border-fta-gold/55 ${
         isLeadership
-          ? "aspect-[4/5] border-[#e2c044]/25 sm:aspect-[16/10]"
+          ? "aspect-[4/5] border-fta-gold/25 sm:aspect-[16/10]"
           : "aspect-[4/5] border-white/10"
       }`}
     >

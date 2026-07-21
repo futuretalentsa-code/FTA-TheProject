@@ -303,7 +303,7 @@ export function TrialForm() {
                 padding: "0.85rem 1rem",
                 border: "1px solid var(--p-gold-dim)",
                 background: "rgb(205 164 90 / 10%)",
-                color: "var(--p-gold-bright)",
+                color: "var(--p-gold)",
                 fontSize: "0.95rem",
               }}
             >

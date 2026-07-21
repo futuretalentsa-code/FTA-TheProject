@@ -16,7 +16,6 @@
   --p-hairline: rgb(247 245 240 / 14%);
 
   --p-gold: #cda45a;
-  --p-gold-bright: #e3bd76;
   --p-gold-dim: rgb(205 164 90 / 34%);
   --p-on-gold: #12100c;
 
@@ -332,7 +331,7 @@
 }
 
 [data-proto] .p-input:focus {
-  border-color: #e2c044;
+  border-color: var(--p-gold);
   background: transparent;
   outline: none;
 }
@@ -375,8 +374,8 @@
 }
 
 [data-proto] .p-choice[data-selected="true"] {
-  border-color: #e2c044;
-  color: #e2c044;
+  border-color: var(--p-gold);
+  color: var(--p-gold);
   background: transparent;
 }
 

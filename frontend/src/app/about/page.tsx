@@ -31,10 +31,10 @@ function ImagePlaceholder({
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       ) : (
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0%,transparent_46%,rgba(251,191,36,0.12)_47%,transparent_48%),repeating-linear-gradient(135deg,#201e1a_0,#201e1a_18px,#28251f_18px,#28251f_36px)] transition-transform duration-700 ease-out group-hover:scale-105" />
+        <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0%,transparent_46%,rgba(205,164,90,0.12)_47%,transparent_48%),repeating-linear-gradient(135deg,#201e1a_0,#201e1a_18px,#28251f_18px,#28251f_36px)] transition-transform duration-700 ease-out group-hover:scale-105" />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-      <span className="absolute bottom-5 left-5 border-l-2 border-[#fbbf24] pl-3 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+      <span className="absolute bottom-5 left-5 border-l-2 border-fta-gold pl-3 font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
         {label}
       </span>
     </div>
@@ -50,10 +50,10 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-12 flex items-end gap-4 border-b border-white/10 pb-5 sm:mb-16">
-      <span className="font-display text-4xl font-bold leading-none text-[#fbbf24]/70">
+      <span className="font-display text-4xl font-bold leading-none text-fta-gold/70">
         {number}
       </span>
-      <h2 className="font-display text-[clamp(2rem,5vw,4rem)] font-bold uppercase leading-none text-[#fbbf24]">
+      <h2 className="font-display text-[clamp(2rem,5vw,4rem)] font-bold uppercase leading-none text-fta-gold">
         {children}
       </h2>
     </div>
@@ -74,7 +74,7 @@ export default function AboutPage() {
     <MarketingShell>
       <main className="bg-[#0b0a09] text-white">
         <section className="relative isolate flex min-h-[90svh] items-center overflow-hidden px-5 pb-20 pt-32 sm:px-6 sm:pt-40">
-          <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(251,191,36,0.12),transparent_34%),repeating-linear-gradient(135deg,transparent_0,transparent_22px,rgba(255,255,255,0.015)_22px,rgba(255,255,255,0.015)_44px)]" />
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(205,164,90,0.12),transparent_34%),repeating-linear-gradient(135deg,transparent_0,transparent_22px,rgba(255,255,255,0.015)_22px,rgba(255,255,255,0.015)_44px)]" />
           <div className="absolute inset-x-5 top-1/2 -z-10 hidden h-px bg-white/10 md:block" />
           <div className="mx-auto grid w-full max-w-[1400px] items-center gap-8 md:grid-cols-[minmax(180px,0.8fr)_minmax(320px,1.4fr)_minmax(180px,0.8fr)] md:gap-5">
             <Reveal className="hidden aspect-[4/5] md:block" variant="mask">
@@ -86,7 +86,7 @@ export default function AboutPage() {
             </Reveal>
 
             <div className="relative z-10 flex flex-col items-center text-center">
-              <span className="p-meta text-[#fbbf24]">Football Academy</span>
+              <span className="p-meta text-fta-gold">Football Academy</span>
               <Reveal
                 as="h1"
                 className="mt-5 font-display text-[clamp(3.7rem,10vw,9rem)] font-bold uppercase leading-[0.8] tracking-[-0.04em] text-white"
@@ -137,7 +137,7 @@ export default function AboutPage() {
                   and encourage our players to express the pitch with natural
                   real flair.
                 </Reveal>
-                <div className="h-px w-28 bg-[#fbbf24]" />
+                <div className="h-px w-28 bg-fta-gold" />
               </div>
             </div>
           </div>
@@ -156,21 +156,23 @@ export default function AboutPage() {
               />
             </Reveal>
 
-            <div className="relative mx-auto mt-16 max-w-[900px]">
-              <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-px w-[80%] -translate-x-1/2 -translate-y-1/2 bg-[#fbbf24]/25 md:block" />
-              <div className="pointer-events-none absolute left-1/2 top-1/2 hidden h-[80%] w-px -translate-x-1/2 -translate-y-1/2 bg-[#fbbf24]/25 md:block" />
-              <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+            <div className="relative isolate z-10 mx-auto mt-16 max-w-[900px] overflow-visible">
+              <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 hidden h-px w-[80%] -translate-x-1/2 -translate-y-1/2 bg-fta-gold/25 md:block" />
+              <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 hidden h-[80%] w-px -translate-x-1/2 -translate-y-1/2 bg-fta-gold/25 md:block" />
+              <div className="relative isolate z-10 grid gap-4 overflow-visible sm:grid-cols-2 md:grid-cols-3">
                 {values.map((value, index) => (
-                  <Reveal key={value} delay={index * 70}>
-                    <div className="group relative flex min-h-[132px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-5 text-center backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#fbbf24]/60 hover:bg-[#fbbf24]/10 hover:shadow-[0_18px_45px_rgba(251,191,36,0.1)]">
-                      <span className="mb-3 flex size-8 items-center justify-center rounded-full border border-[#fbbf24]/50 font-display text-sm font-bold text-[#fbbf24] transition-all duration-500 ease-out group-hover:bg-[#fbbf24] group-hover:text-black">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-display text-[16px] font-semibold uppercase tracking-[0.08em] text-white">
-                        {value}
-                      </span>
-                    </div>
-                  </Reveal>
+                  <div className="group relative z-0 hover:z-50" key={value}>
+                    <Reveal delay={index * 70}>
+                      <div className="relative flex min-h-[132px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-fta-sidebar-bg px-5 text-center backdrop-blur-sm transition-all duration-300 ease-in-out group-hover:scale-[1.03] group-hover:border-fta-gold group-hover:shadow-xl">
+                        <span className="mb-3 flex size-8 items-center justify-center rounded-full border border-fta-gold/50 font-display text-sm font-bold text-fta-gold transition-all duration-500 ease-out group-hover:bg-fta-gold group-hover:text-black">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="font-display text-[16px] font-semibold uppercase tracking-[0.08em] text-white">
+                          {value}
+                        </span>
+                      </div>
+                    </Reveal>
+                  </div>
                 ))}
               </div>
             </div>
@@ -188,8 +190,8 @@ export default function AboutPage() {
             </Reveal>
 
             <article className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
-              <div className="border-b border-[#fbbf24]/25 p-7 sm:p-10">
-                <span className="p-meta text-[#fbbf24]">Group 01 · Ages 3–7</span>
+              <div className="border-b border-fta-gold/25 p-7 sm:p-10">
+                <span className="p-meta text-fta-gold">Group 01 · Ages 3–7</span>
                 <h3 className="mt-3 font-display text-[clamp(2rem,5vw,3.8rem)] font-bold uppercase leading-none text-white">
                   Developmental / Happy Feet
                 </h3>
@@ -205,7 +207,7 @@ export default function AboutPage() {
                     balance and stability. Also encouraging the players to play
                     in barefoot.
                   </p>
-                  <div className="h-px w-20 bg-[#fbbf24]" />
+                  <div className="h-px w-20 bg-fta-gold" />
                 </div>
                 <div className="flex flex-col gap-6">
                   <ImagePlaceholder
@@ -236,7 +238,7 @@ export default function AboutPage() {
                   className="rounded-2xl border border-white/10 bg-black/20 p-7 sm:p-9"
                   key={group}
                 >
-                  <span className="p-meta text-[#fbbf24]">{group}</span>
+                  <span className="p-meta text-fta-gold">{group}</span>
                   <h3 className="mt-3 font-display text-2xl font-bold uppercase text-white">
                     {title}
                   </h3>

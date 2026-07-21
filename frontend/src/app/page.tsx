@@ -327,8 +327,8 @@ function Coaches() {
 
       <div className="mt-16">
         <div className="mb-7 flex items-center gap-5">
-          <h3 className="p-meta shrink-0 text-[#e2c044]">Leadership</h3>
-          <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+          <h3 className="p-meta shrink-0 text-fta-gold">Leadership</h3>
+          <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
         </div>
         <div className="mx-auto max-w-[720px]">
           {staffData.leadership.map((member) => (
@@ -343,8 +343,8 @@ function Coaches() {
 
       <div className="mt-20 sm:mt-24">
         <div className="mb-7 flex items-center gap-5">
-          <h3 className="p-meta shrink-0 text-[#e2c044]">Technical Staff</h3>
-          <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+          <h3 className="p-meta shrink-0 text-fta-gold">Technical Staff</h3>
+          <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
         </div>
         <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {staffData.technical.map((member, index) => (
@@ -360,10 +360,10 @@ function Coaches() {
 
       <div className="mt-20 sm:mt-24">
         <div className="mb-7 flex items-center gap-5">
-          <h3 className="p-meta shrink-0 text-[#e2c044]">
+          <h3 className="p-meta shrink-0 text-fta-gold">
             Specialists &amp; Support
           </h3>
-          <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+          <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
         </div>
         <div className="grid gap-6 lg:grid-cols-2">
           {staffData.specialists.map((member, index) => (
@@ -547,8 +547,8 @@ function ContactCTA() {
       className="relative isolate overflow-hidden border-y border-white/10 bg-[#0d0c0b]"
       style={{ paddingBlock: "var(--p-bay)", scrollMarginTop: 90 }}
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_22%_45%,rgba(226,192,68,0.18),transparent_32%),radial-gradient(circle_at_78%_100%,rgba(226,192,68,0.08),transparent_35%)]" />
-      <div className="pointer-events-none absolute -left-32 top-1/2 -z-10 size-[420px] -translate-y-1/2 rounded-full border border-[#e2c044]/10" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_22%_45%,rgba(205,164,90,0.18),transparent_32%),radial-gradient(circle_at_78%_100%,rgba(205,164,90,0.08),transparent_35%)]" />
+      <div className="pointer-events-none absolute -left-32 top-1/2 -z-10 size-[420px] -translate-y-1/2 rounded-full border border-fta-gold/10" />
       <div
         className="mx-auto"
         style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}
@@ -556,11 +556,11 @@ function ContactCTA() {
         <div className="flex flex-col items-start gap-9 lg:grid lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)] lg:items-end lg:gap-16">
           <div className="flex flex-col items-start gap-8">
           <div className="flex w-full items-center gap-4">
-            <span className="size-[7px] bg-[#e2c044] shadow-[0_0_18px_rgba(226,192,68,0.7)]" />
-            <span className="p-meta text-[#e2c044]">
+            <span className="size-[7px] bg-fta-gold shadow-[0_0_18px_rgba(205,164,90,0.7)]" />
+            <span className="p-meta text-fta-gold">
               Book a trial
             </span>
-            <span className="h-px flex-1 bg-gradient-to-r from-[#e2c044]/40 to-transparent" />
+            <span className="h-px flex-1 bg-gradient-to-r from-fta-gold/40 to-transparent" />
           </div>
           <Reveal
             as="h2"
@@ -578,7 +578,7 @@ function ContactCTA() {
           <div className="flex flex-col items-start gap-4 lg:items-end">
             <Link
               href="/book-trial"
-              className="inline-flex min-h-14 items-center justify-center rounded-full bg-[#e2c044] px-8 font-display text-sm font-bold uppercase tracking-[0.09em] text-black shadow-[0_16px_45px_rgba(226,192,68,0.18)] transition-all duration-500 ease-out hover:scale-[1.04] hover:bg-[#f0cf55] hover:shadow-[0_20px_60px_rgba(226,192,68,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e2c044] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d0c0b]"
+              className="inline-flex min-h-14 items-center justify-center rounded-full bg-fta-gold px-8 font-display text-sm font-bold uppercase tracking-[0.09em] text-black shadow-[0_16px_45px_rgba(205,164,90,0.18)] transition-all duration-500 ease-out hover:scale-[1.04] hover:brightness-110 hover:shadow-[0_20px_60px_rgba(205,164,90,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fta-gold focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d0c0b]"
             >
               Book a free trial
             </Link>
