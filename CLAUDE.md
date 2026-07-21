@@ -44,7 +44,7 @@ No test framework is installed, so there is no test suite or single-test command
 
 Two consequences of that history are easy to trip over:
 
-- **`backend/` is an empty leftover** from the abandoned Vite+Express plan. Do not populate it. Do not add an Express API without the user explicitly reopening the stack decision.
+- **There is no `backend/` folder.** The abandoned Vite+Express plan left an empty one; it has been removed. Do not recreate it or add an Express API without the user explicitly reopening the stack decision — the backend lives in `frontend/` (Route Handlers under `src/app/api/`, Mongoose models in `src/models/`, `src/lib/mongodb.ts`).
 - **The setup guides in `../FTA-Docs/docs/setup-guides/` are mostly historical.** Only `source/nextjs-stack-installation.txt` matches the live stack. The rest describe the abandoned MERN path and will actively contradict this file. The `pdf/` copies are generated from `source/*.txt` — edit the text sources, never the PDFs.
 
 Current shape: App Router with `src/`, `@/*` aliased to `./src/*`, Tailwind CSS v4 (via `@import "tailwindcss"` in `src/app/globals.css` and `postcss.config.mjs` — there is no `tailwind.config`). `next.config.ts` pins the Turbopack root to `frontend/`.
@@ -94,4 +94,4 @@ The client owns a domain on Hostinger. **Confirmed 2026-07-20: Hostinger's plan 
 
 ## Repository state
 
-One git repository, rooted at `FTA-TheProject/`, tracking the whole project — `frontend/`, the empty `backend/`, and the root docs (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.impeccable/`). The earlier nested repo inside `frontend/` has been resolved; there is no `frontend/.git`. The root `.gitignore` covers `.DS_Store`, `node_modules/`, build output, `.env*`, logs, and key material. Branches: `main` and the active `feature/admin-dashboard`.
+One git repository, rooted at `FTA-TheProject/`, tracking the whole project — `frontend/` and the root docs (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.impeccable/`). The earlier nested repo inside `frontend/` has been resolved; there is no `frontend/.git`. The root `.gitignore` covers `.DS_Store`, `node_modules/`, build output, `.env*`, logs, and key material. Work happens directly on `main` now — the earlier `feature/admin-dashboard` and `feature/public-redesign` branches were consolidated into it and deleted.
