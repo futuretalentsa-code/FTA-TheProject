@@ -47,46 +47,44 @@ Two consequences of that history are easy to trip over:
 - **There is no `backend/` folder.** The abandoned Vite+Express plan left an empty one; it has been removed. Do not recreate it or add an Express API without the user explicitly reopening the stack decision — the backend lives in `frontend/` (Route Handlers under `src/app/api/`, Mongoose models in `src/models/`, `src/lib/mongodb.ts`).
 - **The setup guides in `../FTA-Docs/docs/setup-guides/` are mostly historical.** Only `source/nextjs-stack-installation.txt` matches the live stack. The rest describe the abandoned MERN path and will actively contradict this file. The `pdf/` copies are generated from `source/*.txt` — edit the text sources, never the PDFs.
 
-Current shape: App Router with `src/`, `@/*` aliased to `./src/*`, Tailwind CSS v4 (via `@import "tailwindcss"` in `src/app/globals.css` and `postcss.config.mjs` — there is no `tailwind.config`). `next.config.ts` pins the Turbopack root to `frontend/`.
+Current shape: App Router with `src/`, `@/*` aliased to `./src/*`, Tailwind CSS v4 (via `@import "tailwindcss"` in `src/app/globals.css` and `postcss.config.mjs`; a `tailwind.config.ts` defines the custom `fta-*` color tokens the public site's utility classes use). `next.config.ts` pins the Turbopack root to `frontend/`.
 
 Planned per `source.md`: MongoDB Atlas (free M0) + Mongoose, JWT + bcrypt with roles, Cloudinary for media uploads.
 
-## Current state of the code
+## Current state — built and working
 
-**The public marketing homepage is built; nothing server-side exists yet.** No API routes, no Mongoose, no auth — the app is presentation-only so far.
+A working full-stack product on `main`: the public site and the admin dashboard are both built and wired to MongoDB. (Two devs: Mohamed on backend/full-stack, Abdelbasset on the public frontend.)
 
-- **`src/app/page.tsx`** — the whole public site as one long single-page layout: hero, marquee ticker, About, Programs, Coaches, Facilities, Gallery, testimonials, contact CTA, footer. Navigation is in-page anchors (`#home`, `#about`, …), not separate routes. Real academy content is inline (programs, contact details, Dubai venue); coach names, gallery images, testimonials, and section photos are placeholders (`MediaPlaceholder`, bracketed `[ … ]` copy) awaiting client assets.
-- **`src/components/academy-header.tsx`** — the sticky header, a `"use client"` component (mobile menu state, Escape-to-close, scroll lock). Shared components live under `src/components/`.
-- **Fonts:** local **Manrope** (body/data) and **Oswald** (display, via the `.font-display` class) woff2 files in `src/app/fonts/`, wired as CSS variables in `src/app/layout.tsx`. **Not Geist.**
-- **`src/app/globals.css`** — Tailwind v4 plus the site's design tokens: charcoal background `#0e0d0c`, cream foreground `#f7f5f0`, gold accent `#cda45a`, exposed to Tailwind via `@theme inline`. Also holds hand-written utility/component classes (`.button*`, `.hero-*`, `.placeholder-*`, `.social-link`, the marquee `.ticker-track`, grid helpers). The dashboard's design tokens in `DESIGN.md` are derived from these exact hex values — keep them in sync.
+**Public site** — redesigned dark/gold "broadcast" identity (Oswald + Manrope), now multi-route, not one page: `/` (home), `/about`, `/staff`, `/schedule`, `/partners`, `/book-trial`. Shared shell + section components live under `src/app/components/` (`shell.tsx`, `header.tsx`, `hero.tsx`, `footer.tsx`, `content.ts`, …); all public styling is scoped under `[data-proto]` (`components/prototype.css`). Client pages that need DB data use a thin server `page.tsx` wrapper that fetches and passes it down. (The old single-page `src/app/page.tsx` and `src/components/academy-header.tsx` are gone.)
 
-## Admin dashboard — the current work
+**Admin dashboard** (`/admin/*`) — built, on the `DESIGN.md` workspace theme, scoped under `[data-admin]` (`admin/admin.css`). Route group `admin/(app)/` = the shell (sidebar + topbar) + pages: Overview, Registrations (list → detail with status changes + notes), and content management for **Programs, Coaches, Sponsors, Settings** (each list/create/edit/delete). Login + forced first-login password change sit outside the group. Mutations use **Next server actions** (auth-checked); reads query Mongoose directly in server components.
 
-The active branch is `feature/admin-dashboard`. The dashboard is **fully spec'd but not yet built in code** — see `PRODUCT.md` and `DESIGN.md`. Key product decisions already locked (these supersede the matching "open questions" in `source.md`):
+**Auth** — `src/proxy.ts` (Next 16's renamed `middleware`) gates `/admin/*`. Session = a `jose` JWT in an httpOnly cookie (`src/lib/session.ts`); `getSession()` in `src/lib/auth.ts`; bcrypt via `User`. Two admins are created by `npm run seed` (`scripts/seed-admins.ts`), identical full access.
 
-- **Exactly two users**, both with identical complete access: the academy owner and the head coach. "Position" is a label for identification only — never a permission tier. No third-party staff access.
-- **No parent/player-facing surface and no parent accounts in this version** — the dashboard is a private operational workspace, not a second marketing site.
-- It borrows the public site's identity (gold/charcoal/cream, Oswald+Manrope) but in a quiet, dense, work-first register: light workspace canvas, dark sidebar, gold reserved for focus/active-nav/primary-action only, status communicated by color **and** text.
+**Registrations** — the public trial form POSTs to `/api/registrations` (validated) → `Registration` (status `new`) → dashboard triage.
 
-## Database (planned, not yet installed)
+**Public content ← DB** — `src/lib/public-content.ts` reads Settings/Sponsors (with a hardcoded fallback); `components/public-data.tsx` supplies them via context from the shell. Editing **Settings** (contact info; footer + site-wide) and **Sponsors** (partners page) in the dashboard updates the public site. **Programs and Coaches stay hardcoded** on the public site until the client delivers real photos.
 
-Mongoose is not in `package.json` yet. When adding it, `../FTA-Docs/docs/setup-guides/source/nextjs-stack-installation.txt` specifies the intended shape:
+## Product decisions (locked)
 
-- Connection helper at `src/lib/mongodb.ts`, caching the connection *and* the in-flight promise on `globalThis` so dev-mode hot reload doesn't open a connection per request.
-- `MONGODB_URI` in `frontend/.env.local`, never prefixed `NEXT_PUBLIC_` — that prefix ships the value to the browser.
-- **Mongoose does not run on the Edge runtime.** Any Route Handler or Server Component touching the database must declare `export const runtime = "nodejs"`.
-- Health check at `src/app/api/health/route.ts` is the smoke test for database wiring.
+- **Exactly two admins** (owner + head coach), identical full access; "position" is a display label, never a permission tier. No third-party/parent accounts, no parent-facing surface.
+- Registration form fields are **client-approved and final** — the `Registration` model mirrors the form exactly.
+- Shared gold/charcoal/cream + Oswald+Manrope identity; the dashboard uses it in a quiet, work-first register (light canvas, dark sidebar, gold for focus/active/primary only).
 
-Draft models: `Program`, `Coach`, `Sponsor`, `Registration`, `Payment`, `User`. Treat them as provisional — several depend on unanswered client questions (see below).
+## Database
 
-## Open client questions that still block real work
+MongoDB Atlas (free M0) + Mongoose, live. Helper `src/lib/mongodb.ts` caches the connection + in-flight promise on `globalThis`. Anything touching the DB declares `export const runtime = "nodejs"` (Mongoose isn't Edge-safe). Health check at `src/app/api/health/route.ts`.
 
-Two of `source.md`'s original six are resolved (above: no parent accounts, two equal admins). These remain open and change the data model or auth scope, so flag them rather than guessing an answer into the schema:
+`frontend/.env.local` (gitignored, never `NEXT_PUBLIC_`): `MONGODB_URI`, `JWT_SECRET`, `SEED_ADMIN_PASSWORD`. A new teammate needs their own copy **and** their IP added to Atlas → Network Access.
 
-- The client's "bank link" for payments — provider unknown, and whether it supports webhooks/API confirmation or is a static link needing manual admin reconciliation. **Treat payment integration as provisional.**
-- Registration form fields (DOB, medical info, emergency contact, consent).
-- Whether Hostinger's plan supports Node.js — see Deployment.
-- Rough counts of programs/coaches/sponsors at launch (affects whether lists need pagination/search).
+Models: `User`, `Registration`, `Counter` (sequential `REG-####` refs), `Program`, `Coach`, `Sponsor`, `Settings`. (`Payment` and `ActivityLog` were dropped as out-of-scope for now.)
+
+## Still open / not built
+
+- **Payments** — the client's "bank link" provider is still unknown (webhook vs static link). Not built.
+- **Email notification** on new registrations — wanted, not built.
+- **Deployment** — not deployed yet (see Deployment below).
+- **Real client assets** (coach/sponsor photos, sponsor logos) — not delivered; public site uses stock/placeholders.
 
 ## Deployment
 
