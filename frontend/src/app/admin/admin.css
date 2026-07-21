@@ -323,6 +323,16 @@
 [data-admin] .a-textarea { width: 100%; min-height: 80px; padding: 10px 12px; background: var(--a-card); border: 1px solid var(--a-border); border-radius: var(--a-radius-md); font-family: var(--font-manrope), sans-serif; font-size: 0.9375rem; color: var(--a-ink); outline: none; resize: vertical; }
 [data-admin] .a-textarea:focus { border-color: var(--a-gold); box-shadow: 0 0 0 3px var(--a-gold-tint); }
 
+/* Row action icon button (edit / delete) */
+[data-admin] .a-icon-btn {
+  width: 32px; height: 32px; border-radius: var(--a-radius-sm); border: 1px solid var(--a-border);
+  background: var(--a-card); color: var(--a-ink-muted); display: inline-grid; place-items: center; cursor: pointer;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+}
+[data-admin] .a-icon-btn:hover { border-color: #d3c9b2; color: var(--a-ink); background: var(--a-sunken); }
+[data-admin] .a-icon-btn svg { stroke: currentColor; fill: none; }
+[data-admin] .a-icon-btn.danger:hover { border-color: #e3b5b5; color: var(--a-red); background: var(--a-red-t); }
+
 /* Detail two-column */
 [data-admin] .a-detail-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; align-items: start; }
 @media (max-width: 800px) { [data-admin] .a-detail-grid { grid-template-columns: 1fr; } }

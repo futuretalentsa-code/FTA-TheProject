@@ -53,6 +53,7 @@ export function Sidebar({
   const pathname = usePathname();
   const isOverview = pathname === "/admin";
   const isRegs = pathname.startsWith("/admin/registrations");
+  const isPrograms = pathname.startsWith("/admin/programs");
 
   return (
     <aside className="a-sidebar">
@@ -77,8 +78,11 @@ export function Sidebar({
         </Link>
 
         <div className="a-sb-sec">Content</div>
+        <Link href="/admin/programs" className={`a-nav${isPrograms ? " active" : ""}`}>
+          <Icon name="programs" />
+          Programs
+        </Link>
         {[
-          ["programs", "Programs"],
           ["coaches", "Coaches"],
           ["sponsors", "Sponsors"],
         ].map(([icon, label]) => (
