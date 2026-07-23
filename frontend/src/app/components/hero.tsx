@@ -76,7 +76,15 @@ export function Hero() {
           <Reveal as="span" variant="mask" delay={180} className="block">
             game.
           </Reveal>
-          <Reveal as="span" variant="mask" delay={320} className="block" style={{ color: "var(--p-gold)" }}>
+          {/* em-based, so the gap scales with the clamped display size instead of
+              opening up on mobile and vanishing on a wide screen. */}
+          <Reveal
+            as="span"
+            variant="mask"
+            delay={320}
+            className="block"
+            style={{ color: "var(--p-gold)", marginTop: "0.16em" }}
+          >
             Build your future.
           </Reveal>
         </h1>

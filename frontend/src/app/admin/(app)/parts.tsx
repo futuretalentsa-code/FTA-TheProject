@@ -1,4 +1,5 @@
 import type { RegistrationStatus } from "@/models/Registration";
+import type { ContactMessageStatus } from "@/models/ContactMessage";
 
 const AV_COLORS = ["av-blue", "av-amber", "av-green", "av-slate", "av-gold", "av-red"];
 
@@ -40,6 +41,22 @@ export function StatusPill({ status }: { status: RegistrationStatus }) {
     <span className={`a-pill ${status}`}>
       <span className="pd" />
       {STATUS_LABEL[status]}
+    </span>
+  );
+}
+
+const MESSAGE_STATUS_LABEL: Record<ContactMessageStatus, string> = {
+  new: "New",
+  read: "Read",
+  replied: "Replied",
+  archived: "Archived",
+};
+
+export function MessageStatusPill({ status }: { status: ContactMessageStatus }) {
+  return (
+    <span className={`a-pill ${status}`}>
+      <span className="pd" />
+      {MESSAGE_STATUS_LABEL[status]}
     </span>
   );
 }

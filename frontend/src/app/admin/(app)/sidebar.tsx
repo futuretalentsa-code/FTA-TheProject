@@ -17,6 +17,12 @@ const ICONS: Record<string, React.ReactNode> = {
       <path d="M9 8h6M9 12h6M9 16h3" />
     </>
   ),
+  messages: (
+    <>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </>
+  ),
   programs: <path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5" />,
   coaches: (
     <>
@@ -45,14 +51,17 @@ export function Sidebar({
   name,
   position,
   newCount,
+  unreadMessages,
 }: {
   name: string;
   position: string;
   newCount: number;
+  unreadMessages: number;
 }) {
   const pathname = usePathname();
   const isOverview = pathname === "/admin";
   const isRegs = pathname.startsWith("/admin/registrations");
+  const isMessages = pathname.startsWith("/admin/messages");
   const isPrograms = pathname.startsWith("/admin/programs");
   const isCoaches = pathname.startsWith("/admin/coaches");
   const isSponsors = pathname.startsWith("/admin/sponsors");
@@ -78,6 +87,11 @@ export function Sidebar({
           <Icon name="registrations" />
           Registrations
           {newCount > 0 && <span className="a-ct">{newCount}</span>}
+        </Link>
+        <Link href="/admin/messages" className={`a-nav${isMessages ? " active" : ""}`}>
+          <Icon name="messages" />
+          Messages
+          {unreadMessages > 0 && <span className="a-ct">{unreadMessages}</span>}
         </Link>
 
         <div className="a-sb-sec">Content</div>

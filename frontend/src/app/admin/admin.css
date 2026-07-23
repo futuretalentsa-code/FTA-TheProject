@@ -302,6 +302,10 @@
 [data-admin] .a-pill.approved { background: var(--a-green-t); color: #2f6a3d; } [data-admin] .a-pill.approved .pd { background: var(--a-green); }
 [data-admin] .a-pill.rejected { background: var(--a-red-t); color: #8f2f2f; } [data-admin] .a-pill.rejected .pd { background: var(--a-red); }
 [data-admin] .a-pill.archived { background: var(--a-gray-t); color: var(--a-gray); } [data-admin] .a-pill.archived .pd { background: var(--a-gray); }
+/* Contact-message statuses. Same semantics as the registration set — amber for
+   in-progress, green for done — reusing the existing tokens, not new colours. */
+[data-admin] .a-pill.read { background: var(--a-amber-t); color: #835114; } [data-admin] .a-pill.read .pd { background: var(--a-amber); }
+[data-admin] .a-pill.replied { background: var(--a-green-t); color: #2f6a3d; } [data-admin] .a-pill.replied .pd { background: var(--a-green); }
 
 /* Empty state */
 [data-admin] .a-empty { padding: 48px 24px; text-align: center; }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
 import { Img, Reveal } from "./parts";
-import { ContactSection } from "./contact-section";
 import { usePublicData, type ContactInfo } from "./public-data";
 import {
   commitments,
@@ -37,7 +36,6 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
         <Gallery />
         <Testimonials />
         <ContactCTA />
-        <ContactSection />
       </main>
     </MarketingShell>
   );

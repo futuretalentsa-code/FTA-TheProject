@@ -256,6 +256,7 @@ export const navLinks = [
   ["Schedule", "/schedule"],
   ["Venue", "/#venue"],
   ["Partners", "/partners"],
+  ["Contact Us", "/contact"],
 ] as const;
 
 /**

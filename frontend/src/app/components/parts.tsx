@@ -86,6 +86,7 @@ export function Reveal({
       setInView(true);
       return;
     }
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -98,7 +99,68 @@ export function Reveal({
       { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    /**
+     * The observer alone is not trustworthy for content that is already on
+     * screen. The mask variant clips itself to zero height, and Chrome will not
+     * report a self-clipped element as intersecting — below the fold that is
+     * harmless (the first scroll re-evaluates every observer), but an element
+     * visible at load gets no such second chance and stays invisible until you
+     * refresh or switch tabs.
+     *
+     * So measure the box ourselves: getBoundingClientRect() reports layout
+     * geometry, which clip-path does not affect. This only ever reveals things
+     * that are genuinely in the viewport, so scroll-reveal still works for
+     * everything below the fold.
+     *
+     * A single check at mount is not enough — two separate races beat it:
+     *   1. Before fonts and images settle the box can measure zero height, so
+     *      the element reads as off-screen.
+     *   2. On a client-side navigation the new page mounts BEFORE Next resets
+     *      the scroll position, so the element is measured against wherever the
+     *      previous page was scrolled to. (This is what left the /partners
+     *      heading blank on arrival but fine after navigating away and back.)
+     *
+     * So it keeps watching — next frame, shortly after, and on any scroll or
+     * resize — until the element is genuinely in the viewport, then stops.
+     */
+    let settle = 0;
+    let raf = 0;
+
+    const stopWatching = () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(settle);
+      window.removeEventListener("scroll", onViewportChange);
+      window.removeEventListener("resize", onViewportChange);
+    };
+
+    const revealIfOnScreen = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
+        setInView(true);
+        io.disconnect();
+        stopWatching();
+        return true;
+      }
+      return false;
+    };
+
+    function onViewportChange() {
+      revealIfOnScreen();
+    }
+
+    raf = requestAnimationFrame(() => {
+      if (!revealIfOnScreen()) settle = window.setTimeout(revealIfOnScreen, 250);
+    });
+    // Passive: these only read geometry. Both are removed the moment the element
+    // resolves, so a settled page carries no idle listeners.
+    window.addEventListener("scroll", onViewportChange, { passive: true });
+    window.addEventListener("resize", onViewportChange, { passive: true });
+
+    return () => {
+      stopWatching();
+      io.disconnect();
+    };
   }, []);
 
   const Comp = Tag as "div";

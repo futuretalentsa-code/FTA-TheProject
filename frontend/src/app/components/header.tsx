@@ -75,7 +75,7 @@ export function ProtoHeader() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-9" aria-label="Primary">
           {headerNavLinks.map(([label, href]) => {
             const NavigationLink = href.startsWith("/#") ? "a" : Link;
 

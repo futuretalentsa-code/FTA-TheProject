@@ -605,10 +605,15 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+/* The settled state clips OUTSIDE the border box, never flush to it. Display
+   type here runs at line-height < 1, so the glyphs legitimately overflow their
+   own box — a flush inset(0 0 0 0) shaved the bottom off round letters. The
+   negative insets keep the mask wipe interpolating (inset → inset) while
+   guaranteeing nothing is ever cropped once revealed. */
 [data-proto-motion="on"] [data-reveal][data-inview="true"] {
   opacity: 1;
   transform: none;
-  clip-path: inset(0 0 0 0);
+  clip-path: inset(-0.5em -0.5em -0.5em -0.5em);
 }
 
 /* --------------------------------------------------------------------------

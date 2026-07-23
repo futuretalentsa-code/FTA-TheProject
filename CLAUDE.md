@@ -55,9 +55,13 @@ Planned per `source.md`: MongoDB Atlas (free M0) + Mongoose, JWT + bcrypt with r
 
 A working full-stack product on `main`: the public site and the admin dashboard are both built and wired to MongoDB. (Two devs: Mohamed on backend/full-stack, Abdelbasset on the public frontend.)
 
-**Public site** — redesigned dark/gold "broadcast" identity (Oswald + Manrope), now multi-route, not one page: `/` (home), `/about`, `/staff`, `/schedule`, `/partners`, `/book-trial`. Shared shell + section components live under `src/app/components/` (`shell.tsx`, `header.tsx`, `hero.tsx`, `footer.tsx`, `content.ts`, …); all public styling is scoped under `[data-proto]` (`components/prototype.css`). Client pages that need DB data use a thin server `page.tsx` wrapper that fetches and passes it down. (The old single-page `src/app/page.tsx` and `src/components/academy-header.tsx` are gone.)
+**Public site** — redesigned dark/gold "broadcast" identity (Oswald + Manrope), now multi-route, not one page: `/` (home), `/about`, `/staff`, `/schedule`, `/partners`, `/book-trial`, `/contact`. Shared shell + section components live under `src/app/components/` (`shell.tsx`, `header.tsx`, `hero.tsx`, `footer.tsx`, `content.ts`, …); all public styling is scoped under `[data-proto]` (`components/prototype.css`). Client pages that need DB data use a thin server `page.tsx` wrapper that fetches and passes it down. (The old single-page `src/app/page.tsx` and `src/components/academy-header.tsx` are gone.)
 
-**Admin dashboard** (`/admin/*`) — built, on the `DESIGN.md` workspace theme, scoped under `[data-admin]` (`admin/admin.css`). Route group `admin/(app)/` = the shell (sidebar + topbar) + pages: Overview, Registrations (list → detail with status changes + notes), and content management for **Programs, Coaches, Sponsors, Settings** (each list/create/edit/delete). Login + forced first-login password change sit outside the group. Mutations use **Next server actions** (auth-checked); reads query Mongoose directly in server components.
+The nav is driven by one array — `navLinks` in `content.ts` — which feeds **both** the header and the footer's "Explore" column, so a page is added to the site's navigation in one line. The header filters out `Academy` and shows the rest.
+
+**Scroll reveals — never let visibility depend on the observer.** `Reveal` (`components/parts.tsx`) hides its content until it is in view, and the `variant="mask"` wipe does it with `clip-path` **on the element the IntersectionObserver watches** — which Chrome then refuses to report as intersecting. Content below the fold survives (a scroll re-evaluates everything); content already on screen gets one failed evaluation and stays invisible. This blanked the `<h1>` on nearly every page and read as random, because once you had scrolled it looked fine — only a cold load at scroll-0 showed it. Fixed 2026-07-23 by having `Reveal` measure its own box (`getBoundingClientRect()` — layout geometry, unaffected by `clip-path`) and reveal itself when genuinely in the viewport, re-checking on rAF, at 250ms, and on scroll/resize until it resolves. Three separate races made a single check insufficient: unsettled fonts/images measuring height 0; a client-side navigation mounting the page *before* Next resets scroll (this is what left `/partners` blank on arrival but fine after navigating away and back); and the observer simply not firing. **If you add motion here, keep a path to visible that does not require a callback** — and test with motion ON in a real browser, cold-loading and click-navigating from a scrolled position.
+
+**Admin dashboard** (`/admin/*`) — built, on the `DESIGN.md` workspace theme, scoped under `[data-admin]` (`admin/admin.css`). Route group `admin/(app)/` = the shell (sidebar + topbar) + pages: Overview, Registrations (list → detail with status changes + notes), Messages (the contact-form inbox), and content management for **Programs, Coaches, Sponsors, Settings** (each list/create/edit/delete). Adding a dashboard section means touching **two** files, not one: `sidebar.tsx` for the nav link and `topbar.tsx` for the breadcrumb — `sectionFromPath()` is a fall-through chain defaulting to `"Overview"`, so a missing entry doesn't fail loudly, it just mislabels the page. Login + forced first-login password change sit outside the group. Mutations use **Next server actions** (auth-checked); reads query Mongoose directly in server components.
 
 The registrations list filters by status tab **and** free-text search, both held in the URL (`?status=`&`?q=`) so the server component stays the source of truth — `search-bar.tsx` is the only client island, debounced, and takes the current values as props rather than calling `useSearchParams`. Each row has Review + Delete; delete is permanent and meant for clearing test rows, so **archive is the correct move for a real registration**. Reuse `admin/(app)/delete-button.tsx` for any new delete control rather than writing a second confirm pattern.
 
@@ -84,6 +88,12 @@ The `.p-choice` radio pills (relationship *and* "played before") must be **contr
 
 Registrations created before 2026-07-22 hold phone numbers in older shapes (`0561278040`, `+213561278040`) and one junk value; validation only gates new writes, so any normalization is a separate job.
 
+**Contact messages** — the second public write path, built 2026-07-23 and deliberately shaped like registrations. The `/contact` page's form POSTs to `/api/contact` (validated) → `ContactMessage` (status `new`) → the dashboard's **Messages** inbox (`admin/(app)/messages/`, list → detail, status tabs + free-text search held in the URL, delete via the shared `delete-button.tsx`). Reads go through `src/lib/messages-data.ts`. Its own collection, not a `type` field on `registrations`: different shape, different lifecycle (read/reply vs approve/reject), no `REG-` reference.
+
+Its phone field uses the **same country-select pattern as the trial form** (`country-codes.ts`, flag + dial code over a transparent native select, digits-only number, trunk `0` stripped, rejoined to `"+971 501234567"`), so both collections store phones identically — and `/api/contact` enforces the same `/^\+\d{1,4} \d{4,14}$/`, only optionally, since the field isn't required. Two consequences worth remembering: the phone pair is React state, so `form.reset()` does **not** clear it (reset it explicitly on success), and a submit handler must capture `event.currentTarget` **before** its first `await` — React nulls it out afterwards.
+
+Replying is a `mailto:` link from the detail page; nothing sends mail from the dashboard, and the UI says so. Marking a message "Replied" is a manual step.
+
 **Public content ← DB** — `src/lib/public-content.ts` reads Settings/Sponsors (with a hardcoded fallback); `components/public-data.tsx` supplies them via context from the shell. Editing **Settings** (contact info; footer + site-wide) and **Sponsors** (partners page) in the dashboard updates the public site. **Programs and Coaches stay hardcoded** on the public site until the client delivers real photos.
 
 ## Product decisions (locked)
@@ -98,14 +108,17 @@ MongoDB Atlas (free M0) + Mongoose, live. Helper `src/lib/mongodb.ts` caches the
 
 `frontend/.env.local` (gitignored, never `NEXT_PUBLIC_`): `MONGODB_URI`, `JWT_SECRET`, `SEED_ADMIN_PASSWORD`. A new teammate needs their own copy **and** their IP added to Atlas → Network Access.
 
-Models: `User`, `Registration`, `Counter` (sequential `REG-####` refs), `Program`, `Coach`, `Sponsor`, `Settings`. (`Payment` and `ActivityLog` were dropped as out-of-scope for now.)
+Models: `User`, `Registration`, `Counter` (sequential `REG-####` refs), `ContactMessage`, `Program`, `Coach`, `Sponsor`, `Settings`. (`Payment` and `ActivityLog` were dropped as out-of-scope for now.)
+
+**No collection is ever created by hand in Atlas.** MongoDB creates one lazily on first write, and `mongoose.connect()` is called without options so `autoIndex` stays `true` — a new model's indexes build themselves on first use. Adding a model is a code change only: no Atlas dashboard step, no new env var, no Network Access change.
 
 **`populate()` needs the referenced model imported.** Mongoose resolves `ref: "User"` by name against a registry a model only joins when its module is imported. `User` is otherwise imported only by the auth routes, which don't run while browsing the dashboard (the session is a JWT cookie, no user lookup) — so `Registration.notes.author` populate threw `MissingSchemaError` in a fresh server process. Pass the model explicitly (`.populate({ path, select, model: User })`) rather than relying on a side-effect import a bundler or a tidy-up can drop. Related: never `catch { return null }` around a query — that laundered this fault into a bogus 404. Catch `CastError` (malformed ObjectId) and rethrow the rest.
 
 ## Still open / not built
 
 - **Payments** — the client's "bank link" provider is still unknown (webhook vs static link). Not built.
-- **Email notification** on new registrations — wanted, not built.
+- **Email** — nothing sends mail, in either direction. No notification on a new registration or contact message (both are pull-only: an admin has to open the dashboard), and replying to a message is a `mailto:` link that hands off to the admin's own mail client.
+- **Bulk actions on the Messages inbox** — Registrations has them (checkboxes → batch status/delete); Messages is single-row only.
 - **Deployment** — not deployed yet (see Deployment below).
 - **Real client assets** (coach/sponsor photos, sponsor logos) — not delivered; public site uses stock/placeholders.
 

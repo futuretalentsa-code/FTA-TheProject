@@ -38,8 +38,7 @@ export default async function StaffPage() {
             <div className="p-rule mb-10 max-w-[460px]" />
             <Reveal
               as="h1"
-              className="font-display text-[clamp(4.5rem,13vw,10rem)] font-bold uppercase leading-[0.82] tracking-[-0.04em] text-fta-gold"
-              variant="mask"
+              className="font-display text-[clamp(3.8rem,11vw,8.5rem)] font-bold uppercase leading-[0.84] tracking-[-0.04em] text-fta-gold"
             >
               The Staff
             </Reveal>
