@@ -8,7 +8,7 @@ A website for **Future Talents Academy** — a real football academy in Damac Hi
 
 This repo (`FTA-TheProject/`) is the **execution room** — all code and build output lives here. Broad planning and reference material live in a **sibling folder, `../FTA-Docs/`**, which is not part of this repo. Do not write code into `../FTA-Docs/`.
 
-Scope: public pages (Home, About, Contact, Programs, Coaches, Sponsors), a registration/enrollment form, an admin dashboard for managing Programs/Coaches/Sponsors/Registrations, and online payments. English only — no i18n or RTL.
+Scope: public pages (Home, About, Contact, Programs, Coaches, Sponsors), a registration/enrollment form, an admin dashboard for managing Programs/Coaches/Sponsors/Registrations/Messages, and online payments. English only — no i18n or RTL.
 
 ## Planning & design docs — read before building
 

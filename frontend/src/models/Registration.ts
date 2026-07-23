@@ -2,7 +2,7 @@ import { Schema, model, models, type HydratedDocument } from "mongoose";
 import { getNextSequence } from "./Counter";
 
 // Mirrors the client-approved trial-registration form exactly (see
-// src/app/prototype/trial-form.tsx). Fields the form does not collect are
+// src/app/components/trial-form.tsx). Fields the form does not collect are
 // intentionally absent. `status` and `notes` are here for the admin dashboard
 // workflow, not the public form.
 export type RegistrationStatus = "new" | "reviewing" | "approved" | "rejected" | "archived";
