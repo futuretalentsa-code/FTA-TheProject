@@ -4,11 +4,12 @@ import Link from "next/link";
 import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
 import { Img, Reveal } from "./parts";
+import { HorizontalPrograms } from "./horizontal-programs";
+import { StackedFacilities } from "./stacked-facilities";
 import { usePublicData, type ContactInfo } from "./public-data";
 import {
   commitments,
   galleryItems,
-  pathway,
   photos,
   testimonials,
   tickerItems,
@@ -30,9 +31,10 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
         <Hero />
         <Ticker />
         <Academy />
-        <Pathway />
+        <HorizontalPrograms />
         <EliteBand />
         <Venue />
+        <StackedFacilities />
         <Gallery />
         <Testimonials />
         <ContactCTA />
@@ -202,75 +204,6 @@ function Academy() {
   );
 }
 
-/* --- Pathway --------------------------------------------------------------- */
-
-function Pathway() {
-  return (
-    <Shell id="pathway" bg="var(--p-ink-raised)">
-      <SectionHead
-        index="02"
-        kicker="The Pathway"
-        title={<>A stage for every age</>}
-        intro="From first touches to elite competition — every group trains to an age-appropriate curriculum with a clear route to the next stage."
-      />
-
-      <div className="mt-16 flex flex-col">
-        {pathway.map((stage) => (
-          <Reveal
-            key={stage.name}
-            className="group grid items-stretch gap-6 border-t md:grid-cols-[7rem_1fr_1.1fr] md:gap-10"
-            style={{ borderColor: "var(--p-hairline)", paddingBlock: "clamp(1.75rem, 3vw, 2.75rem)" }}
-          >
-            <div className="flex items-start gap-4 md:flex-col md:gap-3">
-              <span className="p-numeral" style={{ fontSize: "clamp(2.5rem, 4vw, 3.4rem)" }}>
-                {stage.step}
-              </span>
-              <span
-                className="p-meta self-center rounded-full md:self-start"
-                style={{
-                  color: "var(--p-gold)",
-                  border: "1px solid var(--p-gold-dim)",
-                  padding: "0.3rem 0.7rem",
-                }}
-              >
-                Ages {stage.age}
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-4">
-              <h3 className="p-h2" style={{ fontSize: "clamp(1.7rem, 3vw, 2.4rem)" }}>
-                {stage.name}
-              </h3>
-              <p className="p-body" style={{ maxWidth: "44ch" }}>
-                {stage.summary}
-              </p>
-              <div className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
-                {stage.detail.map((d) => (
-                  <span key={d} className="p-meta" style={{ color: "var(--p-cream-70)" }}>
-                    {d}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <figure className="p-media p-media-hover relative min-h-[220px] overflow-hidden">
-              <div className="p-media-tone h-full">
-                <Img
-                  photo={stage.photo}
-                  sizes="(max-width: 768px) 100vw, 36vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="p-scrim p-scrim-card" style={{ opacity: 0.6 }} />
-            </figure>
-          </Reveal>
-        ))}
-        <div style={{ borderTop: "1px solid var(--p-hairline)" }} />
-      </div>
-    </Shell>
-  );
-}
-
 /* --- Elite full-bleed band ------------------------------------------------- */
 
 function EliteBand() {
@@ -363,7 +296,7 @@ function Gallery() {
   return (
     <Shell id="gallery">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHead index="04" kicker="From the Pitch" title={<>Life at the academy</>} />
+        <SectionHead index="05" kicker="From the Pitch" title={<>Life at the academy</>} />
       </div>
       <a
         href={`https://instagram.com/${contact.instagram}`}

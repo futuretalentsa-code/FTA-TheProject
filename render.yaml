@@ -1,0 +1,28 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+#
+# In Render: New → Blueprint → pick this repo. Render reads this file and
+# creates the service. The three `sync: false` vars are NOT stored in the repo;
+# Render prompts for them during setup (and they can be edited later under the
+# service's Environment tab).
+#
+# rootDir matters: the Next app lives in frontend/, and there is no root-level
+# package.json. Without it, the build fails immediately.
+services:
+  - type: web
+    name: fta-academy
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    # `next start` binds 0.0.0.0 and reads Render's injected PORT — no flags needed.
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SEED_ADMIN_PASSWORD
+        sync: false

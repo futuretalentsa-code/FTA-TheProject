@@ -196,6 +196,38 @@ export const staffData = {
   ],
 } satisfies Record<"leadership" | "technical" | "specialists", StaffMember[]>;
 
+/**
+ * Facility panels for the stacked scroll section. Deliberately described by
+ * what the client actually has photographed — swap the ids for real assets and
+ * add panels here; the component reads the array length, nothing is hardcoded.
+ */
+export const facilities = [
+  {
+    index: "01",
+    name: "The Pitch",
+    caption: "Full-size grass, marked and maintained to league standard all season.",
+    photo: photos.venue,
+  },
+  {
+    index: "02",
+    name: "Floodlights",
+    caption: "Evening sessions run to the same standard as daylight training.",
+    photo: photos.cityPitch,
+  },
+  {
+    index: "03",
+    name: "The Touchline",
+    caption: "Coaching happens beside the play, close enough to correct in the moment.",
+    photo: photos.touchline,
+  },
+  {
+    index: "04",
+    name: "Matchday",
+    caption: "Squads line up on the same pitch they train on every week.",
+    photo: photos.squad,
+  },
+] as const;
+
 export const galleryItems = [
   { photo: photos.keeperGolden, caption: "Portraits", span: "wide" },
   { photo: photos.keeperBlur, caption: "DOFA League", span: "tall" },

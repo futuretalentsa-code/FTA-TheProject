@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files — all ignored, including .env.example (it holds a real URI)
+# env files — all ignored except .env.example, which holds placeholders only
 .env*
+!.env.example
 
 # vercel
 .vercel

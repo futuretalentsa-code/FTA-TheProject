@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
+import type Lenis from "lenis";
 import type { Photo } from "./content";
 
 /* --------------------------------------------------------------------------
@@ -232,13 +233,31 @@ export function useParallax(strength = 0.12) {
 
 /* --------------------------------------------------------------------------
    SmoothScroll — Lenis, mounted once. Off for reduced motion.
+
+   Lenis is created asynchronously (dynamic import) and lives behind reduced
+   motion, so anything that needs the live instance cannot simply read a getter
+   at mount — it has to wait. onLenisReady() is that wait: it fires now if the
+   instance already exists, otherwise as soon as SmoothScroll creates one, and
+   never fires at all when smooth scroll is off. GSAP's ScrollTrigger uses it to
+   stay in step with Lenis; nothing else here depends on GSAP.
    -------------------------------------------------------------------------- */
+
+let lenisInstance: Lenis | null = null;
+const lenisWaiters = new Set<(lenis: Lenis) => void>();
+
+export function onLenisReady(fn: (lenis: Lenis) => void) {
+  if (lenisInstance) fn(lenisInstance);
+  lenisWaiters.add(fn);
+  return () => {
+    lenisWaiters.delete(fn);
+  };
+}
 
 export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let lenis: { raf: (t: number) => void; destroy: () => void } | null = null;
+    let lenis: Lenis | null = null;
     let raf = 0;
     let cancelled = false;
 
@@ -251,6 +270,9 @@ export function SmoothScroll() {
         stopInertiaOnNavigate: true,
         wheelMultiplier: 0.9,
       });
+      lenisInstance = lenis;
+      for (const fn of lenisWaiters) fn(lenis);
+
       const loop = (time: number) => {
         lenis?.raf(time);
         raf = requestAnimationFrame(loop);
@@ -261,6 +283,7 @@ export function SmoothScroll() {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      if (lenisInstance === lenis) lenisInstance = null;
       lenis?.destroy();
     };
   }, []);
