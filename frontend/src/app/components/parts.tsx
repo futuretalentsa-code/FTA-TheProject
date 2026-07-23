@@ -1,47 +1,66 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import type Lenis from "lenis";
 import type { Photo } from "./content";
 
 /* --------------------------------------------------------------------------
-   Unsplash image.
-   Kept as a plain <img> with srcset rather than next/image so the prototype
-   needs no next.config remote-pattern changes to the live app. Client assets
-   would drop straight into the same component.
+   Photo.
+
+   Served through next/image, which re-encodes to AVIF/WebP and resizes per
+   device from our own origin, so a phone downloads a fraction of the bytes a
+   hotlinked Unsplash original costs. Client assets drop in behind this same
+   component; only the resolver changes.
+
+   Two loading modes, and the difference matters:
+     priority — an LCP image. Eager AND high fetchPriority. The hero only.
+     eager    — load now, but do not compete with the hero for bandwidth. For
+                photos the browser cannot see coming: anything parked outside
+                the viewport by a transform (a horizontal rail card, a stacked
+                panel waiting below the fold). Native lazy loading keys off
+                viewport intersection, so those never start downloading until
+                they are animated in — which is exactly what an empty panel
+                sliding into frame looks like.
    -------------------------------------------------------------------------- */
 
-const SIZES = [640, 960, 1280, 1600, 2000];
+// One canonical source per photo; next/image derives the responsive set from
+// it. Must stay in sync with `images.remotePatterns[0].search` in next.config.
+const SOURCE_QUERY = "?auto=format&fit=crop&w=2000&q=80";
 
-function unsplash(id: string, w: number) {
-  return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+function unsplash(id: string) {
+  return `https://images.unsplash.com/photo-${id}${SOURCE_QUERY}`;
 }
 
 export function Img({
   photo,
   sizes = "100vw",
   priority = false,
+  eager = false,
   className = "",
 }: {
   photo: Photo;
   sizes?: string;
   priority?: boolean;
+  eager?: boolean;
   className?: string;
 }) {
   return (
-    // Plain <img> on purpose: keeps the prototype free of next.config remote-image
-    // patterns. Client assets would swap in behind the same component.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={unsplash(photo.id, 1280)}
-      srcSet={SIZES.map((w) => `${unsplash(photo.id, w)} ${w}w`).join(", ")}
-      sizes={sizes}
+    <Image
+      src={unsplash(photo.id)}
       alt={photo.alt}
+      // Intrinsic hint only — every call site sizes the box with
+      // `h-full w-full object-cover`, so these set the pre-load aspect ratio
+      // and nothing else.
+      width={2000}
+      height={1333}
+      sizes={sizes}
       className={className}
-      loading={priority ? "eager" : "lazy"}
+      // Next 16 deprecates `priority`; eager + high fetchPriority is the
+      // documented replacement for an LCP image.
+      loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
-      decoding="async"
       draggable={false}
     />
   );

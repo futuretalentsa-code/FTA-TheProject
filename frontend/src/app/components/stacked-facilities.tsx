@@ -36,7 +36,9 @@ export function StackedFacilities() {
 
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Desktop only, for the same reason as the rail — see horizontal-programs.
+      // Phones get the four panels as a plain column.
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         view.dataset.pinned = "true";
 
         // Everything after the first panel starts parked below the window.
@@ -101,7 +103,7 @@ export function StackedFacilities() {
       <div className="p-stack-viewport" ref={viewport}>
         {facilities.map((item) => (
           <figure key={item.name} className="p-stack-panel p-media p-media-tone">
-            <Img photo={item.photo} sizes="100vw" priority className="h-full w-full object-cover" />
+            <Img photo={item.photo} sizes="100vw" eager className="h-full w-full object-cover" />
             <div className="p-scrim p-scrim-band" />
             <figcaption
               className="absolute inset-x-0 bottom-0 mx-auto flex flex-col gap-3"

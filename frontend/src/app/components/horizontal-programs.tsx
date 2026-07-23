@@ -39,6 +39,11 @@ export function HorizontalPrograms() {
 
       const mm = gsap.matchMedia();
 
+      // Desktop only. A JS-driven pin cannot hold against iOS momentum
+      // scrolling, which runs on the compositor and delivers scroll events too
+      // late to keep the transform in step — the section just slides past and
+      // the scrub never advances. Phones get the swipe strip instead, which is
+      // the layout this component renders by default.
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         view.dataset.pinned = "true";
 
@@ -130,6 +135,7 @@ export function HorizontalPrograms() {
                 <div className="p-media-tone h-full">
                   <Img
                     photo={stage.photo}
+                    eager
                     sizes="(max-width: 768px) 78vw, 34vw"
                     className="h-full w-full object-cover"
                   />

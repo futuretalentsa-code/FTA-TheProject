@@ -610,7 +610,10 @@
    own box — a flush inset(0 0 0 0) shaved the bottom off round letters. The
    negative insets keep the mask wipe interpolating (inset → inset) while
    guaranteeing nothing is ever cropped once revealed. */
-[data-proto-motion="on"] [data-reveal][data-inview="true"] {
+/* data-shown is the pre-hydration stand-in written by the head script in
+   layout.tsx; it resolves to the same settled state as data-inview. */
+[data-proto-motion="on"] [data-reveal][data-inview="true"],
+[data-proto-motion="on"] [data-reveal][data-shown] {
   opacity: 1;
   transform: none;
   clip-path: inset(-0.5em -0.5em -0.5em -0.5em);
@@ -731,14 +734,25 @@
 
 [data-proto] .p-hrail-viewport[data-pinned="true"] .p-hrail-track {
   will-change: transform;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: min(72svh, 620px);
 }
 
 [data-proto] .p-hrail-viewport[data-pinned="true"] .p-hrail-card {
-  width: clamp(320px, 32vw, 460px);
+  width: clamp(280px, 32vw, 460px);
+  height: 100%;
 }
 
+/* The photo absorbs whatever height the copy leaves instead of being given a
+   fixed size. A pinned viewport clips, and a card that overflows it is the
+   exact failure this section exists to avoid — a phone in landscape has barely
+   380px to work with, so nothing here may assume a tall window. */
 [data-proto] .p-hrail-viewport[data-pinned="true"] .p-hrail-figure {
-  height: clamp(240px, 38vh, 400px);
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 90px;
 }
 
 /* --- Stacked facility panels ----------------------------------------------- */

@@ -27,6 +27,12 @@ import { onLenisReady } from "./parts";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+// A phone's URL bar sliding away fires a resize, which would otherwise refresh
+// every trigger mid-scroll and jolt whatever is pinned. The sections are sized
+// in svh — the small-viewport unit, which does not change when the bar moves —
+// so there is nothing to recompute anyway.
+ScrollTrigger.config({ ignoreMobileResize: true });
+
 export { gsap, ScrollTrigger, useGSAP };
 
 export function useScrollTriggerSync() {

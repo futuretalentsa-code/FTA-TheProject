@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import type { ReactNode } from "react";
 import "./prototype.css";
 import { ProtoHeader } from "./header";
@@ -26,6 +27,13 @@ export function MarketingShell({
   contact?: ContactInfo;
   sponsors?: SponsorItem[];
 }) {
+  // Tells the head script's failsafe that React is live and the reveals now
+  // have something to un-hide them. See the motionGate comment in layout.tsx.
+  useEffect(() => {
+    document.documentElement.setAttribute("data-proto-ready", "");
+    return () => document.documentElement.removeAttribute("data-proto-ready");
+  }, []);
+
   return (
     <PublicDataProvider contact={contact} sponsors={sponsors}>
       <div data-proto id="top">
