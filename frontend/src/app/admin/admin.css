@@ -313,6 +313,40 @@
 [data-admin] .a-tab { font-family: var(--font-oswald), sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 0.4px; text-transform: uppercase; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--a-border); background: var(--a-card); color: var(--a-ink-muted); }
 [data-admin] .a-tab:hover { border-color: #d3c9b2; }
 [data-admin] .a-tab.on { background: var(--a-ink); border-color: var(--a-ink); color: #fff; }
+
+/* List toolbar — status tabs on the left, search on the right. Wraps to two
+   rows on narrow screens, where the search takes the full width. */
+[data-admin] .a-listbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+[data-admin] .a-listbar .a-tabs { flex: 1 1 auto; }
+
+[data-admin] .a-search { position: relative; flex: 0 1 340px; min-width: 220px; }
+[data-admin] .a-search .a-input { height: 38px; padding-left: 36px; padding-right: 34px; font-size: 0.875rem; }
+/* The UA's own clear affordance would sit beside ours */
+[data-admin] .a-search .a-input::-webkit-search-cancel-button { display: none; }
+[data-admin] .a-search-ico { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; stroke: var(--a-ink-muted); stroke-width: 2; fill: none; pointer-events: none; transition: stroke 150ms ease; }
+[data-admin] .a-search[data-busy="true"] .a-search-ico { stroke: var(--a-gold); }
+[data-admin] .a-search:focus-within .a-search-ico { stroke: var(--a-ink); }
+[data-admin] .a-search-clear { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--a-ink-muted); cursor: pointer; }
+[data-admin] .a-search-clear:hover { background: var(--a-sunken); color: var(--a-ink); }
+[data-admin] .a-search-clear svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; }
+
+
+/* Bulk actions — appears only while rows are selected, so it sits above the
+   table rather than holding permanent space in the layout. */
+[data-admin] .a-bulkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; padding: 10px 14px; border: 1px solid var(--a-gold); border-radius: var(--a-radius-md); background: var(--a-gold-tint); }
+[data-admin] .a-bulkbar-count { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--a-ink); }
+[data-admin] .a-bulkbar-group { display: flex; align-items: center; gap: 8px; }
+[data-admin] .a-bulkbar-label { font-size: 12px; color: var(--a-ink-muted); }
+[data-admin] .a-bulkbar-select { width: auto; height: 32px; padding: 0 8px; font-size: 12.5px; }
+[data-admin] .a-bulkbar-btn { height: 32px; padding: 0 12px; font-size: 12px; }
+[data-admin] .a-bulkbar-spacer { flex: 1 1 auto; }
+[data-admin] .a-bulkbar-danger { border-color: #e3b5b5; color: var(--a-red); background: var(--a-card); }
+[data-admin] .a-bulkbar-danger:hover:not(:disabled) { background: var(--a-red-t); }
+
+/* Selection column — sized to the control so it never crowds the Player cell */
+[data-admin] .a-check-cell { width: 34px; padding-right: 0 !important; }
+[data-admin] .a-check { width: 15px; height: 15px; accent-color: var(--a-gold); cursor: pointer; vertical-align: middle; }
+
 [data-admin] .a-field { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--a-border-soft); }
 [data-admin] .a-field:last-child { border-bottom: none; }
 [data-admin] .a-field .v { font-size: 14px; }

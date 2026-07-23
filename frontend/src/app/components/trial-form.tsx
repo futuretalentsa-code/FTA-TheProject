@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 
+import { COUNTRIES, DEFAULT_COUNTRY_ISO, countryFor } from "./country-codes";
+
 /* Age from a YYYY-MM-DD string, computed client-side as the DOB is entered. */
 function calculateAge(dateOfBirth: string) {
   if (!dateOfBirth) return "";
@@ -11,6 +13,13 @@ function calculateAge(dateOfBirth: string) {
   const m = now.getMonth() - birth.getMonth();
   if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) age -= 1;
   return age >= 0 ? String(age) : "";
+}
+
+/* The country code lives in its own select, so the number field is digits only.
+   A leading 0 is a national trunk prefix — it is never dialled internationally,
+   so it is dropped rather than sent on to the academy. */
+function sanitizeNationalNumber(value: string) {
+  return value.replace(/\D/g, "").replace(/^0+/, "");
 }
 
 function StepHead({
@@ -43,15 +52,20 @@ function StepHead({
 type SubmitState =
   | { phase: "idle" }
   | { phase: "submitting" }
-  | { phase: "success"; reference?: string }
+  | { phase: "success" }
   | { phase: "error"; message: string };
 
 export function TrialForm() {
   const [hasPreviousTeam, setHasPreviousTeam] = useState<"yes" | "no" | "">("");
-  const [relationship, setRelationship] = useState<"mom" | "dad" | "">("");
+  const [relationship, setRelationship] = useState<"mom" | "dad" | "other" | "">("");
+  const [otherRelationship, setOtherRelationship] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [age, setAge] = useState("");
+  const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY_ISO);
+  const [phone, setPhone] = useState("");
   const [submit, setSubmit] = useState<SubmitState>({ phase: "idle" });
+
+  const selectedCountry = countryFor(countryIso);
 
   function handleDateChange(value: string) {
     setDateOfBirth(value);
@@ -70,9 +84,13 @@ export function TrialForm() {
       age: data.get("age"),
       hasPreviousTeam: data.get("hasPreviousTeam"),
       teamName: data.get("teamName"),
-      relationship: data.get("relationship"),
+      // "Other" stores the word itself ("uncle"), not the literal "other" —
+      // the dashboard shows this string as-is, and "Uncle" tells staff more.
+      relationship:
+        relationship === "other" ? otherRelationship.trim() : relationship,
       email: data.get("parentEmail"),
-      phone: data.get("parentPhone"),
+      // Rejoined here so the API and dashboard still see one phone string.
+      phone: `${countryFor(countryIso)?.dial ?? ""} ${phone}`,
     };
 
     setSubmit({ phase: "submitting" });
@@ -96,9 +114,12 @@ export function TrialForm() {
       form.reset();
       setHasPreviousTeam("");
       setRelationship("");
+      setOtherRelationship("");
       setDateOfBirth("");
       setAge("");
-      setSubmit({ phase: "success", reference: result?.reference });
+      setPhone("");
+      setCountryIso(DEFAULT_COUNTRY_ISO);
+      setSubmit({ phase: "success" });
     } catch {
       setSubmit({
         phase: "error",
@@ -183,6 +204,7 @@ export function TrialForm() {
                       type="radio"
                       name="hasPreviousTeam"
                       value={option}
+                      checked={hasPreviousTeam === option}
                       onChange={() => setHasPreviousTeam(option)}
                       required
                     />
@@ -236,8 +258,8 @@ export function TrialForm() {
           <div className="grid gap-6 md:grid-cols-2">
             <fieldset className="md:col-span-2" style={{ border: 0, margin: 0, padding: 0 }}>
               <legend className="p-label">Relationship</legend>
-              <div className="grid grid-cols-2 gap-3 sm:max-w-[320px]">
-                {(["mom", "dad"] as const).map((option) => (
+              <div className="grid grid-cols-3 gap-3 sm:max-w-[420px]">
+                {(["mom", "dad", "other"] as const).map((option) => (
                   <label
                     key={option}
                     className="p-choice"
@@ -249,6 +271,7 @@ export function TrialForm() {
                       type="radio"
                       name="relationship"
                       value={option}
+                      checked={relationship === option}
                       onChange={() => setRelationship(option)}
                       required
                     />
@@ -258,6 +281,34 @@ export function TrialForm() {
                 ))}
               </div>
             </fieldset>
+
+            {/* Conditional: how "other" relates to the player */}
+            <div
+              className="grid md:col-span-2"
+              style={{
+                gridTemplateRows: relationship === "other" ? "1fr" : "0fr",
+                opacity: relationship === "other" ? 1 : 0,
+                transition: "grid-template-rows 320ms var(--p-ease), opacity 320ms var(--p-ease)",
+              }}
+            >
+              <div style={{ overflow: "hidden" }}>
+                <label className="p-label" htmlFor="otherRelationship">
+                  Relationship to the player
+                </label>
+                <input
+                  className="p-input"
+                  id="otherRelationship"
+                  name="otherRelationship"
+                  type="text"
+                  placeholder="Uncle, aunt, grandparent, guardian…"
+                  maxLength={40}
+                  value={otherRelationship}
+                  onChange={(event) => setOtherRelationship(event.target.value)}
+                  disabled={relationship !== "other"}
+                  required={relationship === "other"}
+                />
+              </div>
+            </div>
 
             <div>
               <label className="p-label" htmlFor="parentEmail">
@@ -278,15 +329,47 @@ export function TrialForm() {
               <label className="p-label" htmlFor="parentPhone">
                 Phone number
               </label>
-              <input
-                className="p-input"
-                id="parentPhone"
-                name="parentPhone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="+971 50 000 0000"
-                required
-              />
+              <div className="p-phone-row">
+                {/* The native select sits transparent over the face below, so the
+                    dropdown keeps full country names while the closed control
+                    shows only flag + code. */}
+                <span className="p-select-shell">
+                  <span className="p-select-face" aria-hidden="true">
+                    {selectedCountry?.flag} {selectedCountry?.dial}
+                  </span>
+                  <select
+                    className="p-select-native"
+                    id="parentPhoneCountry"
+                    name="parentPhoneCountry"
+                    aria-label="Country dialling code"
+                    value={countryIso}
+                    onChange={(event) => setCountryIso(event.target.value)}
+                  >
+                    {COUNTRIES.map((country) => (
+                      <option key={country.iso} value={country.iso}>
+                        {country.flag} {country.dial} {country.name}
+                      </option>
+                    ))}
+                  </select>
+                </span>
+                <input
+                  className="p-input"
+                  id="parentPhone"
+                  name="parentPhone"
+                  type="tel"
+                  inputMode="numeric"
+                  autoComplete="tel-national"
+                  placeholder="50 000 0000"
+                  value={phone}
+                  onChange={(event) =>
+                    setPhone(sanitizeNationalNumber(event.target.value))
+                  }
+                  pattern="[0-9]{4,14}"
+                  title="Digits only — no country code, we take that from the list"
+                  maxLength={14}
+                  required
+                />
+              </div>
             </div>
           </div>
         </fieldset>
@@ -308,7 +391,6 @@ export function TrialForm() {
               }}
             >
               Thanks — your trial request has been received. Our team will be in touch soon.
-              {submit.reference ? ` Your reference is ${submit.reference}.` : ""}
             </div>
           )}
           {submit.phase === "error" && (

@@ -2,6 +2,8 @@ import { getSession } from "@/lib/auth";
 import { countNew } from "@/lib/registrations-data";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
+import { AutoRefresh } from "./auto-refresh";
+import { SessionHeartbeat } from "./session-heartbeat";
 
 export const runtime = "nodejs";
 
@@ -15,6 +17,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="a-shell">
+      <AutoRefresh />
+      <SessionHeartbeat />
       <Sidebar name={name} position={position} newCount={newCount} />
       <div className="a-main">
         <Topbar name={name} />

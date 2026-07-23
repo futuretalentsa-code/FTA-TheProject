@@ -1,5 +1,10 @@
 import { connectDatabase } from "@/lib/mongodb";
 import Registration, { type RegistrationStatus } from "@/models/Registration";
+// Note authors are `ref: "User"`. Nothing else in the dashboard's read path
+// touches the User model, so without this import the schema is unregistered on
+// the connection and populate() throws. Passed to populate() explicitly below
+// rather than imported for side effect alone, so bundling can never drop it.
+import User from "@/models/User";
 
 export const REGISTRATION_STATUSES: RegistrationStatus[] = [
   "new",
@@ -63,10 +68,36 @@ export async function countNew(): Promise<number> {
   return Registration.countDocuments({ status: "new" });
 }
 
-/** Newest-first list, optionally filtered by status. */
-export async function listRegistrations(status?: RegistrationStatus): Promise<RegistrationRow[]> {
+/** User input goes into a RegExp, so metacharacters must be defused first. */
+function escapeRegex(input: string) {
+  return input.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Newest-first list, optionally filtered by status and/or a free-text term.
+ * The term is matched as a case-insensitive substring across the fields staff
+ * actually search by — name, reference, email, phone, relationship.
+ */
+export async function listRegistrations(
+  status?: RegistrationStatus,
+  search?: string,
+): Promise<RegistrationRow[]> {
   await connectDatabase();
-  const query = status ? { status } : {};
+  const query: Record<string, unknown> = {};
+  if (status) query.status = status;
+
+  const term = search?.trim();
+  if (term) {
+    const rx = new RegExp(escapeRegex(term), "i");
+    query.$or = [
+      { "player.fullName": rx },
+      { reference: rx },
+      { "guardian.email": rx },
+      { "guardian.phone": rx },
+      { "guardian.relationship": rx },
+    ];
+  }
+
   const docs = (await Registration.find(query).sort({ createdAt: -1 }).lean()) as LeanReg[];
   return docs.map(toRow);
 }
@@ -75,9 +106,14 @@ export async function getRegistration(id: string): Promise<RegistrationDetail | 
   await connectDatabase();
   let doc: LeanReg | null;
   try {
-    doc = (await Registration.findById(id).populate("notes.author", "name").lean()) as LeanReg | null;
-  } catch {
-    return null; // invalid ObjectId
+    doc = (await Registration.findById(id)
+      .populate({ path: "notes.author", select: "name", model: User })
+      .lean()) as LeanReg | null;
+  } catch (err) {
+    // Only a malformed id means "no such registration". Anything else is a real
+    // fault, and swallowing it here turns a broken query into a bogus 404.
+    if ((err as { name?: string })?.name === "CastError") return null;
+    throw err;
   }
   if (!doc) return null;
   const notes: NoteView[] = (doc.notes ?? []).map((n) => ({

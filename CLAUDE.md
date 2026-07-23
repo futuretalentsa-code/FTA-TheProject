@@ -59,16 +59,37 @@ A working full-stack product on `main`: the public site and the admin dashboard 
 
 **Admin dashboard** (`/admin/*`) — built, on the `DESIGN.md` workspace theme, scoped under `[data-admin]` (`admin/admin.css`). Route group `admin/(app)/` = the shell (sidebar + topbar) + pages: Overview, Registrations (list → detail with status changes + notes), and content management for **Programs, Coaches, Sponsors, Settings** (each list/create/edit/delete). Login + forced first-login password change sit outside the group. Mutations use **Next server actions** (auth-checked); reads query Mongoose directly in server components.
 
+The registrations list filters by status tab **and** free-text search, both held in the URL (`?status=`&`?q=`) so the server component stays the source of truth — `search-bar.tsx` is the only client island, debounced, and takes the current values as props rather than calling `useSearchParams`. Each row has Review + Delete; delete is permanent and meant for clearing test rows, so **archive is the correct move for a real registration**. Reuse `admin/(app)/delete-button.tsx` for any new delete control rather than writing a second confirm pattern.
+
+**Bulk actions** (`registrations/bulk.tsx`) — row checkboxes feed a selection `Set` held in React context; the table rows stay server-rendered and are passed through as `children`, only the checkboxes are client islands. A bar appears while any row is selected, to set status (`updateMany`) or delete (`deleteMany`) the batch via `bulkUpdateStatusAction`/`bulkDeleteRegistrationsAction`. Notes on the design that will bite if forgotten: (1) **no `<form>`** wraps the table — the per-row delete is already a form and nesting forms is invalid HTML, so the bar builds `FormData` by hand and calls the actions directly; (2) untrusted ids are filtered through `isValidObjectId` before the `$in` query, or one malformed id throws `CastError` and drops the whole batch; (3) the selection resets **during render** by comparing a `pageKey` string, not in a `useEffect` — eslint's `set-state-in-effect` rejects the effect form.
+
+**Client/server boundary trap:** anything a `"use client"` file imports from `src/lib/*-data.ts` drags Mongoose — and the whole MongoDB driver — into the browser bundle, and the build fails with `Can't resolve 'tls'`. `bulk.tsx` hit this importing `REGISTRATION_STATUSES`; the fix is to pass such server constants down as props.
+
+**Live dashboard:** `AutoRefresh` (mounted once in `admin/(app)/layout.tsx`) polls `router.refresh()` every 20s, which re-runs the route's server components and merges fresh data without a navigation or losing client state (scroll, bulk selection). It pauses on a hidden tab and fires on re-focus. This is polling, not push — a deliberate choice over SSE/change-streams for a two-admin dashboard on a single Hostinger Node process.
+
+**Login** (`login/login-form.tsx`) — fetch-based, not a server action. Enter-to-submit is wired explicitly via `onKeyDown` → `requestSubmit()` because implicit submission was being swallowed (password managers capturing Enter in the password field); a synchronous `submitting` **ref** guards against the resulting double-fire (state updates too late for a same-tick second submit). User-facing verb is **"Log in" / "Log out"**, not "Sign in".
+
 **Auth** — `src/proxy.ts` (Next 16's renamed `middleware`) gates `/admin/*`. Session = a `jose` JWT in an httpOnly cookie (`src/lib/session.ts`); `getSession()` in `src/lib/auth.ts`; bcrypt via `User`. Two admins are created by `npm run seed` (`scripts/seed-admins.ts`), identical full access.
 
-**Registrations** — the public trial form POSTs to `/api/registrations` (validated) → `Registration` (status `new`) → dashboard triage.
+**Session lifetime — "logged out when the window closes":** built as two layers, both in `session.ts` / `sessionCookieOptions()`. (1) The cookie has **no `maxAge`/`expires`** → a *session cookie* the browser drops on close (immediate logout on non-restore browsers). (2) The token itself lives only `SESSION_IDLE` (3 min); a client heartbeat (`session-heartbeat.tsx`, mounted in `admin/(app)/layout.tsx`) POSTs `/api/auth/refresh` every 50s to re-issue it while a tab is open. Close the window → pings stop → the token lapses within 3 min → the middleware bounces the next request to login. This is what catches *session-restore* browsers, which layer 1 can't. The heartbeat pings **regardless of tab visibility** (switching tabs must not log you out — only closing); `SESSION_MAX_AGE` (8h, anchored to the token's `sst` claim) is an absolute ceiling a refresh never extends past. **Do not** try to move the token to `sessionStorage`: server auth (proxy, `getSession`, server actions) reads the cookie on the server, which can't see `sessionStorage` — and it's restored on reopen anyway, so it wouldn't even solve the problem.
+
+**Registrations** — the public trial form POSTs to `/api/registrations` (validated) → `Registration` (status `new`) → dashboard triage. Every rule the form enforces is enforced again in the route handler; the client filtering is only UX, the route is what protects the data. The `REG-####` **reference is admin-only**: still generated and stored, but deliberately not shown in the form's success box nor returned in the API response (the sequence would leak the registration count). Keep it that way unless a real parent-facing use appears (e.g. a status-lookup or confirmation email).
+
+Two fields carry more logic than their single stored string suggests:
+
+- **Phone** — a country `<select>` (`components/country-codes.ts`, keyed by ISO because `+1` and `+7` each cover two countries) plus a digits-only national number, rejoined at submit into one `"+971 501234567"` string. A leading trunk `0` is stripped. The select is laid transparent over a face showing flag + code, so its dropdown can carry full country names while the closed control stays narrow.
+- **Relationship** — `mom` / `dad` / `other`; picking "other" reveals a free-text box and **stores the word itself** (`"uncle"`), never the literal `"other"`. So the dashboard renders `guardian.relationship` as-is, and no schema change or migration was needed.
+
+The `.p-choice` radio pills (relationship *and* "played before") must be **controlled** (`checked={state === option}`), not just `onChange`. Left uncontrolled, the DOM owns the checked state while React owns the pill + reveal styling; when they disagree, the re-render that opens a reveal can swallow the first click (symptom: "other" won't select until you pick another option first). The submitted relationship comes from React state, not the form field, so binding `checked` is safe.
+
+Registrations created before 2026-07-22 hold phone numbers in older shapes (`0561278040`, `+213561278040`) and one junk value; validation only gates new writes, so any normalization is a separate job.
 
 **Public content ← DB** — `src/lib/public-content.ts` reads Settings/Sponsors (with a hardcoded fallback); `components/public-data.tsx` supplies them via context from the shell. Editing **Settings** (contact info; footer + site-wide) and **Sponsors** (partners page) in the dashboard updates the public site. **Programs and Coaches stay hardcoded** on the public site until the client delivers real photos.
 
 ## Product decisions (locked)
 
 - **Exactly two admins** (owner + head coach), identical full access; "position" is a display label, never a permission tier. No third-party/parent accounts, no parent-facing surface.
-- Registration form fields are **client-approved and final** — the `Registration` model mirrors the form exactly.
+- Registration form fields are **client-approved and final** — the `Registration` model mirrors the form exactly. This locks *which fields exist*, not how they are captured: the input control for a field may change (phone became a country select + number; relationship gained an "other" branch) as long as it still stores one value in the same field.
 - Shared gold/charcoal/cream + Oswald+Manrope identity; the dashboard uses it in a quiet, work-first register (light canvas, dark sidebar, gold for focus/active/primary only).
 
 ## Database
@@ -78,6 +99,8 @@ MongoDB Atlas (free M0) + Mongoose, live. Helper `src/lib/mongodb.ts` caches the
 `frontend/.env.local` (gitignored, never `NEXT_PUBLIC_`): `MONGODB_URI`, `JWT_SECRET`, `SEED_ADMIN_PASSWORD`. A new teammate needs their own copy **and** their IP added to Atlas → Network Access.
 
 Models: `User`, `Registration`, `Counter` (sequential `REG-####` refs), `Program`, `Coach`, `Sponsor`, `Settings`. (`Payment` and `ActivityLog` were dropped as out-of-scope for now.)
+
+**`populate()` needs the referenced model imported.** Mongoose resolves `ref: "User"` by name against a registry a model only joins when its module is imported. `User` is otherwise imported only by the auth routes, which don't run while browsing the dashboard (the session is a JWT cookie, no user lookup) — so `Registration.notes.author` populate threw `MissingSchemaError` in a fresh server process. Pass the model explicitly (`.populate({ path, select, model: User })`) rather than relying on a side-effect import a bundler or a tidy-up can drop. Related: never `catch { return null }` around a query — that laundered this fault into a bogus 404. Catch `CastError` (malformed ObjectId) and rethrow the rest.
 
 ## Still open / not built
 
@@ -92,4 +115,4 @@ The client owns a domain on Hostinger. **Confirmed 2026-07-20: Hostinger's plan 
 
 ## Repository state
 
-One git repository, rooted at `FTA-TheProject/`, tracking the whole project — `frontend/` and the root docs (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.impeccable/`). The earlier nested repo inside `frontend/` has been resolved; there is no `frontend/.git`. The root `.gitignore` covers `.DS_Store`, `node_modules/`, build output, `.env*`, logs, and key material. Work happens directly on `main` now — the earlier `feature/admin-dashboard` and `feature/public-redesign` branches were consolidated into it and deleted.
+One git repository, rooted at `FTA-TheProject/`, tracking the whole project — `frontend/` and the root docs (`CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`, `.impeccable/`). The earlier nested repo inside `frontend/` has been resolved; there is no `frontend/.git`. The root `.gitignore` covers `.DS_Store`, `node_modules/`, build output, `.env*`, logs, and key material. The earlier `feature/admin-dashboard` and `feature/public-redesign` branches were consolidated into `main` and deleted. Work is either directly on `main` or on a short-lived topic branch merged back into it (`form-changes` carried the trial-form and registrations-list changes above) — check the branch before starting, it moves.

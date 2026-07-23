@@ -1,15 +1,21 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, KeyboardEvent, useRef, useState } from "react";
 
 export function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  // A ref, not `busy` state: it updates synchronously, so a second submit fired
+  // in the same tick (e.g. implicit submission *and* the Enter handler both
+  // firing) is stopped before it can start a duplicate request.
+  const submitting = useRef(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
+    submitting.current = true;
     const data = new FormData(event.currentTarget);
     setBusy(true);
     setError("");
@@ -21,8 +27,9 @@ export function LoginForm() {
       });
       const result = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(result?.error || "Sign in failed.");
+        setError(result?.error || "Log in failed.");
         setBusy(false);
+        submitting.current = false;
         return;
       }
       // Only allow same-site /admin redirect targets.
@@ -33,11 +40,23 @@ export function LoginForm() {
     } catch {
       setError("Couldn't reach the server. Try again.");
       setBusy(false);
+      submitting.current = false;
+    }
+  }
+
+  // Explicit Enter-to-submit. The native submit button already provides implicit
+  // submission, but it can be swallowed (some password managers capture Enter in
+  // the password field), so this guarantees it. requestSubmit() routes through
+  // onSubmit above, whose re-entrancy guard makes a double-fire a no-op.
+  function onKeyDown(event: KeyboardEvent<HTMLFormElement>) {
+    if (event.key === "Enter" && !submitting.current) {
+      event.preventDefault();
+      event.currentTarget.requestSubmit();
     }
   }
 
   return (
-    <form onSubmit={onSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <form onSubmit={onSubmit} onKeyDown={onKeyDown} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {error && (
         <div className="a-error" role="alert">
           {error}
@@ -63,7 +82,7 @@ export function LoginForm() {
         />
       </div>
       <button className="a-btn a-btn-primary" type="submit" disabled={busy} style={{ width: "100%", marginTop: 4 }}>
-        {busy ? "Signing in…" : "Sign in"}
+        {busy ? "Logging in…" : "Log in"}
       </button>
     </form>
   );

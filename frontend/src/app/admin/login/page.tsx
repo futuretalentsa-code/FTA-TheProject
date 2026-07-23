@@ -15,7 +15,7 @@ export default function LoginPage() {
             style={{ borderRadius: "50%", objectFit: "cover" }}
           />
           <div style={{ textAlign: "center" }}>
-            <h1 className="a-headline">Admin sign in</h1>
+            <h1 className="a-headline">Admin log in</h1>
             <p className="a-body a-muted" style={{ marginTop: 4 }}>
               Future Talents Academy
             </p>

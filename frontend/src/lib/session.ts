@@ -6,20 +6,54 @@ import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 
 export const SESSION_COOKIE = "fta_admin_session";
+
+// Two different clocks:
+// - SESSION_IDLE is the token's own lifetime. It is short on purpose: while a
+//   dashboard tab is open, a client heartbeat re-issues the token before this
+//   elapses, so the session only survives as long as a tab keeps refreshing it.
+//   Close the window and the refreshing stops, so the token dies within this
+//   window — which is what makes "logged out when I close the window" hold even
+//   on browsers that restore session cookies. Tune it against the heartbeat
+//   interval in `session-heartbeat.tsx` (must be comfortably longer than it).
+// - SESSION_MAX_AGE is an absolute ceiling, anchored to `sst` (session start).
+//   A refresh never pushes a session past it, so even a tab left open all day
+//   forces a fresh login after 8h.
+export const SESSION_IDLE = 60 * 3; // 3 minutes, in seconds
 export const SESSION_MAX_AGE = 60 * 60 * 8; // 8 hours, in seconds
+
+/**
+ * Cookie options for the session, shared by the login and change-password
+ * routes so they can't diverge.
+ *
+ * Deliberately NO `maxAge` / `expires`: that makes it a *session cookie*, which
+ * the browser discards when the window/browser closes — the behaviour we want.
+ * The JWT still carries its own `SESSION_MAX_AGE` expiry (see `signSession`),
+ * so a window left open is still capped at 8h. Caveat: browsers with session
+ * restore ("continue where you left off", most mobile browsers) may preserve
+ * session cookies across a reopen — this is best-effort, not a hard guarantee.
+ */
+export function sessionCookieOptions() {
+  return {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax" as const,
+    path: "/",
+  };
+}
 
 export type AdminSession = {
   sub: string; // user id
   name: string;
   position: string; // "owner" | "head_coach" — label only, never a permission tier
   pwc: boolean; // password change still required
+  sst: number; // session start (epoch seconds) — the absolute-cap anchor, preserved across refreshes
 };
 
 export async function signSession(session: AdminSession): Promise<string> {
   return new SignJWT(session as unknown as JWTPayload)
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
-    .setExpirationTime(`${SESSION_MAX_AGE}s`)
+    .setExpirationTime(`${SESSION_IDLE}s`)
     .sign(secret);
 }
 
@@ -36,6 +70,10 @@ export async function verifySession(token: string): Promise<AdminSession | null>
         name: payload.name,
         position: payload.position,
         pwc: Boolean(payload.pwc),
+        // Older tokens (issued before sst existed) default to 0, so the absolute
+        // cap treats them as already past it — they verify until their own exp
+        // but won't be refreshed, quietly retiring them after this deploy.
+        sst: typeof payload.sst === "number" ? payload.sst : 0,
       };
     }
     return null;

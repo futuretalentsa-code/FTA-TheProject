@@ -16,7 +16,7 @@ export function LogoutButton() {
 
   return (
     <button className="a-btn a-btn-ghost" onClick={logout} disabled={busy}>
-      {busy ? "Signing out…" : "Sign out"}
+      {busy ? "Logging out…" : "Log out"}
     </button>
   );
 }

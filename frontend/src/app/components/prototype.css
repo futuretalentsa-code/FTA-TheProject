@@ -336,6 +336,96 @@
   outline: none;
 }
 
+/* Phone field — dialling-code select + national number, sharing one baseline */
+[data-proto] .p-phone-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+[data-proto] .p-phone-row .p-input[type="tel"] {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A native <select> paints the same text closed and open. The options need full
+   country names to stay findable, but the closed control only wants flag + code
+   — so the real select is laid transparent over a face that draws just that.
+   Fixed width, so switching countries never nudges the number field. */
+[data-proto] .p-select-shell {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  width: 6rem;
+  min-height: 52px;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(247 245 240 / 20%);
+  transition: border-color 500ms var(--p-ease);
+}
+
+[data-proto] .p-select-shell:hover {
+  border-color: rgb(247 245 240 / 42%);
+}
+
+/* The select is invisible but still the focusable, keyboard-driven control —
+   so the underline lights up from focus *within* the shell. */
+[data-proto] .p-select-shell:focus-within {
+  border-color: var(--p-gold);
+}
+
+[data-proto] .p-select-face {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  padding-right: 0.9rem;
+  color: var(--p-cream);
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Chevron, drawn rather than shipped as an asset */
+[data-proto] .p-select-face::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-top: 5px solid var(--p-cream-50);
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  transition: border-top-color 500ms var(--p-ease);
+}
+
+[data-proto] .p-select-shell:focus-within .p-select-face::after {
+  border-top-color: var(--p-gold);
+}
+
+[data-proto] .p-select-native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 1rem; /* < 16px would make iOS zoom the page on tap */
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+  color-scheme: dark;
+}
+
+/* The dropdown list itself is OS-rendered — these keep it off a white default */
+[data-proto] .p-select-native option {
+  background: var(--p-ink-raised);
+  color: var(--p-cream);
+}
+
 /* Selectable pill (radio dressed as a button) */
 [data-proto] .p-choice {
   display: flex;

@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 import { connectDatabase } from "@/lib/mongodb";
 import User, { hashPassword } from "@/models/User";
 import { getSession } from "@/lib/auth";
-import { signSession, SESSION_COOKIE, SESSION_MAX_AGE } from "@/lib/session";
+import { signSession, SESSION_COOKIE, sessionCookieOptions } from "@/lib/session";
 
 export const runtime = "nodejs";
 
@@ -40,15 +40,10 @@ export async function POST(request: Request) {
     name: user.name,
     position: user.position,
     pwc: false,
+    sst: Math.floor(Date.now() / 1000),
   });
   const store = await cookies();
-  store.set(SESSION_COOKIE, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: SESSION_MAX_AGE,
-  });
+  store.set(SESSION_COOKIE, token, sessionCookieOptions());
 
   return Response.json({ ok: true });
 }

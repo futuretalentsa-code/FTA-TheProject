@@ -19,6 +19,8 @@ const isNonEmptyString = (v: unknown): v is string =>
   typeof v === "string" && v.trim().length > 0;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// "+<dial code> <national number>" — the shape the trial form submits.
+const PHONE_RE = /^\+\d{1,4} \d{4,14}$/;
 
 /**
  * Public endpoint — the trial-registration form POSTs here. No auth (anyone can
@@ -48,10 +50,14 @@ export async function POST(request: Request) {
     body.hasPreviousTeam === "yes" ? true : body.hasPreviousTeam === "no" ? false : null;
   if (played === null) errors.push("hasPreviousTeam must be 'yes' or 'no'.");
 
-  if (!isNonEmptyString(body.relationship)) errors.push("relationship is required.");
+  // Free text now: "mom"/"dad" or whatever the "other" branch supplied
+  // ("uncle", "grandmother"). Bounded so it stays a label, not a paragraph.
+  if (!isNonEmptyString(body.relationship) || body.relationship.trim().length > 40)
+    errors.push("relationship is required (40 characters or fewer).");
   if (!isNonEmptyString(body.email) || !EMAIL_RE.test(body.email))
     errors.push("A valid email is required.");
-  if (!isNonEmptyString(body.phone)) errors.push("phone is required.");
+  if (!isNonEmptyString(body.phone) || !PHONE_RE.test(body.phone.trim()))
+    errors.push("A valid phone number is required (country code, then the number).");
 
   if (errors.length > 0) {
     return Response.json({ error: "Validation failed.", details: errors }, { status: 400 });
@@ -60,7 +66,10 @@ export async function POST(request: Request) {
   try {
     await connectDatabase();
 
-    const registration = await Registration.create({
+    // Not captured: the reference is generated and stored (for admin triage) but
+    // deliberately not returned — it is internal, and its sequence would leak the
+    // registration count to anyone inspecting the response.
+    await Registration.create({
       player: {
         fullName: (body.fullName as string).trim(),
         dob: dobDate,
@@ -78,10 +87,7 @@ export async function POST(request: Request) {
       },
     });
 
-    return Response.json(
-      { ok: true, reference: registration.reference },
-      { status: 201 },
-    );
+    return Response.json({ ok: true }, { status: 201 });
   } catch (err) {
     console.error("Failed to save registration:", err);
     return Response.json(
