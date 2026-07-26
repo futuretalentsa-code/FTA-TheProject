@@ -230,7 +230,9 @@ function EliteBand() {
           video analysis, and scouted fixtures against the strongest sides in the region.
         </Reveal>
         <div>
-          <Link href="/book-trial" className="p-btn p-btn-primary">
+          {/* "Ask about trials" explains the process; it must NOT jump straight
+              to the form — /book-trial is the last step of that page, not this one. */}
+          <Link href="/how-it-works" className="p-btn p-btn-primary">
             Ask about trials
           </Link>
         </div>
