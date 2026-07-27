@@ -4,8 +4,12 @@ import type { RegistrationStatus } from "@/models/Registration";
 import { Avatar, StatusPill, relativeTime } from "../parts";
 import { RegistrationsSearch } from "./search-bar";
 import { DeleteButton } from "../delete-button";
-import { deleteRegistrationAction } from "../actions";
-import { RowCheckbox, SelectAllCheckbox, SelectionProvider } from "./bulk";
+import {
+  bulkDeleteRegistrationsAction,
+  bulkUpdateStatusAction,
+  deleteRegistrationAction,
+} from "../actions";
+import { RowCheckbox, SelectAllCheckbox, SelectionProvider } from "../bulk";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -63,7 +67,13 @@ export default async function RegistrationsPage({
         <RegistrationsSearch initialQuery={query} status={active} />
       </div>
 
-      <SelectionProvider pageIds={pageIds} statuses={REGISTRATION_STATUSES}>
+      <SelectionProvider
+        pageIds={pageIds}
+        statuses={REGISTRATION_STATUSES}
+        noun="registration"
+        updateStatusAction={bulkUpdateStatusAction}
+        deleteAction={bulkDeleteRegistrationsAction}
+      >
       <section className="a-panel">
         {rows.length === 0 ? (
           <div className="a-empty">

@@ -1,10 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { isValidObjectId } from "mongoose";
 import { connectDatabase } from "@/lib/mongodb";
 import Registration, { type RegistrationStatus } from "@/models/Registration";
 import { getSession } from "@/lib/auth";
+import { readBulkIds } from "@/lib/bulk-ids";
 
 const VALID: RegistrationStatus[] = ["new", "reviewing", "approved", "rejected", "archived"];
 
@@ -43,21 +43,12 @@ export async function deleteRegistrationAction(formData: FormData) {
   revalidatePath("/admin");
 }
 
-/**
- * Ids arriving from the client are untrusted. A malformed one would make the
- * whole $in query throw a CastError and take the good ids down with it, so they
- * are filtered to valid ObjectIds before the query is built.
- */
-function readIds(formData: FormData) {
-  return formData.getAll("ids").map(String).filter((id) => isValidObjectId(id));
-}
-
 /** Set the same status on many registrations at once. */
 export async function bulkUpdateStatusAction(formData: FormData) {
   const session = await getSession();
   if (!session) throw new Error("Not authorized.");
 
-  const ids = readIds(formData);
+  const ids = readBulkIds(formData);
   const status = String(formData.get("status") ?? "");
   if (!ids.length) return;
   if (!VALID.includes(status as RegistrationStatus)) throw new Error("Invalid status.");
@@ -74,7 +65,7 @@ export async function bulkDeleteRegistrationsAction(formData: FormData) {
   const session = await getSession();
   if (!session) throw new Error("Not authorized.");
 
-  const ids = readIds(formData);
+  const ids = readBulkIds(formData);
   if (!ids.length) return;
 
   await connectDatabase();

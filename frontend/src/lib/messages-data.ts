@@ -73,6 +73,53 @@ export async function listMessages(
   return docs.map(toRow);
 }
 
+export type MessagesOverview = {
+  counts: Record<ContactMessageStatus, number>;
+  total: number;
+  newThisWeek: number;
+  unanswered: MessageRow[]; // status "new", oldest first — the work queue
+  recent: MessageRow[]; // latest few, any status
+};
+
+/** Dashboard summary for the Overview page. Mirrors registrations' getOverview. */
+export async function getMessagesOverview(now: Date): Promise<MessagesOverview> {
+  await connectDatabase();
+
+  const grouped = (await ContactMessage.aggregate([
+    { $group: { _id: "$status", n: { $sum: 1 } } },
+  ])) as { _id: ContactMessageStatus; n: number }[];
+
+  const counts = { new: 0, read: 0, replied: 0, archived: 0 } as Record<
+    ContactMessageStatus,
+    number
+  >;
+  let total = 0;
+  for (const g of grouped) {
+    if (g._id in counts) counts[g._id] = g.n;
+    total += g.n;
+  }
+
+  const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const newThisWeek = await ContactMessage.countDocuments({ createdAt: { $gte: weekAgo } });
+
+  const unansweredDocs = (await ContactMessage.find({ status: "new" })
+    .sort({ createdAt: 1 })
+    .limit(3)
+    .lean()) as LeanMessage[];
+  const recentDocs = (await ContactMessage.find({})
+    .sort({ createdAt: -1 })
+    .limit(6)
+    .lean()) as LeanMessage[];
+
+  return {
+    counts,
+    total,
+    newThisWeek,
+    unanswered: unansweredDocs.map(toRow),
+    recent: recentDocs.map(toRow),
+  };
+}
+
 export async function getMessage(id: string): Promise<MessageRow | null> {
   await connectDatabase();
   try {
