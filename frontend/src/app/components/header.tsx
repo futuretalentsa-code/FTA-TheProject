@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { MouseEvent } from "react";
 import type Lenis from "lenis";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import { navLinks } from "./content";
@@ -136,11 +137,11 @@ export function ProtoHeader() {
               const NavigationLink = href.startsWith("/#") ? "a" : Link;
 
               return (
-                 <NavigationLink
-                   key={href}
-                   href={href}
-                   onClick={(event) => handleNavigation(event, href)}
-                   className="p-meta transition-colors"
+                <NavigationLink
+                  key={href}
+                  href={href}
+                  onClick={(event) => handleNavigation(event, href)}
+                  className="p-meta transition-colors"
                   style={{ color: "var(--p-cream-70)" }}
                   onMouseEnter={(e) => (e.currentTarget.style.color = "var(--p-cream)")}
                   onMouseLeave={(e) => (e.currentTarget.style.color = "var(--p-cream-70)")}
