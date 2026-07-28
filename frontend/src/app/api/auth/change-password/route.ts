@@ -39,8 +39,12 @@ export async function POST(request: Request) {
   if (newPassword.length < 8) {
     return Response.json({ error: "Password must be at least 8 characters." }, { status: 400 });
   }
-  if (newPassword.length > 200) {
-    return Response.json({ error: "Password must be 200 characters or fewer." }, { status: 400 });
+  // 72 is bcrypt's limit, not a style choice: it hashes only the first 72 bytes
+  // and silently ignores the rest, so accepting more would store a credential
+  // whose tail does nothing. Rejecting keeps what the admin typed and what
+  // actually authenticates them the same string.
+  if (newPassword.length > 72) {
+    return Response.json({ error: "Password must be 72 characters or fewer." }, { status: 400 });
   }
   if (newPassword === currentPassword) {
     return Response.json(

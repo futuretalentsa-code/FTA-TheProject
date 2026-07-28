@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import {
   SESSION_COOKIE,
   SESSION_MAX_AGE,
+  sessionCookieClearOptions,
   sessionCookieOptions,
   signSession,
   verifySession,
@@ -30,7 +31,7 @@ export async function POST() {
   const now = Math.floor(Date.now() / 1000);
   if (now - session.sst >= SESSION_MAX_AGE) {
     // Absolute cap reached — retire the session rather than extend it.
-    store.delete(SESSION_COOKIE);
+    store.set(SESSION_COOKIE, "", sessionCookieClearOptions());
     return Response.json({ ok: false }, { status: 401 });
   }
 

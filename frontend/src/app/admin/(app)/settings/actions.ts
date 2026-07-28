@@ -5,19 +5,23 @@ import { redirect } from "next/navigation";
 import { connectDatabase } from "@/lib/mongodb";
 import Settings from "@/models/Settings";
 import { getSession } from "@/lib/auth";
+import { readText } from "@/lib/admin-fields";
 
 export async function updateSettings(formData: FormData) {
   if (!(await getSession())) throw new Error("Not authorized.");
 
+  // `website` stays a bare domain (the footer renders `https://${site}` and
+  // prepending the scheme itself is what keeps that link https-only), and
+  // `instagram` is a handle, not a URL — so both are plain capped text here.
   const data = {
-    academyName: String(formData.get("academyName") ?? "").trim(),
-    tagline: String(formData.get("tagline") ?? "").trim(),
-    location: String(formData.get("location") ?? "").trim(),
-    phonePrimary: String(formData.get("phonePrimary") ?? "").trim(),
-    phoneSecondary: String(formData.get("phoneSecondary") ?? "").trim(),
-    email: String(formData.get("email") ?? "").trim(),
-    website: String(formData.get("website") ?? "").trim(),
-    instagram: String(formData.get("instagram") ?? "").trim(),
+    academyName: readText(formData, "academyName", 120),
+    tagline: readText(formData, "tagline", 200),
+    location: readText(formData, "location", 200),
+    phonePrimary: readText(formData, "phonePrimary", 40),
+    phoneSecondary: readText(formData, "phoneSecondary", 40),
+    email: readText(formData, "email", 200),
+    website: readText(formData, "website", 200),
+    instagram: readText(formData, "instagram", 60),
   };
 
   await connectDatabase();

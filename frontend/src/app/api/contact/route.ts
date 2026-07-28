@@ -10,6 +10,10 @@ export const runtime = "nodejs";
 const WINDOW_MS = 60 * 60 * 1000;
 const SUBMIT_LIMIT = 5;
 
+// Backstop for the per-IP limit above — same reasoning as /api/registrations:
+// x-forwarded-for is client-influenced, a route-wide ceiling is not.
+const GLOBAL_LIMIT = 100;
+
 type Payload = {
   name?: unknown;
   email?: unknown;
@@ -68,6 +72,15 @@ export async function POST(request: Request) {
 
   if (errors.length > 0) {
     return Response.json({ error: "Validation failed.", details: errors }, { status: 400 });
+  }
+
+  // Counted after validation so malformed junk can't burn the shared budget.
+  const globalLimit = rateLimit("contact:all", GLOBAL_LIMIT, WINDOW_MS);
+  if (!globalLimit.ok) {
+    return tooManyRequests(
+      "We're receiving a lot of messages right now. Please try again later.",
+      globalLimit.retryAfter,
+    );
   }
 
   try {

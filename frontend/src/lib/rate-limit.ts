@@ -79,17 +79,20 @@ export function resetRateLimit(key: string) {
  * Best-effort client address for keying limits.
  *
  * Behind Hostinger's reverse proxy the socket address is the proxy's, so the
- * client only appears in `x-forwarded-for`. That header is client-settable and
- * therefore spoofable — which is why every limit keyed on it is paired with a
- * second limit keyed on something the caller cannot rotate (the submitted email
- * on login). Treat an IP limit as protection against volume, not against a
- * determined attacker.
+ * client only appears in `x-forwarded-for`. Proxies APPEND to that header, so
+ * the last entry is the address the trusted proxy actually saw — every entry
+ * before it is client-supplied and can be rotated freely to mint fresh rate
+ * buckets. Hence: last entry, never the first. Still best-effort (a caller not
+ * behind the proxy controls the whole header), which is why limits keyed on it
+ * are paired with a key the caller cannot rotate — the submitted email on
+ * login, the per-route global ceiling on the public write endpoints.
  */
 export function getClientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
+    const parts = forwarded.split(",");
+    const last = parts[parts.length - 1]?.trim();
+    if (last) return last;
   }
   return request.headers.get("x-real-ip")?.trim() || "unknown";
 }

@@ -11,6 +11,13 @@ export const runtime = "nodejs";
 const WINDOW_MS = 60 * 60 * 1000;
 const SUBMIT_LIMIT = 5;
 
+// Backstop for the per-IP limit above: x-forwarded-for is ultimately
+// client-influenced, so a spoofer can mint fresh per-IP buckets — but no header
+// games get past a ceiling on the route itself. Sized far above any real hour
+// of sign-ups; its job is to bound what one flood can write to the free-tier
+// cluster, not to police individuals.
+const GLOBAL_LIMIT = 100;
+
 type Payload = {
   fullName?: unknown;
   dob?: unknown;
@@ -84,6 +91,15 @@ export async function POST(request: Request) {
 
   if (errors.length > 0) {
     return Response.json({ error: "Validation failed.", details: errors }, { status: 400 });
+  }
+
+  // Counted after validation so malformed junk can't burn the shared budget.
+  const globalLimit = rateLimit("registrations:all", GLOBAL_LIMIT, WINDOW_MS);
+  if (!globalLimit.ok) {
+    return tooManyRequests(
+      "We're receiving a lot of registrations right now. Please try again later.",
+      globalLimit.retryAfter,
+    );
   }
 
   try {

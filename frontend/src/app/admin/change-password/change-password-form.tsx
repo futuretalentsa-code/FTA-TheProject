@@ -24,6 +24,10 @@ export function ChangePasswordForm() {
       setError("Password must be at least 8 characters.");
       return;
     }
+    if (newPassword.length > 72) {
+      setError("Password must be 72 characters or fewer.");
+      return;
+    }
     if (newPassword === currentPassword) {
       setError("Choose a password different from your current one.");
       return;
@@ -92,6 +96,7 @@ export function ChangePasswordForm() {
           autoComplete="new-password"
           required
           minLength={8}
+          maxLength={72}
           disabled={busy}
         />
       </div>

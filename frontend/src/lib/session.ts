@@ -25,7 +25,14 @@ if (JWT_SECRET.length < 32) {
 
 const secret = new TextEncoder().encode(JWT_SECRET);
 
-export const SESSION_COOKIE = "fta_admin_session";
+// `__Host-` in production: the browser then refuses the cookie unless it is
+// Secure, Path=/, has no Domain attribute and arrives over HTTPS from this very
+// host — which kills cookie planting from a subdomain or a MITM'd plain-HTTP
+// response. Those attributes are exactly what sessionCookieOptions() sets in
+// production. Not in development: the prefix rules reject the cookie outright
+// on plain-HTTP localhost with `secure: false`.
+export const SESSION_COOKIE =
+  process.env.NODE_ENV === "production" ? "__Host-fta_admin_session" : "fta_admin_session";
 
 // Two different clocks:
 // - SESSION_IDLE is the token's own lifetime. It is short on purpose: while a
@@ -59,6 +66,16 @@ export function sessionCookieOptions() {
     sameSite: "lax" as const,
     path: "/",
   };
+}
+
+/**
+ * Options for expiring the session cookie (logout, retired sessions). A plain
+ * `cookies().delete(name)` is not enough for a `__Host-` cookie: the deletion
+ * is itself a Set-Cookie, and if it doesn't satisfy the same prefix rules
+ * (Secure, Path=/) the browser rejects it and the cookie survives.
+ */
+export function sessionCookieClearOptions() {
+  return { ...sessionCookieOptions(), maxAge: 0 };
 }
 
 export type AdminSession = {
