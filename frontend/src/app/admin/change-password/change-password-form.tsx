@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { Spinner } from "../spinner";
 
 export function ChangePasswordForm() {
   const router = useRouter();
@@ -64,6 +65,7 @@ export function ChangePasswordForm() {
           autoComplete="new-password"
           required
           minLength={8}
+          disabled={busy}
         />
       </div>
       <div>
@@ -77,9 +79,17 @@ export function ChangePasswordForm() {
           type="password"
           autoComplete="new-password"
           required
+          disabled={busy}
         />
       </div>
-      <button className="a-btn a-btn-primary" type="submit" disabled={busy} style={{ width: "100%", marginTop: 4 }}>
+      <button
+        className="a-btn a-btn-primary"
+        type="submit"
+        disabled={busy}
+        style={{ width: "100%", marginTop: 4 }}
+        aria-busy={busy}
+      >
+        {busy && <Spinner />}
         {busy ? "Saving…" : "Save & continue"}
       </button>
     </form>

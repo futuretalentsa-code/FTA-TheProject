@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, KeyboardEvent, useRef, useState } from "react";
+import { Spinner } from "../spinner";
 
 export function LoginForm() {
   const router = useRouter();
@@ -66,7 +67,15 @@ export function LoginForm() {
         <label className="a-label" htmlFor="email" style={{ display: "block", marginBottom: 6 }}>
           Email
         </label>
-        <input className="a-input" id="email" name="email" type="email" autoComplete="username" required />
+        <input
+          className="a-input"
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="username"
+          required
+          disabled={busy}
+        />
       </div>
       <div>
         <label className="a-label" htmlFor="password" style={{ display: "block", marginBottom: 6 }}>
@@ -79,9 +88,19 @@ export function LoginForm() {
           type="password"
           autoComplete="current-password"
           required
+          disabled={busy}
         />
       </div>
-      <button className="a-btn a-btn-primary" type="submit" disabled={busy} style={{ width: "100%", marginTop: 4 }}>
+      {/* Full-width button: swapping the label in for the spinner changes what is
+          inside it, never its box, so nothing on the page shifts. */}
+      <button
+        className="a-btn a-btn-primary"
+        type="submit"
+        disabled={busy}
+        style={{ width: "100%", marginTop: 4 }}
+        aria-busy={busy}
+      >
+        {busy && <Spinner />}
         {busy ? "Logging in…" : "Log in"}
       </button>
     </form>
