@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { Spinner } from "../spinner";
 
 export function ChangePasswordForm() {
   const router = useRouter();
@@ -11,11 +12,24 @@ export function ChangePasswordForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const currentPassword = String(data.get("currentPassword") || "");
     const newPassword = String(data.get("newPassword") || "");
     const confirm = String(data.get("confirm") || "");
 
+    if (!currentPassword) {
+      setError("Enter your current password.");
+      return;
+    }
     if (newPassword.length < 8) {
       setError("Password must be at least 8 characters.");
+      return;
+    }
+    if (newPassword.length > 72) {
+      setError("Password must be 72 characters or fewer.");
+      return;
+    }
+    if (newPassword === currentPassword) {
+      setError("Choose a password different from your current one.");
       return;
     }
     if (newPassword !== confirm) {
@@ -29,7 +43,7 @@ export function ChangePasswordForm() {
       const res = await fetch("/api/auth/change-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ newPassword }),
+        body: JSON.stringify({ currentPassword, newPassword }),
       });
       const result = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -53,6 +67,24 @@ export function ChangePasswordForm() {
         </div>
       )}
       <div>
+        <label
+          className="a-label"
+          htmlFor="currentPassword"
+          style={{ display: "block", marginBottom: 6 }}
+        >
+          Current password
+        </label>
+        <input
+          className="a-input"
+          id="currentPassword"
+          name="currentPassword"
+          type="password"
+          autoComplete="current-password"
+          required
+          disabled={busy}
+        />
+      </div>
+      <div>
         <label className="a-label" htmlFor="newPassword" style={{ display: "block", marginBottom: 6 }}>
           New password
         </label>
@@ -64,6 +96,8 @@ export function ChangePasswordForm() {
           autoComplete="new-password"
           required
           minLength={8}
+          maxLength={72}
+          disabled={busy}
         />
       </div>
       <div>
@@ -77,9 +111,17 @@ export function ChangePasswordForm() {
           type="password"
           autoComplete="new-password"
           required
+          disabled={busy}
         />
       </div>
-      <button className="a-btn a-btn-primary" type="submit" disabled={busy} style={{ width: "100%", marginTop: 4 }}>
+      <button
+        className="a-btn a-btn-primary"
+        type="submit"
+        disabled={busy}
+        style={{ width: "100%", marginTop: 4 }}
+        aria-busy={busy}
+      >
+        {busy && <Spinner />}
         {busy ? "Saving…" : "Save & continue"}
       </button>
     </form>

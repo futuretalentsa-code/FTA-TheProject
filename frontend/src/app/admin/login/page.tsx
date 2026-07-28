@@ -4,24 +4,32 @@ import { LoginForm } from "./login-form";
 
 export default function LoginPage() {
   return (
-    <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "1.5rem" }}>
-      <div className="a-card" style={{ width: "100%", maxWidth: 400, padding: "clamp(1.75rem, 4vw, 2.75rem)" }}>
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12, marginBottom: 28 }}>
-          <Image
-            src={ftaLogo}
-            alt="Future Talents Academy"
-            width={56}
-            height={56}
-            style={{ borderRadius: "50%", objectFit: "cover" }}
-          />
-          <div style={{ textAlign: "center" }}>
-            <h1 className="a-headline">Admin log in</h1>
-            <p className="a-body a-muted" style={{ marginTop: 4 }}>
-              Future Talents Academy
-            </p>
+    <div className="a-login">
+      <div>
+        <div className="a-login-card">
+          <div className="a-login-head">
+            <span className="a-login-crest">
+              <Image
+                src={ftaLogo}
+                alt="Future Talents Academy"
+                width={62}
+                height={62}
+                style={{ objectFit: "cover" }}
+              />
+            </span>
+            <div>
+              <h1 className="a-headline">Admin log in</h1>
+              <p className="a-body a-muted" style={{ marginTop: 4 }}>
+                Future Talents Academy
+              </p>
+            </div>
           </div>
+
+          <LoginForm />
+
+          <p className="a-login-foot">Staff access only. Sessions end when you close the window.</p>
         </div>
-        <LoginForm />
+        <p className="a-login-note">FUTURE TALENTS ACADEMY · DAMAC HILLS, DUBAI</p>
       </div>
     </div>
   );

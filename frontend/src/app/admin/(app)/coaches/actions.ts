@@ -5,13 +5,14 @@ import { redirect } from "next/navigation";
 import { connectDatabase } from "@/lib/mongodb";
 import Coach from "@/models/Coach";
 import { getSession } from "@/lib/auth";
+import { readHttpsUrl, readText } from "@/lib/admin-fields";
 
 function parse(formData: FormData) {
   return {
-    name: String(formData.get("name") ?? "").trim(),
-    role: String(formData.get("role") ?? "").trim(),
-    bio: String(formData.get("bio") ?? "").trim(),
-    photoUrl: String(formData.get("photoUrl") ?? "").trim(),
+    name: readText(formData, "name", 120),
+    role: readText(formData, "role", 120),
+    bio: readText(formData, "bio", 2000),
+    photoUrl: readHttpsUrl(formData, "photoUrl"),
     published: formData.get("published") === "on",
     order: Number(formData.get("order")) || 0,
   };

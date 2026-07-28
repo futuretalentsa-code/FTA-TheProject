@@ -7,6 +7,7 @@ import ContactMessage, {
   type ContactMessageStatus,
 } from "@/models/ContactMessage";
 import { getSession } from "@/lib/auth";
+import { readBulkIds } from "@/lib/bulk-ids";
 
 /** Change a message's status. Bound to a <form> via hidden id + status inputs. */
 export async function updateMessageStatusAction(formData: FormData) {
@@ -23,6 +24,7 @@ export async function updateMessageStatusAction(formData: FormData) {
 
   revalidatePath(`/admin/messages/${id}`);
   revalidatePath("/admin/messages");
+  revalidatePath("/admin");
 }
 
 /**
@@ -40,4 +42,38 @@ export async function deleteMessageAction(formData: FormData) {
   await ContactMessage.findByIdAndDelete(id);
 
   revalidatePath("/admin/messages");
+  revalidatePath("/admin");
+}
+
+/** Set the same status on many messages at once. */
+export async function bulkUpdateMessageStatusAction(formData: FormData) {
+  const session = await getSession();
+  if (!session) throw new Error("Not authorized.");
+
+  const ids = readBulkIds(formData);
+  const status = String(formData.get("status") ?? "");
+  if (!ids.length) return;
+  if (!CONTACT_MESSAGE_STATUSES.includes(status as ContactMessageStatus))
+    throw new Error("Invalid status.");
+
+  await connectDatabase();
+  await ContactMessage.updateMany({ _id: { $in: ids } }, { status });
+
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin");
+}
+
+/** Permanently remove many messages at once. See the single-delete note. */
+export async function bulkDeleteMessagesAction(formData: FormData) {
+  const session = await getSession();
+  if (!session) throw new Error("Not authorized.");
+
+  const ids = readBulkIds(formData);
+  if (!ids.length) return;
+
+  await connectDatabase();
+  await ContactMessage.deleteMany({ _id: { $in: ids } });
+
+  revalidatePath("/admin/messages");
+  revalidatePath("/admin");
 }

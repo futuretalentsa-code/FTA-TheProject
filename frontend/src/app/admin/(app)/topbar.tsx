@@ -25,14 +25,17 @@ export function Topbar({ name }: { name: string }) {
 
   return (
     <div className="a-topbar">
-      <div className="a-crumb">
-        Admin / <b>{section}</b>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <span className="a-av av-gold" style={{ width: 34, height: 34 }} aria-hidden>
-          {initials}
-        </span>
-        <LogoutButton />
+      {/* Inner row shares the content's measure so the two right edges align. */}
+      <div className="a-topbar-in">
+        <div className="a-crumb">
+          Admin / <b>{section}</b>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <span className="a-av av-gold" style={{ width: 34, height: 34 }} aria-hidden>
+            {initials}
+          </span>
+          <LogoutButton />
+        </div>
       </div>
     </div>
   );

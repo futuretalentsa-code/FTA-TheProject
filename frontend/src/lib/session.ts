@@ -3,9 +3,36 @@ import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 // Edge-safe: this module must NOT import next/headers or any Node-only API, so
 // it can be used from proxy.ts (which runs on the Edge runtime) and route
 // handlers alike. jose uses Web Crypto, which works in both.
-const secret = new TextEncoder().encode(process.env.JWT_SECRET);
 
-export const SESSION_COOKIE = "fta_admin_session";
+// Fail loudly at import time, exactly as src/lib/mongodb.ts does for MONGODB_URI.
+// Without this, a missing JWT_SECRET does not error: TextEncoder().encode(undefined)
+// quietly yields the bytes of the string "undefined", every token gets signed with
+// that as the HS256 key, and anyone who guesses it can forge an admin session. The
+// 32-character floor exists because HS256's security is bounded by key length — a
+// short human-chosen secret is brute-forceable offline from a single captured token.
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET is not configured — check frontend/.env.local (or the host's env panel)");
+}
+
+if (JWT_SECRET.length < 32) {
+  throw new Error(
+    "JWT_SECRET is too short (needs 32+ characters). Generate one with:\n" +
+      `  node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`,
+  );
+}
+
+const secret = new TextEncoder().encode(JWT_SECRET);
+
+// `__Host-` in production: the browser then refuses the cookie unless it is
+// Secure, Path=/, has no Domain attribute and arrives over HTTPS from this very
+// host — which kills cookie planting from a subdomain or a MITM'd plain-HTTP
+// response. Those attributes are exactly what sessionCookieOptions() sets in
+// production. Not in development: the prefix rules reject the cookie outright
+// on plain-HTTP localhost with `secure: false`.
+export const SESSION_COOKIE =
+  process.env.NODE_ENV === "production" ? "__Host-fta_admin_session" : "fta_admin_session";
 
 // Two different clocks:
 // - SESSION_IDLE is the token's own lifetime. It is short on purpose: while a
@@ -39,6 +66,16 @@ export function sessionCookieOptions() {
     sameSite: "lax" as const,
     path: "/",
   };
+}
+
+/**
+ * Options for expiring the session cookie (logout, retired sessions). A plain
+ * `cookies().delete(name)` is not enough for a `__Host-` cookie: the deletion
+ * is itself a Set-Cookie, and if it doesn't satisfy the same prefix rules
+ * (Secure, Path=/) the browser rejects it and the cookie survives.
+ */
+export function sessionCookieClearOptions() {
+  return { ...sessionCookieOptions(), maxAge: 0 };
 }
 
 export type AdminSession = {

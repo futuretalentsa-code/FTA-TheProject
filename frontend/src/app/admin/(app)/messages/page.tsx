@@ -1,10 +1,15 @@
 import Link from "next/link";
 import { listMessages, CONTACT_MESSAGE_STATUSES } from "@/lib/messages-data";
 import type { ContactMessageStatus } from "@/models/ContactMessage";
-import { Avatar, MessageStatusPill, relativeTime } from "../parts";
+import { Avatar, MessageStatusPill, messagePreview, relativeTime } from "../parts";
 import { MessagesSearch } from "./search-bar";
 import { DeleteButton } from "../delete-button";
-import { deleteMessageAction } from "./actions";
+import {
+  bulkDeleteMessagesAction,
+  bulkUpdateMessageStatusAction,
+  deleteMessageAction,
+} from "./actions";
+import { RowCheckbox, SelectAllCheckbox, SelectionProvider } from "../bulk";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -13,12 +18,6 @@ const TABS: { key: string; label: string }[] = [
   { key: "all", label: "All" },
   ...CONTACT_MESSAGE_STATUSES.map((s) => ({ key: s, label: s[0].toUpperCase() + s.slice(1) })),
 ];
-
-/** One-line preview of the body for the list — the full text lives on the detail page. */
-function preview(text: string, max = 90) {
-  const flat = text.replace(/\s+/g, " ").trim();
-  return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
-}
 
 export default async function MessagesPage({
   searchParams,
@@ -32,6 +31,7 @@ export default async function MessagesPage({
   const query = (q ?? "").trim();
   const rows = await listMessages(active === "all" ? undefined : active, query);
   const now = new Date();
+  const pageIds = rows.map((m) => m.id);
 
   // Status tabs must carry the search term, or clicking one silently drops it.
   const tabHref = (key: string) => {
@@ -65,6 +65,13 @@ export default async function MessagesPage({
         <MessagesSearch initialQuery={query} status={active} />
       </div>
 
+      <SelectionProvider
+        pageIds={pageIds}
+        statuses={CONTACT_MESSAGE_STATUSES}
+        noun="message"
+        updateStatusAction={bulkUpdateMessageStatusAction}
+        deleteAction={bulkDeleteMessagesAction}
+      >
       <section className="a-panel">
         {rows.length === 0 ? (
           <div className="a-empty">
@@ -96,6 +103,9 @@ export default async function MessagesPage({
             <table className="a-table">
               <thead>
                 <tr>
+                  <th className="a-check-cell">
+                    <SelectAllCheckbox pageIds={pageIds} />
+                  </th>
                   <th>From</th>
                   <th>Message</th>
                   <th>Phone</th>
@@ -107,6 +117,9 @@ export default async function MessagesPage({
               <tbody>
                 {rows.map((m) => (
                   <tr key={m.id}>
+                    <td className="a-check-cell">
+                      <RowCheckbox id={m.id} label={`message from ${m.name}`} />
+                    </td>
                     <td>
                       <Link href={`/admin/messages/${m.id}`} className="a-player" style={{ color: "inherit" }}>
                         <Avatar name={m.name} />
@@ -118,7 +131,7 @@ export default async function MessagesPage({
                     </td>
                     <td style={{ maxWidth: 380 }}>
                       <Link href={`/admin/messages/${m.id}`} style={{ color: "inherit", display: "block" }}>
-                        {preview(m.message)}
+                        {messagePreview(m.message)}
                       </Link>
                     </td>
                     <td>
@@ -159,6 +172,7 @@ export default async function MessagesPage({
           </div>
         )}
       </section>
+      </SelectionProvider>
     </>
   );
 }

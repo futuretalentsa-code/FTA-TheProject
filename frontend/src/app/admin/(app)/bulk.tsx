@@ -9,10 +9,9 @@ import {
   useState,
   useTransition,
 } from "react";
-import { bulkDeleteRegistrationsAction, bulkUpdateStatusAction } from "../actions";
 
 /**
- * Row selection for the registrations table.
+ * Row selection for an admin list table — shared by Registrations and Messages.
  *
  * The provider is a Client Component but the table rows stay server-rendered —
  * they are passed through as `children`, and only the checkboxes themselves are
@@ -22,7 +21,12 @@ import { bulkDeleteRegistrationsAction, bulkUpdateStatusAction } from "../action
  * wrapping the table in another one would nest forms, which is invalid HTML and
  * breaks submission. The bulk bar calls the server actions directly instead,
  * building FormData by hand.
+ *
+ * The actions arrive as props rather than imports so one component serves both
+ * lists; server actions are passed by reference from the server page, which is
+ * also what keeps the collection's Mongoose imports out of this bundle.
  */
+type BulkAction = (formData: FormData) => Promise<void>;
 type SelectionValue = {
   selected: Set<string>;
   toggle: (id: string) => void;
@@ -40,6 +44,9 @@ function useSelection() {
 export function SelectionProvider({
   pageIds,
   statuses,
+  noun,
+  updateStatusAction,
+  deleteAction,
   children,
 }: {
   pageIds: string[];
@@ -47,6 +54,10 @@ export function SelectionProvider({
      reach into registrations-data.ts, which imports Mongoose — and pull the
      whole MongoDB driver into the browser bundle. */
   statuses: readonly string[];
+  /** Singular name of a row, for the delete confirmation ("registration"). */
+  noun: string;
+  updateStatusAction: BulkAction;
+  deleteAction: BulkAction;
   children: React.ReactNode;
 }) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -81,7 +92,7 @@ export function SelectionProvider({
 
   const count = selected.size;
 
-  function run(action: (fd: FormData) => Promise<void>, extra?: [string, string]) {
+  function run(action: BulkAction, extra?: [string, string]) {
     const fd = new FormData();
     selected.forEach((id) => fd.append("ids", id));
     if (extra) fd.set(extra[0], extra[1]);
@@ -120,7 +131,7 @@ export function SelectionProvider({
               type="button"
               className="a-btn a-btn-primary a-bulkbar-btn"
               disabled={isPending}
-              onClick={() => run(bulkUpdateStatusAction, ["status", status])}
+              onClick={() => run(updateStatusAction, ["status", status])}
             >
               {isPending ? "Working…" : "Apply"}
             </button>
@@ -133,8 +144,8 @@ export function SelectionProvider({
             className="a-btn a-bulkbar-btn a-bulkbar-danger"
             disabled={isPending}
             onClick={() => {
-              if (!confirm(`Delete ${count} registration${count === 1 ? "" : "s"}? This can't be undone.`)) return;
-              run(bulkDeleteRegistrationsAction);
+              if (!confirm(`Delete ${count} ${noun}${count === 1 ? "" : "s"}? This can't be undone.`)) return;
+              run(deleteAction);
             }}
           >
             Delete

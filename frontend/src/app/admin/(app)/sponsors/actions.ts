@@ -5,13 +5,14 @@ import { redirect } from "next/navigation";
 import { connectDatabase } from "@/lib/mongodb";
 import Sponsor from "@/models/Sponsor";
 import { getSession } from "@/lib/auth";
+import { readHttpsUrl, readText } from "@/lib/admin-fields";
 
 function parse(formData: FormData) {
   return {
-    name: String(formData.get("name") ?? "").trim(),
-    tier: String(formData.get("tier") ?? "").trim(),
-    website: String(formData.get("website") ?? "").trim(),
-    logoUrl: String(formData.get("logoUrl") ?? "").trim(),
+    name: readText(formData, "name", 120),
+    tier: readText(formData, "tier", 60),
+    website: readHttpsUrl(formData, "website"),
+    logoUrl: readHttpsUrl(formData, "logoUrl"),
     active: formData.get("active") === "on",
     order: Number(formData.get("order")) || 0,
   };

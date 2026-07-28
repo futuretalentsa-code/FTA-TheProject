@@ -10,7 +10,7 @@ export type RegistrationStatus = "new" | "reviewing" | "approved" | "rejected" |
 const noteSchema = new Schema(
   {
     author: { type: Schema.Types.ObjectId, ref: "User", required: true },
-    text: { type: String, required: true },
+    text: { type: String, required: true, maxlength: 2000 },
   },
   { timestamps: { createdAt: true, updatedAt: false } },
 );
@@ -20,21 +20,25 @@ const registrationSchema = new Schema(
     // Human-readable id shown in the dashboard, e.g. REG-1042. Set on first save.
     reference: { type: String, unique: true },
 
+    // maxlength mirrors the caps in /api/registrations, and matches the shape
+    // ContactMessage already used. It is a second line of defence, not the first:
+    // the route rejects oversized input with a 400 before it reaches here. Only
+    // new writes are validated, so the pre-2026-07-22 records are untouched.
     player: {
-      fullName: { type: String, required: true, trim: true },
+      fullName: { type: String, required: true, trim: true, maxlength: 120 },
       dob: { type: Date, required: true },
       age: { type: Number, required: true, min: 3, max: 99 },
     },
 
     previousTeam: {
       played: { type: Boolean, required: true },
-      teamName: { type: String, trim: true },
+      teamName: { type: String, trim: true, maxlength: 120 },
     },
 
     guardian: {
-      relationship: { type: String, required: true, trim: true },
-      email: { type: String, required: true, trim: true, lowercase: true },
-      phone: { type: String, required: true, trim: true },
+      relationship: { type: String, required: true, trim: true, maxlength: 40 },
+      email: { type: String, required: true, trim: true, lowercase: true, maxlength: 200 },
+      phone: { type: String, required: true, trim: true, maxlength: 40 },
     },
 
     status: {
