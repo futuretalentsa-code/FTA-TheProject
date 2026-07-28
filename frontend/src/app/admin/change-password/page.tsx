@@ -22,7 +22,7 @@ export default function ChangePasswordPage() {
             <div>
               <h1 className="a-headline">Set your password</h1>
               <p className="a-body a-muted" style={{ marginTop: 4 }}>
-                Choose your own before continuing to the dashboard.
+                Confirm the password you just used, then choose your own.
               </p>
             </div>
           </div>

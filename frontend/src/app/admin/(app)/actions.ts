@@ -84,6 +84,11 @@ export async function addNoteAction(formData: FormData) {
   const text = String(formData.get("text") ?? "").trim();
   if (!id || !text) return;
 
+  // Capped here, not left to the schema: Mongoose runs update validators only
+  // with `runValidators: true`, so noteSchema's maxlength does not apply to a
+  // $push through findByIdAndUpdate. A note is a triage line, not an essay.
+  if (text.length > 2000) throw new Error("Note must be 2000 characters or fewer.");
+
   await connectDatabase();
   await Registration.findByIdAndUpdate(id, {
     $push: { notes: { author: session.sub, text } },

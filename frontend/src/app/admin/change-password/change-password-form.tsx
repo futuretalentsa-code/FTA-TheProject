@@ -12,11 +12,20 @@ export function ChangePasswordForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
+    const currentPassword = String(data.get("currentPassword") || "");
     const newPassword = String(data.get("newPassword") || "");
     const confirm = String(data.get("confirm") || "");
 
+    if (!currentPassword) {
+      setError("Enter your current password.");
+      return;
+    }
     if (newPassword.length < 8) {
       setError("Password must be at least 8 characters.");
+      return;
+    }
+    if (newPassword === currentPassword) {
+      setError("Choose a password different from your current one.");
       return;
     }
     if (newPassword !== confirm) {
@@ -30,7 +39,7 @@ export function ChangePasswordForm() {
       const res = await fetch("/api/auth/change-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ newPassword }),
+        body: JSON.stringify({ currentPassword, newPassword }),
       });
       const result = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -53,6 +62,24 @@ export function ChangePasswordForm() {
           {error}
         </div>
       )}
+      <div>
+        <label
+          className="a-label"
+          htmlFor="currentPassword"
+          style={{ display: "block", marginBottom: 6 }}
+        >
+          Current password
+        </label>
+        <input
+          className="a-input"
+          id="currentPassword"
+          name="currentPassword"
+          type="password"
+          autoComplete="current-password"
+          required
+          disabled={busy}
+        />
+      </div>
       <div>
         <label className="a-label" htmlFor="newPassword" style={{ display: "block", marginBottom: 6 }}>
           New password
