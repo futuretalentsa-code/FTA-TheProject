@@ -1,10 +1,21 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import developmentImage from "@/assets/images/Development.png";
+import eliteImage from "@/assets/images/Elite.png";
+import foundationImage from "@/assets/images/Foundation.png";
+import littleTalentImage from "@/assets/images/littleTalent.png";
 import { gsap, useGSAP, useScrollTriggerSync } from "./gsap-scroll";
-import { Img } from "./parts";
 import { pathway } from "./content";
+
+const pathwayImages = [
+  littleTalentImage,
+  foundationImage,
+  developmentImage,
+  eliteImage,
+];
 
 /* ==========================================================================
    The pathway, read sideways.
@@ -129,15 +140,17 @@ export function HorizontalPrograms() {
         </div>
 
         <div className="p-hrail-track" ref={rail}>
-          {pathway.map((stage) => (
+          {pathway.map((stage, index) => (
             <article key={stage.name} className="p-hrail-card">
               <figure className="p-media p-media-hover p-hrail-figure">
                 <div className="p-media-tone h-full">
-                  <Img
-                    photo={stage.photo}
-                    eager
+                  <Image
+                    src={pathwayImages[index]}
+                    alt={`${stage.name} pathway players`}
+                    loading="eager"
                     sizes="(max-width: 768px) 78vw, 34vw"
                     className="h-full w-full object-cover"
+                    draggable={false}
                   />
                 </div>
                 <div className="p-scrim p-scrim-card" />

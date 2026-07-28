@@ -1,6 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import theAcademyImage from "@/assets/images/TheAcademy.png";
 import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
 import { Img, Reveal } from "./parts";
@@ -179,10 +181,12 @@ function Academy() {
         <Reveal variant="mask" className="relative">
           <figure className="p-media p-media-hover relative h-full min-h-[420px]">
             <div className="p-media-tone h-full">
-              <Img
-                photo={photos.bootlace}
+              <Image
+                src={theAcademyImage}
+                alt="Future Talents Academy players training together"
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="h-full w-full object-cover"
+                draggable={false}
               />
             </div>
             <div className="p-scrim p-scrim-card" />

@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { Img, Reveal, useParallax } from "./parts";
-import { photos } from "./content";
+import mainSectionImage from "@/assets/images/mainsection.jpeg";
+import { Reveal, useParallax } from "./parts";
 
 /* Hero — full-bleed floodlit photo, oversized display type cropping against
    the bottom edge, a gold marker rail down the side. The photo drifts on a
@@ -29,11 +30,13 @@ export function Hero() {
         className="absolute inset-0"
         style={{ scale: "1.12" }}
       >
-        <Img
-          photo={photos.hero}
+        <Image
+          src={mainSectionImage}
+          alt="Future Talents Academy players and coaches celebrating with medals and trophies"
           priority
           sizes="100vw"
           className="h-full w-full object-cover"
+          draggable={false}
         />
       </div>
       <div className="p-scrim p-scrim-hero" />
@@ -74,7 +77,7 @@ export function Hero() {
             Build your
           </Reveal>
           <Reveal as="span" variant="mask" delay={180} className="block">
-            game.
+            future.
           </Reveal>
           {/* em-based, so the gap scales with the clamped display size instead of
               opening up on mobile and vanishing on a wide screen. */}
@@ -85,7 +88,7 @@ export function Hero() {
             className="block"
             style={{ color: "var(--p-gold)", marginTop: "0.16em" }}
           >
-            Build your future.
+            Talent ain't enough.
           </Reveal>
         </h1>
 

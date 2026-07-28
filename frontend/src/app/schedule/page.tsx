@@ -27,17 +27,18 @@ const dateSections: Array<{ title: string; items: DateItem[] }> = [
   {
     title: "Term Dates",
     items: [
-      { label: "1st Term", date: "25 Aug to 12 Dec 2025" },
-      { label: "2nd Term", date: "5 Jan to 20 Mar 2026" },
-      { label: "3rd Term", date: "6 Apr to 26 Jun 2026" },
+      { label: "1st Term", date: "31 Aug to 11 Dec 2026" },
+      { label: "2nd Term", date: "4 Jan to 2 Apr 2027" },
+      { label: "3rd Term", date: "12 Apr to 2 Jul 2027" },
     ],
   },
   {
-    title: "Camp Dates",
+    title: "Breaks & Camps",
     items: [
-      { label: "Winter Camp", date: "15 to 31 Dec 2025" },
-      { label: "Spring Camp", date: "23 Mar to 6 Apr 2026" },
-      { label: "Summer Camp", date: "29 Jun to 21 Aug 2026" },
+      { label: "Mid-Term Break", date: "12 Oct to 18 Oct 2026" },
+      { label: "Winter Break", date: "11 Dec to 31 Dec 2026" },
+      { label: "Spring Break", date: "5 Apr to 11 Apr 2027" },
+      { label: "Summer Camp", date: "5 Jul to 20 Aug 2027" },
     ],
   },
   {
@@ -189,7 +190,7 @@ export default async function SchedulePage() {
               as="p"
               className="mt-8 font-display text-[clamp(1.5rem,4vw,3rem)] font-light tracking-[0.35em] text-white/55"
             >
-              25 / 26
+              26 / 27
             </Reveal>
           </div>
         </section>

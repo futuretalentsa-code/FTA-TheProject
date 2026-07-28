@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import { navLinks } from "./content";
 
@@ -13,6 +13,41 @@ const headerNavLinks = navLinks.filter(([label]) => label !== "Academy");
 export function ProtoHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    // Release the mobile menu's scroll lock before navigating. Otherwise a
+    // same-page hash jump can run while the page is still non-scrollable.
+    document.body.style.overflow = "";
+    setOpen(false);
+
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !href.startsWith("/#") ||
+      window.location.pathname !== "/"
+    ) {
+      return;
+    }
+
+    const hash = href.slice(1);
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, "", hash);
+    }
+
+    target.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+  };
 
   // Keep the navbar visible while updating its background once content scrolls.
   useEffect(() => {
@@ -83,6 +118,7 @@ export function ProtoHeader() {
               <NavigationLink
                 key={href}
                 href={href}
+                onClick={(event) => handleNavigation(event, href)}
                 className="p-meta transition-colors"
                 style={{ color: "var(--p-cream-70)" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "var(--p-cream)")}
@@ -167,7 +203,7 @@ export function ProtoHeader() {
             <NavigationLink
               key={href}
               href={href}
-              onClick={() => setOpen(false)}
+              onClick={(event) => handleNavigation(event, href)}
               className="p-h2 flex items-baseline gap-4"
               style={{
                 paddingBlock: "0.55rem",
