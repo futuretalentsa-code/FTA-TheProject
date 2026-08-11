@@ -1,33 +1,32 @@
-import Image from "next/image";
-import adidasLogo from "@/assets/icons/adidas.png";
+import Image, { type StaticImageData } from "next/image";
+import faLogo from "@/assets/icons/FA.webp";
+import fundingHorizonsLogo from "@/assets/icons/FH.png";
+import nikeLogo from "@/assets/icons/nikelogo.jpg";
 import { sponsors as hardcoded } from "./content";
 
 type SponsorItem = { name: string; mark: string; detail: string; logoUrl?: string };
 
-// Hand-tuned colors for the known sponsors; anything else falls back to gold.
-const sponsorColors: Record<string, string> = {
-  "First Access Properties": "text-[#d9b760]",
-  "YAY Food": "text-[#ef9144]",
-  "YAY Portal": "text-[#68b8f7]",
-  "YAY Drive": "text-[#65c58c]",
-  Adidas: "text-[#f7f5f0]",
+const sponsorLogos: Record<string, { image: StaticImageData; blendBackground?: boolean }> = {
+  "First Access Properties": { image: faLogo, blendBackground: true },
+  Nike: { image: nikeLogo, blendBackground: true },
+  "Funding Horizons": { image: fundingHorizonsLogo },
 };
 
 function SponsorMark({ sponsor }: { sponsor: SponsorItem }) {
   if (sponsor.logoUrl) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={sponsor.logoUrl} alt="" aria-hidden="true" className="h-12 w-auto object-contain" />;
+    return <img src={sponsor.logoUrl} alt="" aria-hidden="true" className="p-sponsor-logo" />;
   }
 
-  if (sponsor.name === "Adidas") {
+  const localLogo = sponsorLogos[sponsor.name];
+  if (localLogo) {
     return (
       <Image
-        alt=""
-        aria-hidden="true"
-        className="h-auto w-[112px] brightness-0 invert"
-        height={512}
-        src={adidasLogo}
-        width={512}
+        alt={`${sponsor.name} logo`}
+        className={`p-sponsor-logo${localLogo.blendBackground ? " p-sponsor-logo-blend" : ""}`}
+        placeholder="blur"
+        sizes="224px"
+        src={localLogo.image}
       />
     );
   }
@@ -67,13 +66,11 @@ export function SponsorsStrip({
       className={`overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${className}`}
       role="list"
     >
-      <div className="flex min-w-max items-center gap-14 py-5 sm:gap-20 lg:min-w-0 lg:justify-between lg:gap-8">
+      <div className="flex min-w-max items-center gap-14 py-5 sm:gap-20 lg:min-w-0 lg:justify-around lg:gap-12">
         {sponsors.map((sponsor) => (
           <div
             aria-label={sponsor.name}
-            className={`group flex min-w-[150px] items-center justify-center py-5 grayscale opacity-50 transition-all duration-500 ease-out hover:-translate-y-1 hover:grayscale-0 hover:opacity-100 focus-within:grayscale-0 focus-within:opacity-100 ${
-              sponsorColors[sponsor.name] ?? "text-[#d9b760]"
-            }`}
+            className="group flex min-w-[190px] items-center justify-center py-5 text-[#d9b760] opacity-75 transition-all duration-500 ease-out hover:-translate-y-1 hover:opacity-100 focus-within:opacity-100"
             key={sponsor.name}
             role="listitem"
           >

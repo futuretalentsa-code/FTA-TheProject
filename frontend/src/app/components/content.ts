@@ -6,6 +6,9 @@
  * component needs to be touched.
  */
 
+import islamSlimaniImage from "@/assets/images/IslamSlimani.jpg";
+import madjidBougherraImage from "@/assets/images/MadjidBougherra.jpg";
+
 export type Photo = {
   id: string;
   /** Alt text is part of the voice, not an accessibility afterthought. */
@@ -138,48 +141,50 @@ const staffPlaceholder = "/images/staff-placeholder.svg";
 export const staffData = {
   leadership: [
     {
-      name: "[Founder Name]",
+      name: "SID ALI BOUTELDJA",
       role: "Founder & CEO",
       imageUrl: staffPlaceholder,
-      bio: "Guides the academy's vision, culture, and long-term mission to create meaningful football pathways for young players in Dubai.",
+      bio: "Sidali boutledja is an integral leader at Future Talent Academy, serving as our dynamic Chief Administrative Officer. Renowned for his exceptional management skills, he adeptly oversees our staff and coaches, ensuring a harmonious and high-performing team. His expertise in administration is unparalleled, streamlining operations and fostering an environment where young talents can thrive. With a strategic vision and unwavering commitment, sidali boutledja plays a pivotal role in driving the academy's success and nurturing the future stars of football. His dedication and innovative approach make him an invaluable asset to our organization.",
     },
   ],
   technical: [
     {
-      name: "[Head Coach Name]",
+      name: "ABDERRAHMENE ZEKRAOUI",
       role: "Head Coach",
       imageUrl: staffPlaceholder,
+      bio: "The visionary Technical Director at our academy. with a dynamic background as a professional football player and an impressive tenure of over 6 years in the UAE, abderrahmene zekraoui embodies a wealth of experience and passion for the sport .",
     },
     {
-      name: "[Coach Name]",
+      name: "Coach MEHDI",
       role: "Senior Coach",
       imageUrl: staffPlaceholder,
-      bio: "Builds technically confident players through purposeful sessions focused on decision-making, movement, and game understanding.",
+      bio: "Coach Mehdi is a seasoned football coach with over six years of experience developing young talents in competitive environments across the UAE. As the Head Coach of Future Talent Academy, Mehdi brings a forward-thinking approach to youth football, emphasizing technical precision, tactical intelligence, and strong character building. Renowned for his ability to inspire and motivate players, Mehdi is passionate about fostering a culture of growth and high performance. His training sessions are a blend of discipline and creativity, ensuring that each player is pushed to achieve their best while enjoying the journey of the sport. With his deep knowledge of the game and a genuine commitment to the holistic development of every athlete, Mehdi is central to the academy's mission of producing the next generation of football talent..",
     },
     {
-      name: "[Coach Name]",
+      name: "Nabil amir Djeilas",
       role: "Foundation Coach",
       imageUrl: staffPlaceholder,
       bio: "Creates an energetic learning environment that develops strong fundamentals, confidence, and a lasting love for the game.",
     },
     {
-      name: "[Coach Name]",
-      role: "Goalkeeping Coach",
+      name: "Mahdi Amairi",
+      role: " Physical education Coach",
       imageUrl: staffPlaceholder,
+      bio: "COACH MAHDI AMAIRI MASTER'S DEGREE IN SPORTS BUSINESS | PHYSICAL EDUCATION TEACHER | PROFESSIONAL FOOTBALL PLAYER COACH MAHDI AMAIRI BRINGS A WEALTH OF EXPERIENCE AND PASSION TO OUR ACADEMY. WITH A MASTER'S DEGREE IN SPORTS BUSINESS AND A BACKGROUND AS A QUALIFIED PHYSICAL EDUCATION TEACHER, MAHDI COMBINES ACADEMIC KNOWLEDGE WITH REAL-WORLD EXPERTISE. HE IS A FORMER PROFESSIONAL FOOTBALL PLAYER, BRINGING FIRSTHAND INSIGHT INTO THE DEMANDS OF HIGH-LEVEL COMPETITION."
     },
   ],
   specialists: [
     {
-      name: "[Specialist Name]",
+      name: "coach AiMEN",
       role: "Baby Group Specialist",
       imageUrl: staffPlaceholder,
-      bio: "Introduces our youngest players to movement and the ball through welcoming, age-appropriate sessions built around play.",
+      bio: "Kids Football Coach | Baby Group Specialist Building confidence, coordination, and love for the game through fun and safe training.",
     },
     {
-      name: "[Staff Name]",
-      role: "Media Manager",
+      name: "Coach SHAMEL",
+      role: "Baby Group lead Coach",
       imageUrl: staffPlaceholder,
-      bio: "Captures academy life and shares the stories, milestones, and matchday moments that connect our football community.",
+      bio: "Coach SHAMEL leads our baby groups at Future Talent Academy, bringing both expertise and care to our youngest players.",
     },
     {
       name: "[Staff Name]",
@@ -189,7 +194,7 @@ export const staffData = {
     },
     {
       name: "[Staff Name]",
-      role: "Operations Coordinator",
+      role: "Media Manager",
       imageUrl: staffPlaceholder,
       bio: "Coordinates training logistics, matchday requirements, and academy operations across every program and age group.",
     },
@@ -297,22 +302,24 @@ export const navLinks = [
  */
 export const sponsors = [
   { name: "First Access Properties", mark: "FA", detail: "Properties" },
-  { name: "YAY Food", mark: "YAY", detail: "Food" },
-  { name: "YAY Portal", mark: "YAY", detail: "Portal" },
-  { name: "YAY Drive", mark: "YAY", detail: "Drive" },
-  { name: "Adidas", mark: "adidas", detail: "" },
+  { name: "Nike", mark: "Nike", detail: "" },
+  { name: "Funding Horizons", mark: "FH", detail: "" },
 ] as const;
 
 export const ambassadors = [
   {
     name: "Madjid Bougherra",
     initials: "MB",
+    image: madjidBougherraImage,
+    imageAlt: "Portrait of Madjid Bougherra",
     role: "Ambassador",
     bio: "One of the ambassadors of Future Talents Academy is the current football manager of Algeria A' National Team and a former professional football player of the same team with 70 international caps and, and he served as team's captain for the 2014 FIFA World Cup.",
   },
   {
     name: "Islam Slimani",
     initials: "IS",
+    image: islamSlimaniImage,
+    imageAlt: "Portrait of Islam Slimani",
     role: "Ambassador",
     bio: "Islam Slimani, the ambassador for Future Talent Academy, is an active professional footballer currently playing for Coritiba in Brazil. With a storied career, he has been Algeria's all-time leading scorer, and his experience in top leagues such as the Premier League and Ligue 1 brings invaluable insights and inspiration to our young talents.",
   },

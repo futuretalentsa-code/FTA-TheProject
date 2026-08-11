@@ -8,10 +8,10 @@ import { Hero } from "./hero";
 import { Img, Reveal } from "./parts";
 import { HorizontalPrograms } from "./horizontal-programs";
 import { StackedFacilities } from "./stacked-facilities";
+import { AcademyStoryViewer } from "./story-viewer";
 import { usePublicData, type ContactInfo } from "./public-data";
 import {
   commitments,
-  galleryItems,
   photos,
   testimonials,
   tickerItems,
@@ -314,37 +314,7 @@ function Gallery() {
         <span className="p-arrow">→</span>
       </a>
 
-      <div
-        className="mt-14 grid auto-rows-[220px] gap-4"
-        style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}
-      >
-        {galleryItems.map((item, i) => (
-          <Reveal
-            key={i}
-            delay={(i % 3) * 80}
-            className="p-media p-media-hover group relative"
-            style={{
-              gridColumn: item.span === "wide" ? "span 2" : undefined,
-              gridRow: item.span === "tall" ? "span 2" : undefined,
-            }}
-          >
-            <div className="p-media-tone h-full">
-              <Img
-                photo={item.photo}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="p-scrim p-scrim-card" />
-            <span
-              className="p-meta absolute bottom-4 left-4"
-              style={{ zIndex: "var(--z-media-overlay)", color: "var(--p-cream)" }}
-            >
-              {item.caption}
-            </span>
-          </Reveal>
-        ))}
-      </div>
+      <AcademyStoryViewer />
     </Shell>
   );
 }

@@ -6,13 +6,13 @@ import mainSectionImage from "@/assets/images/mainsection.jpeg";
 import { Reveal, useParallax } from "./parts";
 
 /* Hero — full-bleed floodlit photo, oversized display type cropping against
-   the bottom edge, a gold marker rail down the side. The photo drifts on a
-   parallax while the type holds.
+the bottom edge, a gold marker rail down the side. The photo drifts on a
+parallax while the type holds.
 
-   Motion here uses the same reveal mechanism as the rest of the page: the
-   VISIBLE state is the CSS default, and the hidden start state only exists
-   under [data-proto-motion="on"] once the browser has confirmed motion. No JS,
-   a headless capture, or reduced-motion all paint the finished hero — content
+Motion here uses the same reveal mechanism as the rest of the page: the
+VISIBLE state is the CSS default, and the hidden start state only exists
+under [data-proto-motion="on"] once the browser has confirmed motion. No JS,
+a headless capture, or reduced-motion all paint the finished hero — content
    is never gated on an animation clock advancing. */
 export function Hero() {
   const photoRef = useParallax(0.16);

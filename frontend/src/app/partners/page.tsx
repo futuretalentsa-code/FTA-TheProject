@@ -4,7 +4,7 @@ import { Reveal } from "../components/parts";
 import { ambassadors } from "../components/content";
 import { AmbassadorCard } from "../components/ambassador-card";
 import { SponsorsStrip } from "../components/sponsors-strip";
-import { getPublicSponsors, getPublicContact } from "@/lib/public-content";
+import { getPublicContact } from "@/lib/public-content";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PartnersPage() {
-  const [sponsors, contact] = await Promise.all([getPublicSponsors(), getPublicContact()]);
+  const contact = await getPublicContact();
   return (
     <MarketingShell contact={contact}>
       <main>
@@ -62,7 +62,7 @@ export default async function PartnersPage() {
               </p>
             </div>
 
-            <SponsorsStrip className="mt-12" sponsors={sponsors} />
+            <SponsorsStrip className="mt-12" />
           </div>
         </section>
 

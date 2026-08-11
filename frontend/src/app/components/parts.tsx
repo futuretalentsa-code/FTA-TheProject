@@ -200,8 +200,8 @@ export function Reveal({
 }
 
 /* --------------------------------------------------------------------------
-   useParallax — translates an element by a fraction of scroll progress while
-   it is on screen. Transform only; rAF-throttled; disabled for reduced motion.
+useParallax — translates an element by a fraction of scroll progress while
+it is on screen. Transform only; rAF-throttled; disabled for reduced motion.
    -------------------------------------------------------------------------- */
 
 export function useParallax(strength = 0.12) {

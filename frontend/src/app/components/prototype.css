@@ -493,16 +493,39 @@
   background: var(--p-ink-edge);
 }
 
-[data-proto] .p-media img {
+[data-proto] .p-media img,
+[data-proto] .p-media video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
+/* Sponsor artwork shares one visual frame so differently shaped source files
+   remain proportional and sit on the same vertical center line. */
+[data-proto] .p-sponsor-logo {
+  display: block;
+  width: min(14rem, 70vw);
+  height: 6rem;
+  max-width: 14rem;
+  max-height: 6rem;
+  border-radius: 1rem;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* First Access and Nike have baked-in dark pixels instead of transparency.
+   Raising contrast pushes those pixels to black; screen blending then makes
+   black disappear into the section while keeping the light marks visible. */
+[data-proto] .p-sponsor-logo-blend {
+  filter: contrast(1.2);
+  mix-blend-mode: screen;
+}
+
 /* Photography sits slightly desaturated and cooled so gold stays the only
    saturated thing on the page. Hover restores it. */
-[data-proto] .p-media-tone img {
+[data-proto] .p-media-tone img,
+[data-proto] .p-media-tone video {
   filter: saturate(0.72) contrast(1.06) brightness(0.9);
   transition:
     filter 700ms var(--p-ease),
@@ -510,7 +533,9 @@
 }
 
 [data-proto] .p-media-hover:hover .p-media-tone img,
-[data-proto] .p-media-hover:focus-within .p-media-tone img {
+[data-proto] .p-media-hover:hover .p-media-tone video,
+[data-proto] .p-media-hover:focus-within .p-media-tone img,
+[data-proto] .p-media-hover:focus-within .p-media-tone video {
   filter: saturate(1) contrast(1.02) brightness(1);
   transform: scale(1.04);
 }

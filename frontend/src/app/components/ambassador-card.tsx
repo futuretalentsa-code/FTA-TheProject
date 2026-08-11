@@ -1,9 +1,12 @@
+import Image, { type StaticImageData } from "next/image";
 import { Reveal } from "./parts";
 
 type AmbassadorCardProps = {
   ambassador: {
     name: string;
     initials: string;
+    image: StaticImageData;
+    imageAlt: string;
     role: string;
     bio: string;
   };
@@ -20,11 +23,16 @@ export function AmbassadorCard({
       delay={delay}
       className="group relative grid overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] shadow-[0_22px_70px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-all duration-500 ease-out hover:-translate-y-1 hover:border-fta-gold/35 hover:shadow-[0_28px_80px_rgba(205,164,90,0.09)] md:grid-cols-[minmax(230px,0.72fr)_minmax(0,1.28fr)]"
     >
-      <div className="relative flex min-h-[290px] items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_34%,rgba(205,164,90,0.23),rgba(255,255,255,0.035)_44%,transparent_72%)] md:min-h-[390px]">
-        <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(135deg,transparent_0%,transparent_48%,rgba(205,164,90,0.2)_49%,transparent_50%)] [background-size:24px_24px]" />
-        <span className="p-numeral relative text-[clamp(6rem,14vw,10rem)] text-white/[0.08] transition-all duration-500 ease-out group-hover:scale-105 group-hover:text-fta-gold/15">
-          {ambassador.initials}
-        </span>
+      <div className="relative min-h-[390px] overflow-hidden bg-white/[0.035] sm:min-h-[500px] md:min-h-[390px]">
+        <Image
+          src={ambassador.image}
+          alt={ambassador.imageAlt}
+          fill
+          placeholder="blur"
+          sizes="(min-width: 1280px) 370px, (min-width: 768px) 35vw, 100vw"
+          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
         <div className="absolute inset-y-0 right-0 hidden w-px bg-gradient-to-b from-transparent via-fta-gold/45 to-transparent md:block" />
       </div>
 
