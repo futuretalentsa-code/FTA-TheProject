@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import theAcademyImage from "@/assets/images/TheAcademy.png";
+import askFortrialImage from "@/assets/images/askfortrial.jpeg";
 import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
 import { Img, Reveal } from "./parts";
 import { HorizontalPrograms } from "./horizontal-programs";
-import { StackedFacilities } from "./stacked-facilities";
 import { AcademyStoryViewer } from "./story-viewer";
 import { usePublicData, type ContactInfo } from "./public-data";
 import {
@@ -36,7 +36,6 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
         <HorizontalPrograms />
         <EliteBand />
         <Venue />
-        <StackedFacilities />
         <Gallery />
         <Testimonials />
         <ContactCTA />
@@ -215,7 +214,13 @@ function EliteBand() {
     <section className="relative overflow-hidden" style={{ minHeight: "72vh" }}>
       <div className="absolute inset-0">
         <div className="p-media-tone h-full">
-          <Img photo={photos.keeperDive} sizes="100vw" className="h-full w-full object-cover" />
+          <Image
+            src={askFortrialImage}
+            alt="Future Talents Academy player ready for a trial"
+            sizes="100vw"
+            className="h-full w-full object-cover"
+            draggable={false}
+          />
         </div>
       </div>
       <div className="p-scrim p-scrim-band" />
@@ -302,7 +307,7 @@ function Gallery() {
   return (
     <Shell id="gallery">
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <SectionHead index="05" kicker="From the Pitch" title={<>Life at the academy</>} />
+        <SectionHead index="04" kicker="From the Pitch" title={<>Life at the academy</>} />
       </div>
       <a
         href={`https://instagram.com/${contact.instagram}`}

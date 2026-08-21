@@ -501,25 +501,91 @@
   object-fit: cover;
 }
 
-/* Sponsor artwork shares one visual frame so differently shaped source files
-   remain proportional and sit on the same vertical center line. */
-[data-proto] .p-sponsor-logo {
-  display: block;
-  width: min(14rem, 70vw);
-  height: 6rem;
-  max-width: 14rem;
-  max-height: 6rem;
-  border-radius: 1rem;
-  object-fit: contain;
-  object-position: center;
+/* Every sponsor gets an identical cell, so the strip reads as one set however
+   differently the source files are shaped. Sizing lives here rather than on the
+   markup because the text fallback in sponsors-strip.tsx shares the cell. */
+[data-proto] .p-sponsor-item {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  /* Both axes shrink together on small screens so the cell never gets narrower
+     than the widest logo canvas is tall (Nike's is 1.78:1). Below that ratio
+     `object-fit: contain` starts sizing off the width instead of the height,
+     and only some of the five would shrink — which is exactly the mismatched
+     look the scales exist to remove. */
+  width: min(11.5rem, 38vw);
+  height: min(5rem, 21vw);
+  color: #d9b760;
 }
 
-/* First Access and Nike have baked-in dark pixels instead of transparency.
-   Raising contrast pushes those pixels to black; screen blending then makes
-   black disappear into the section while keeping the light marks visible. */
+/* The frame clips, which is what lets a logo be scaled past its cell to
+   compensate for a padded source canvas (see `scale` in sponsors-strip.tsx)
+   without the overflow ever reaching a neighbour. */
+[data-proto] .p-sponsor-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+[data-proto] .p-sponsor-logo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  /* Drops the baked-in dark rectangles some files ship with straight into the
+     section: every mark in the strip is lighter than --p-ink-raised, so the
+     mark survives untouched while anything darker resolves to the backdrop.
+     Preferred over `screen`, which lifts First Access's dark navy field six
+     levels above the background and leaves a faint visible box.
+
+     This only works while nothing between here and the section background
+     isolates the blending group, so keep opacity, filter, transform, clip-path
+     and will-change off .p-sponsor-item and .p-sponsor-frame — any one of them
+     silently turns the blend into a no-op and the dark boxes come back. That is
+     why the opacity and hover lift below sit on the logo itself. */
+  mix-blend-mode: lighten;
+}
+
+[data-proto] .p-sponsor-logo,
+[data-proto] .p-sponsor-wordmark {
+  opacity: 0.7;
+  transform: translateY(var(--p-logo-lift, 0px)) scale(var(--p-logo-scale, 1));
+  transition:
+    opacity 500ms var(--p-ease),
+    transform 500ms var(--p-ease);
+}
+
+[data-proto] .p-sponsor-item:hover .p-sponsor-logo,
+[data-proto] .p-sponsor-item:hover .p-sponsor-wordmark,
+[data-proto] .p-sponsor-item:focus-within .p-sponsor-logo,
+[data-proto] .p-sponsor-item:focus-within .p-sponsor-wordmark {
+  --p-logo-lift: -4px;
+  opacity: 1;
+}
+
+/* First Access, Ludott. and Nike carry their marks on a solid dark rectangle
+   rather than transparency. First Access's is a dark navy, not black, so
+   crushing the contrast first pushes those near-black pixels to true black —
+   which `lighten` above then resolves to exactly the section background. */
 [data-proto] .p-sponsor-logo-blend {
   filter: contrast(1.2);
-  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-proto] .p-sponsor-logo,
+  [data-proto] .p-sponsor-wordmark {
+    transition: opacity 500ms var(--p-ease);
+  }
+
+  [data-proto] .p-sponsor-item:hover .p-sponsor-logo,
+  [data-proto] .p-sponsor-item:hover .p-sponsor-wordmark,
+  [data-proto] .p-sponsor-item:focus-within .p-sponsor-logo,
+  [data-proto] .p-sponsor-item:focus-within .p-sponsor-wordmark {
+    --p-logo-lift: 0px;
+  }
 }
 
 /* Photography sits slightly desaturated and cooled so gold stays the only
@@ -778,31 +844,4 @@
   flex: 1 1 auto;
   height: auto;
   min-height: 90px;
-}
-
-/* --- Stacked facility panels ----------------------------------------------- */
-
-[data-proto] .p-stack-viewport {
-  display: grid;
-  gap: 2px;
-}
-
-[data-proto] .p-stack-panel {
-  position: relative;
-  height: clamp(360px, 62vh, 620px);
-}
-
-[data-proto] .p-stack-viewport[data-pinned="true"] {
-  display: block;
-  position: relative;
-  height: 100svh;
-  overflow: hidden;
-  gap: 0;
-}
-
-[data-proto] .p-stack-viewport[data-pinned="true"] .p-stack-panel {
-  position: absolute;
-  inset: 0;
-  height: auto;
-  will-change: transform, opacity;
 }

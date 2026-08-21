@@ -6,14 +6,30 @@
  * component needs to be touched.
  */
 
+import type { StaticImageData } from "next/image";
 import islamSlimaniImage from "@/assets/images/IslamSlimani.jpg";
 import madjidBougherraImage from "@/assets/images/MadjidBougherra.jpg";
+import portrait1Image from "@/assets/images/portrait1.jpeg";
+import portrait2Image from "@/assets/images/portrait2.jpeg";
 
-export type Photo = {
-  id: string;
-  /** Alt text is part of the voice, not an accessibility afterthought. */
-  alt: string;
-};
+/**
+ * A photo is either a stand-in (Unsplash id) or a delivered client asset
+ * (a static import). Exactly one of the two — never both, never neither — so
+ * the resolver in `Img` can tell them apart without a flag.
+ */
+export type Photo =
+  | {
+      id: string;
+      src?: never;
+      /** Alt text is part of the voice, not an accessibility afterthought. */
+      alt: string;
+    }
+  | {
+      id?: never;
+      /** Imported, not a bare path, so next/image gets the intrinsic size. */
+      src: StaticImageData;
+      alt: string;
+    };
 
 export const photos = {
   hero: {
@@ -83,6 +99,18 @@ export const photos = {
   goalmouth: {
     id: "1644432501788-c3e823f12211",
     alt: "A young player standing alone in front of an empty net",
+  },
+
+  // Delivered client assets. Both come off the camera with an EXIF rotation
+  // flag (stored landscape, shot portrait); next/image's optimizer auto-orients
+  // them, so they must go through `Img` rather than a bare <img>.
+  portrait1: {
+    src: portrait1Image,
+    alt: "Two academy players in white and gold FTA tracksuits, seated for a studio portrait",
+  },
+  portrait2: {
+    src: portrait2Image,
+    alt: "An academy player in the black FTA match shirt, boots in hand, in front of the kit rail",
   },
 } as const satisfies Record<string, Photo>;
 
@@ -201,38 +229,6 @@ export const staffData = {
   ],
 } satisfies Record<"leadership" | "technical" | "specialists", StaffMember[]>;
 
-/**
- * Facility panels for the stacked scroll section. Deliberately described by
- * what the client actually has photographed — swap the ids for real assets and
- * add panels here; the component reads the array length, nothing is hardcoded.
- */
-export const facilities = [
-  {
-    index: "01",
-    name: "The Pitch",
-    caption: "Full-size grass, marked and maintained to league standard all season.",
-    photo: photos.venue,
-  },
-  {
-    index: "02",
-    name: "Floodlights",
-    caption: "Evening sessions run to the same standard as daylight training.",
-    photo: photos.cityPitch,
-  },
-  {
-    index: "03",
-    name: "The Touchline",
-    caption: "Coaching happens beside the play, close enough to correct in the moment.",
-    photo: photos.touchline,
-  },
-  {
-    index: "04",
-    name: "Matchday",
-    caption: "Squads line up on the same pitch they train on every week.",
-    photo: photos.squad,
-  },
-] as const;
-
 export const galleryItems = [
   { photo: photos.keeperGolden, caption: "Portraits", span: "wide" },
   { photo: photos.keeperBlur, caption: "DOFA League", span: "tall" },
@@ -297,13 +293,16 @@ export const navLinks = [
 ] as const;
 
 /**
- * Real academy sponsors. `mark` is a text stand-in for the logo — swap each for
- * the client's real logo asset (an <Img> or <Image>) when they arrive.
+ * Real academy sponsors, in the order the client wants them displayed. Each
+ * `name` keys the artwork in `sponsors-strip.tsx`; `mark` is the text stand-in
+ * that renders only if no logo is matched for that name.
  */
 export const sponsors = [
-  { name: "First Access Properties", mark: "FA", detail: "Properties" },
-  { name: "Nike", mark: "Nike", detail: "" },
   { name: "Funding Horizons", mark: "FH", detail: "" },
+  { name: "First Access Properties", mark: "FA", detail: "Properties" },
+  { name: "toga", mark: "toga", detail: "" },
+  { name: "Ludott.", mark: "Ludott.", detail: "" },
+  { name: "Nike", mark: "Nike", detail: "" },
 ] as const;
 
 export const ambassadors = [

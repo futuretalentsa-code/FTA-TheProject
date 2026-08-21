@@ -46,6 +46,29 @@ export function Img({
   eager?: boolean;
   className?: string;
 }) {
+  // Next 16 deprecates `priority`; eager + high fetchPriority is the
+  // documented replacement for an LCP image.
+  const loading = priority || eager ? "eager" : "lazy";
+  const fetchPriority = priority ? "high" : "auto";
+
+  // A delivered client asset. next/image reads the intrinsic size off the
+  // import, so no width/height hint is needed — and the optimizer calls
+  // sharp's .rotate(), which auto-orients EXIF-rotated camera files. That
+  // last part is why these belong here and not in a bare <img>.
+  if (photo.src) {
+    return (
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        sizes={sizes}
+        className={className}
+        loading={loading}
+        fetchPriority={fetchPriority}
+        draggable={false}
+      />
+    );
+  }
+
   return (
     <Image
       src={unsplash(photo.id)}
@@ -57,10 +80,8 @@ export function Img({
       height={1333}
       sizes={sizes}
       className={className}
-      // Next 16 deprecates `priority`; eager + high fetchPriority is the
-      // documented replacement for an LCP image.
-      loading={priority || eager ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : "auto"}
+      loading={loading}
+      fetchPriority={fetchPriority}
       draggable={false}
     />
   );

@@ -45,8 +45,8 @@ export const academyStoryGroups = [
     title: "Portraits",
     timestamp: "2h",
     slides: [
-      { id: "portrait-keeper", type: "image", photo: photos.keeperGolden },
-      { id: "portrait-huddle", type: "image", photo: photos.huddleWhite },
+      { id: "portrait-squad-seated", type: "image", photo: photos.portrait1 },
+      { id: "portrait-boots-rail", type: "image", photo: photos.portrait2 },
     ],
   },
   {
@@ -54,7 +54,12 @@ export const academyStoryGroups = [
     title: "DOFA League",
     timestamp: "4h",
     slides: [
-      { id: "dofa-goal", type: "image", photo: photos.keeperBlur },
+      {
+        id: "dofa-video",
+        type: "video",
+        src: "/videos/dofaleage.mp4",
+        alt: "DOFA League Highlights",
+      },
       { id: "dofa-match", type: "image", photo: photos.matchPlay },
     ],
   },
