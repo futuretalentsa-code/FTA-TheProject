@@ -57,7 +57,12 @@ export const academyStoryGroups = [
         src: "/videos/dofaleage.mp4",
         alt: "DOFA League Highlights",
       },
-      { id: "dofa-match", type: "image", photo: photos.matchPlay },
+      {
+        id: "dofa-video-2",
+        type: "video",
+        src: "/videos/DofaleageStorie.mp4",
+        alt: "DOFA League",
+      },
     ],
   },
   {
@@ -65,8 +70,18 @@ export const academyStoryGroups = [
     title: "Camp 24/25",
     timestamp: "8h",
     slides: [
-      { id: "camp-control", type: "image", photo: photos.closeControl },
-      { id: "camp-young", type: "image", photo: photos.littleOnes },
+      {
+        id: "camp-video-1",
+        type: "video",
+        src: "/videos/camp2425Storie.mp4",
+        alt: "Camp 24/25",
+      },
+      {
+        id: "camp-video-2",
+        type: "video",
+        src: "/videos/camp2425Storie2.mp4",
+        alt: "Camp 24/25",
+      },
     ],
   },
   {
@@ -74,8 +89,18 @@ export const academyStoryGroups = [
     title: "Bare Foot",
     timestamp: "12h",
     slides: [
-      { id: "bare-foot-gloves", type: "image", photo: photos.gloves },
-      { id: "bare-foot-touchline", type: "image", photo: photos.touchline },
+      {
+        id: "bare-foot-video-1",
+        type: "video",
+        src: "/videos/bareFootStorie.mp4",
+        alt: "Bare Foot",
+      },
+      {
+        id: "bare-foot-video-2",
+        type: "video",
+        src: "/videos/bareFootStorie2.mp4",
+        alt: "Bare Foot",
+      },
     ],
   },
   {
@@ -83,8 +108,18 @@ export const academyStoryGroups = [
     title: "YFL League",
     timestamp: "18h",
     slides: [
-      { id: "yfl-squad", type: "image", photo: photos.squad },
-      { id: "yfl-strike", type: "image", photo: photos.strike },
+      {
+        id: "yfl-video-1",
+        type: "video",
+        src: "/videos/YFLleagueStorie.mp4",
+        alt: "YFL League",
+      },
+      {
+        id: "yfl-video-2",
+        type: "video",
+        src: "/videos/YFLleagueStorie2.mp4",
+        alt: "YFL League",
+      },
     ],
   },
   {
@@ -98,7 +133,12 @@ export const academyStoryGroups = [
         src: "/videos/Beatchsession.mp4",
         alt: "Beach Sessions at Future Talents Academy",
       },
-      { id: "beach-goalmouth", type: "image", photo: photos.goalmouth },
+      {
+        id: "beach-video-2",
+        type: "video",
+        src: "/videos/beachSessionStorie2.mp4",
+        alt: "Beach Sessions",
+      },
     ],
   },
 ] as const satisfies readonly StoryGroup[];

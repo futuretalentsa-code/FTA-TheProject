@@ -3,6 +3,11 @@
    here, with no component touched. */
 
 import type { StaticImageData } from "next/image";
+import aboutActionImage from "@/assets/images/about1.png";
+import aboutDevelopingImage from "@/assets/images/about2.png";
+import aboutHappyFeetImage from "@/assets/images/aboutHappyFeet.jpg";
+import aboutProfileImage from "@/assets/images/aboutProfile.png";
+import aboutTalentDevImage from "@/assets/images/aboutTalentdevSession.png";
 import islamSlimaniImage from "@/assets/images/IslamSlimani.jpg";
 import madjidBougherraImage from "@/assets/images/MadjidBougherra.jpg";
 import portrait1Image from "@/assets/images/portrait1.jpeg";
@@ -102,6 +107,29 @@ export const photos = {
   portrait2: {
     src: portrait2Image,
     alt: "An academy player in the black FTA match shirt, boots in hand, in front of the kit rail",
+  },
+
+  // Delivered client assets for the About page, keyed by the slot they fill
+  // rather than their subject, so a re-shoot swaps the file and nothing else.
+  aboutAction: {
+    src: aboutActionImage,
+    alt: "A player volleying the ball mid-air on the training pitch, Dubai towers behind",
+  },
+  aboutDeveloping: {
+    src: aboutDevelopingImage,
+    alt: "Young players working a cone drill with their coach on the covered pitch",
+  },
+  aboutProfile: {
+    src: aboutProfileImage,
+    alt: "Two players dribbling through orange cones as a coach watches from the touchline",
+  },
+  aboutTalentDev: {
+    src: aboutTalentDevImage,
+    alt: "The squad lined up with their trophies and medals, Dubai skyline behind them",
+  },
+  aboutHappyFeet: {
+    src: aboutHappyFeetImage,
+    alt: "Academy players in FTA kit in the studio, the youngest seated at the centre",
   },
 } as const satisfies Record<string, Photo>;
 
@@ -289,6 +317,7 @@ export const sponsors = [
   { name: "toga", mark: "toga", detail: "" },
   { name: "Ludott.", mark: "Ludott.", detail: "" },
   { name: "Nike", mark: "Nike", detail: "" },
+  { name: "PS Studio", mark: "PS Studio", detail: "" },
 ] as const;
 
 export const ambassadors = [

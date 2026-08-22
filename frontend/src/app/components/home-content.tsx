@@ -386,7 +386,7 @@ function ContactCTA() {
           <div className="flex flex-col items-start gap-4 lg:items-end">
             <Link
               href="/book-trial"
-              className="inline-flex min-h-14 items-center justify-center rounded-full bg-fta-gold px-8 font-display text-sm font-bold uppercase tracking-[0.09em] text-black shadow-[0_16px_45px_rgba(205,164,90,0.18)] transition-all duration-500 ease-out hover:scale-[1.04] hover:brightness-110 hover:shadow-[0_20px_60px_rgba(205,164,90,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fta-gold focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d0c0b]"
+              className="inline-flex min-h-14 items-center justify-center rounded-none bg-fta-gold px-8 font-display text-sm font-bold uppercase tracking-[0.09em] text-black! shadow-[0_16px_45px_rgba(205,164,90,0.18)] transition-all duration-500 ease-out hover:scale-[1.04] hover:brightness-110 hover:shadow-[0_20px_60px_rgba(205,164,90,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fta-gold focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d0c0b]"
             >
               Book a free trial
             </Link>

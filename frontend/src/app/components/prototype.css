@@ -556,6 +556,17 @@
   filter: contrast(1.2);
 }
 
+/* Some marks ship as black line art on transparency. `lighten` keeps whichever
+   is brighter, so black ink loses to the section behind it and the cell renders
+   completely empty - not dim, gone. Inverting first turns the ink white so it
+   survives the blend, while the transparent field has no alpha to invert and
+   stays invisible. Filters run before blending, so the two compose in that order.
+   Mutually exclusive with .p-sponsor-logo-blend above: both set `filter`, and
+   the second rule would replace the first rather than add to it. */
+[data-proto] .p-sponsor-logo-invert {
+  filter: invert(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-proto] .p-sponsor-logo,
   [data-proto] .p-sponsor-wordmark {

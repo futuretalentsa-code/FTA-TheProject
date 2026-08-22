@@ -85,7 +85,7 @@ export default async function AboutPage() {
             <Reveal className="hidden aspect-[4/5] md:block" variant="mask">
               <ImagePlaceholder
                 label="Academy in action"
-                photo={photos.hero}
+                photo={photos.aboutAction}
                 className="h-full"
               />
             </Reveal>
@@ -108,7 +108,7 @@ export default async function AboutPage() {
             <Reveal className="aspect-[4/5]" variant="mask">
               <ImagePlaceholder
                 label="Players developing"
-                photo={photos.huddleWhite}
+                photo={photos.aboutDeveloping}
                 className="h-full"
               />
             </Reveal>
@@ -122,7 +122,7 @@ export default async function AboutPage() {
               <Reveal className="aspect-[16/10] lg:aspect-[4/3]" variant="mask">
                 <ImagePlaceholder
                   label="Our academy profile"
-                  photo={photos.touchline}
+                  photo={photos.aboutProfile}
                   className="h-full"
                 />
               </Reveal>
@@ -156,7 +156,7 @@ export default async function AboutPage() {
             <Reveal className="aspect-[16/6] min-h-[220px]" variant="mask">
               <ImagePlaceholder
                 label="Talent development session"
-                photo={photos.matchPlay}
+                photo={photos.aboutTalentDev}
                 className="h-full"
               />
             </Reveal>
@@ -217,7 +217,7 @@ export default async function AboutPage() {
                 <div className="flex flex-col gap-6">
                   <ImagePlaceholder
                     label="Happy Feet training"
-                    photo={photos.littleOnes}
+                    photo={photos.aboutHappyFeet}
                     className="aspect-[16/8]"
                   />
                   <p className="p-body text-white/70">
