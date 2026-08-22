@@ -1,10 +1,9 @@
 import { Schema, model, models, type HydratedDocument } from "mongoose";
 import { getNextSequence } from "./Counter";
 
-// Mirrors the client-approved trial-registration form exactly (see
-// src/app/components/trial-form.tsx). Fields the form does not collect are
-// intentionally absent. `status` and `notes` are here for the admin dashboard
-// workflow, not the public form.
+// Mirrors the client-approved trial form exactly (src/app/components/trial-form.tsx);
+// fields the form does not collect are intentionally absent. `status` and `notes`
+// belong to the dashboard workflow, not the public form.
 export type RegistrationStatus = "new" | "reviewing" | "approved" | "rejected" | "archived";
 
 const noteSchema = new Schema(
@@ -20,10 +19,8 @@ const registrationSchema = new Schema(
     // Human-readable id shown in the dashboard, e.g. REG-1042. Set on first save.
     reference: { type: String, unique: true },
 
-    // maxlength mirrors the caps in /api/registrations, and matches the shape
-    // ContactMessage already used. It is a second line of defence, not the first:
-    // the route rejects oversized input with a 400 before it reaches here. Only
-    // new writes are validated, so the pre-2026-07-22 records are untouched.
+    // maxlength mirrors the caps in /api/registrations - a second line of defence,
+    // not the first. Only new writes are validated.
     player: {
       fullName: { type: String, required: true, trim: true, maxlength: 120 },
       dob: { type: Date, required: true },

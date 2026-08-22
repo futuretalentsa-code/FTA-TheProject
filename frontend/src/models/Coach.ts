@@ -1,6 +1,6 @@
 import { Schema, model, models } from "mongoose";
 
-// A coach shown on the public Coaches section. `photoUrl` is optional — until
+// A coach shown on the public Coaches section. `photoUrl` is optional: until
 // the client provides real photos, the UI falls back to an initials avatar.
 const coachSchema = new Schema(
   {

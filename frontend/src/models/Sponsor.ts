@@ -1,6 +1,6 @@
 import { Schema, model, models } from "mongoose";
 
-// A sponsor / partner. `logoUrl` is optional — the UI shows a name-mark
+// A sponsor / partner. `logoUrl` is optional; the UI shows a name-mark
 // placeholder until the client provides real logos.
 const sponsorSchema = new Schema(
   {

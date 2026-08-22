@@ -17,14 +17,9 @@ import {
   tickerItems,
 } from "./content";
 
-/* ==========================================================================
-   Public marketing homepage — the redesigned public site.
-
-   The shared MarketingShell provides the [data-proto] styling scope, smooth
-   scroll, sticky header and footer — the same shell every marketing page uses,
-   and the only place [data-proto] is set. The dark/gold look never reaches the
-   admin dashboard or any other route.
-   ========================================================================== */
+/* The homepage. MarketingShell provides the [data-proto] styling scope, smooth
+   scroll, sticky header and footer, and is the only place [data-proto] is set, so
+   the dark/gold look never reaches the admin dashboard. */
 
 export function HomeContent({ contact }: { contact: ContactInfo }) {
   return (
@@ -44,7 +39,6 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
   );
 }
 
-/* -------------------------------------------------------------------------- */
 
 function SectionHead({
   index,
@@ -117,7 +111,6 @@ function Shell({
   );
 }
 
-/* --- Ticker ---------------------------------------------------------------- */
 
 function Ticker() {
   const loop = [...tickerItems, ...tickerItems];
@@ -144,7 +137,6 @@ function Ticker() {
   );
 }
 
-/* --- Academy (about) ------------------------------------------------------- */
 
 function Academy() {
   return (
@@ -207,7 +199,6 @@ function Academy() {
   );
 }
 
-/* --- Elite full-bleed band ------------------------------------------------- */
 
 function EliteBand() {
   return (
@@ -240,7 +231,7 @@ function EliteBand() {
         </Reveal>
         <div>
           {/* "Ask about trials" explains the process; it must NOT jump straight
-              to the form — /book-trial is the last step of that page, not this one. */}
+              to the form: /book-trial is the last step of that page, not this one. */}
           <Link href="/how-it-works" className="p-btn p-btn-primary">
             Ask about trials
           </Link>
@@ -250,7 +241,6 @@ function EliteBand() {
   );
 }
 
-/* --- Venue ----------------------------------------------------------------- */
 
 function Venue() {
   const { contact } = usePublicData();
@@ -300,7 +290,6 @@ function Venue() {
   );
 }
 
-/* --- Gallery --------------------------------------------------------------- */
 
 function Gallery() {
   const { contact } = usePublicData();
@@ -324,7 +313,6 @@ function Gallery() {
   );
 }
 
-/* --- Testimonials ---------------------------------------------------------- */
 
 function Testimonials() {
   return (
@@ -358,7 +346,6 @@ function Testimonials() {
   );
 }
 
-/* --- Contact CTA ----------------------------------------------------------- */
 
 function ContactCTA() {
   const { contact } = usePublicData();

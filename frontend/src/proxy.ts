@@ -19,13 +19,11 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   };
 
-  // Not signed in → only the login page is reachable.
   if (!session) {
     if (isLogin) return NextResponse.next();
     return to("/admin/login", pathname !== "/admin" ? `?next=${encodeURIComponent(pathname)}` : "");
   }
 
-  // Signed in but on the login page → send to the dashboard.
   if (isLogin) return to("/admin");
 
   // First-login password change is mandatory before anything else.

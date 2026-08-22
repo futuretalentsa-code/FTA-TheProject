@@ -1,6 +1,6 @@
 import { Schema, model, models } from "mongoose";
 
-// Singleton — one document holds the academy's public contact/identity info.
+// Singleton: one document holds the academy's public contact/identity info.
 // Read/written via findOneAndUpdate({}, …, { upsert: true }).
 const settingsSchema = new Schema(
   {

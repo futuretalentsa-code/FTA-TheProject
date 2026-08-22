@@ -28,7 +28,7 @@ export async function updateMessageStatusAction(formData: FormData) {
 }
 
 /**
- * Permanently remove a message. Mainly for clearing spam and test submissions —
+ * Permanently remove a message. Mainly for clearing spam and test submissions;
  * a real enquiry should be moved to "archived" instead, which keeps the record.
  */
 export async function deleteMessageAction(formData: FormData) {

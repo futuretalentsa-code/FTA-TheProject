@@ -39,10 +39,8 @@ export async function POST(request: Request) {
   if (newPassword.length < 8) {
     return Response.json({ error: "Password must be at least 8 characters." }, { status: 400 });
   }
-  // 72 is bcrypt's limit, not a style choice: it hashes only the first 72 bytes
-  // and silently ignores the rest, so accepting more would store a credential
-  // whose tail does nothing. Rejecting keeps what the admin typed and what
-  // actually authenticates them the same string.
+  // 72 is bcrypt's limit, not a style choice: it hashes only the first 72 bytes and
+  // ignores the rest, so a longer value would misrepresent what authenticates.
   if (newPassword.length > 72) {
     return Response.json({ error: "Password must be 72 characters or fewer." }, { status: 400 });
   }
@@ -60,9 +58,8 @@ export async function POST(request: Request) {
   }
 
   // Re-authenticate before rewriting the credential. A valid session alone is not
-  // enough: an unattended open dashboard would otherwise be one request away from
-  // permanent account takeover, since changing the password is what locks the real
-  // owner out. On the forced first-login pass the admin typed this a moment ago.
+  // enough: changing the password is what locks the real owner out, so an unattended
+  // dashboard would otherwise be one request from permanent takeover.
   if (!(await user.comparePassword(currentPassword))) {
     return Response.json({ error: "Your current password is incorrect." }, { status: 400 });
   }

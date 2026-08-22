@@ -12,7 +12,7 @@ type MongooseCache = {
 };
 
 // Cached on globalThis (not a module-level variable) so Next.js dev-mode hot
-// reload — which re-evaluates this module on every edit — reuses the same
+// reload, which re-evaluates this module on every edit, reuses the same
 // connection/in-flight promise instead of opening a new one per request.
 const globalForMongoose = globalThis as typeof globalThis & {
   mongooseCache?: MongooseCache;
@@ -28,7 +28,7 @@ globalForMongoose.mongooseCache = cache;
 export async function connectDatabase() {
   if (cache.connection) return cache.connection;
 
-  // Guarded by the throw above — MONGODB_URI is defined for the lifetime of
+  // Guarded by the throw above: MONGODB_URI is defined for the lifetime of
   // this module, TS just can't see that across the closure boundary.
   cache.promise ??= mongoose.connect(MONGODB_URI!);
   cache.connection = await cache.promise;

@@ -9,14 +9,10 @@ import { ScrollProgress, SmoothScroll } from "./parts";
 import { PublicDataProvider, type ContactInfo, type SponsorItem } from "./public-data";
 
 /**
- * The shared shell for every public marketing page: the [data-proto] styling
- * scope, smooth scroll + progress bar, the sticky header, and the footer. The
- * [data-proto] attribute lives ONLY here, so the dark/gold marketing look never
- * leaks into the admin dashboard or any other route.
- *
- * The pre-paint motion gate that sets [data-proto-motion] lives in the root
- * layout (app/layout.tsx) — it must not be a script inside this client
- * component, or React won't run it and the <html> mutation breaks hydration.
+ * The shared shell for every public marketing page. [data-proto] is set ONLY here,
+ * so the dark/gold marketing look never leaks into the dashboard. The pre-paint
+ * motion gate lives in the root layout, not in this client component: React would
+ * not run it early enough, and the <html> mutation would break hydration.
  */
 export function MarketingShell({
   children,

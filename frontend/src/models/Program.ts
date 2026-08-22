@@ -1,6 +1,6 @@
 import { Schema, model, models } from "mongoose";
 
-// A training program / age group (e.g. "Little Talents", ages 4–6). Managed in
+// A training program / age group (e.g. "Little Talents", ages 4-6). Managed in
 // the admin dashboard; `active` controls whether it would show on the public
 // site once the public pages read from the database.
 const programSchema = new Schema(

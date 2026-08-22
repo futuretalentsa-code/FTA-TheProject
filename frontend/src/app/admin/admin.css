@@ -1,8 +1,6 @@
-/* ==========================================================================
-   Admin dashboard design foundation. Tokens are the canonical values from the
+/* Admin dashboard design foundation. Tokens are the canonical values from the
    project DESIGN.md. Scoped under [data-admin] so the light workspace look is
-   fully isolated from the public site's [data-proto] dark theme.
-   ========================================================================== */
+   fully isolated from the public site's [data-proto] dark theme. */
 
 [data-admin] {
   --a-gold: #cda45a;
@@ -20,7 +18,7 @@
   --a-sb-border: rgba(247, 245, 240, 0.09);
   --a-border-soft: #efe9dc;
 
-  /* Semantic status palette (DESIGN.md) — separate from the gold accent. */
+  /* Semantic status palette (DESIGN.md), separate from the gold accent. */
   --a-blue: #3e6c9e;   --a-blue-t: #e8f0f7;
   --a-amber: #a66a1a;  --a-amber-t: #f6e9d0;
   --a-green: #3f7d4f;  --a-green-t: #e4f1e7;
@@ -36,7 +34,7 @@
   --a-radius-lg: 14px;
 
   /* Width of the work area. The topbar's inner row and the page content share it
-     so the Log out button lines up with the right edge of the cards below it —
+     so the Log out button lines up with the right edge of the cards below it;
      the topbar background still spans the full window. */
   --a-measure: 1560px;
 
@@ -172,11 +170,9 @@
   outline-offset: 2px;
 }
 
-/* ==========================================================================
-   Login — the one page an admin sees before the workspace loads.
+/* Login, the one page an admin sees before the workspace loads.
    Charcoal stage borrowed from the sidebar, cream card lifted off it. Static by
-   design: the only thing that moves anywhere here is the button's spinner.
-   ========================================================================== */
+   design: the only thing that moves anywhere here is the button's spinner. */
 [data-admin] .a-login {
   min-height: 100vh; display: grid; place-items: center; padding: 1.5rem;
   background:
@@ -200,7 +196,7 @@
 }
 [data-admin] .a-login-note { margin-top: 18px; text-align: center; font-size: 11.5px; letter-spacing: 0.4px; color: rgba(247, 245, 240, 0.4); }
 
-/* While a request is in flight the form locks, and the button stays legible —
+/* While a request is in flight the form locks, and the button stays legible:
    the default disabled dimming would half-hide the very thing being waited on. */
 [data-admin] .a-input:disabled { background: var(--a-sunken); color: var(--a-ink-muted); cursor: not-allowed; }
 [data-admin] .a-btn[aria-busy="true"] { opacity: 0.92; cursor: progress; }
@@ -210,9 +206,7 @@
 [data-admin] .a-spinner circle { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 44; stroke-dashoffset: 33; opacity: 0.9; }
 @keyframes a-spin { to { transform: rotate(360deg); } }
 
-/* ==========================================================================
-   Dashboard shell — sidebar + topbar + content
-   ========================================================================== */
+/* Dashboard shell: sidebar + topbar + content */
 [data-admin] .a-shell {
   display: grid;
   grid-template-columns: 244px 1fr;
@@ -291,7 +285,7 @@
 [data-admin] .a-chip.a { background: var(--a-amber-t); color: #835114; border-color: #ecdab5; } [data-admin] .a-chip.a .pd { background: var(--a-amber); }
 [data-admin] .a-chip.g { background: var(--a-green-t); color: #2f6a3d; border-color: #cfe6d4; } [data-admin] .a-chip.g .pd { background: var(--a-green); }
 
-/* Section divider on the Overview — keeps Registrations and Messages visibly
+/* Section divider on the Overview, keeping Registrations and Messages visibly
    separate areas rather than one mixed feed. The negative bottom margin pulls
    the heading onto the block it labels, against .a-content's 24px flex gap. */
 [data-admin] .a-group { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: -10px; padding-top: 14px; border-top: 1px solid var(--a-border); }
@@ -354,8 +348,8 @@
 [data-admin] .a-pill.approved { background: var(--a-green-t); color: #2f6a3d; } [data-admin] .a-pill.approved .pd { background: var(--a-green); }
 [data-admin] .a-pill.rejected { background: var(--a-red-t); color: #8f2f2f; } [data-admin] .a-pill.rejected .pd { background: var(--a-red); }
 [data-admin] .a-pill.archived { background: var(--a-gray-t); color: var(--a-gray); } [data-admin] .a-pill.archived .pd { background: var(--a-gray); }
-/* Contact-message statuses. Same semantics as the registration set — amber for
-   in-progress, green for done — reusing the existing tokens, not new colours. */
+/* Contact-message statuses. Same semantics as the registration set (amber for
+   in-progress, green for done), reusing the existing tokens, not new colours. */
 [data-admin] .a-pill.read { background: var(--a-amber-t); color: #835114; } [data-admin] .a-pill.read .pd { background: var(--a-amber); }
 [data-admin] .a-pill.replied { background: var(--a-green-t); color: #2f6a3d; } [data-admin] .a-pill.replied .pd { background: var(--a-green); }
 
@@ -370,7 +364,7 @@
 [data-admin] .a-tab:hover { border-color: #d3c9b2; }
 [data-admin] .a-tab.on { background: var(--a-ink); border-color: var(--a-ink); color: #fff; }
 
-/* List toolbar — status tabs on the left, search on the right. Wraps to two
+/* List toolbar: status tabs on the left, search on the right. Wraps to two
    rows on narrow screens, where the search takes the full width. */
 [data-admin] .a-listbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 [data-admin] .a-listbar .a-tabs { flex: 1 1 auto; }
@@ -387,7 +381,7 @@
 [data-admin] .a-search-clear svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 2.2; fill: none; }
 
 
-/* Bulk actions — appears only while rows are selected, so it sits above the
+/* Bulk actions, shown only while rows are selected, so it sits above the
    table rather than holding permanent space in the layout. */
 [data-admin] .a-bulkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; padding: 10px 14px; border: 1px solid var(--a-gold); border-radius: var(--a-radius-md); background: var(--a-gold-tint); }
 [data-admin] .a-bulkbar-count { font-family: var(--font-oswald), sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--a-ink); }
@@ -399,7 +393,7 @@
 [data-admin] .a-bulkbar-danger { border-color: #e3b5b5; color: var(--a-red); background: var(--a-card); }
 [data-admin] .a-bulkbar-danger:hover:not(:disabled) { background: var(--a-red-t); }
 
-/* Selection column — sized to the control so it never crowds the Player cell */
+/* Selection column, sized to the control so it never crowds the Player cell */
 [data-admin] .a-check-cell { width: 34px; padding-right: 0 !important; }
 [data-admin] .a-check { width: 15px; height: 15px; accent-color: var(--a-gold); cursor: pointer; vertical-align: middle; }
 

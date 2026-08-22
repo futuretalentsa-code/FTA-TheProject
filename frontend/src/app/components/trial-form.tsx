@@ -15,9 +15,9 @@ function calculateAge(dateOfBirth: string) {
   return age >= 0 ? String(age) : "";
 }
 
-/* The country code lives in its own select, so the number field is digits only.
-   A leading 0 is a national trunk prefix — it is never dialled internationally,
-   so it is dropped rather than sent on to the academy. */
+/* The country code lives in its own select, so the number field is digits only. A
+   leading 0 is a national trunk prefix, never dialled internationally, so it is
+   dropped rather than sent on to the academy. */
 function sanitizeNationalNumber(value: string) {
   return value.replace(/\D/g, "").replace(/^0+/, "");
 }
@@ -77,14 +77,13 @@ export function TrialForm() {
     const form = event.currentTarget;
     const data = new FormData(form);
 
-    // Map the form's field names to the API payload.
     const payload = {
       fullName: data.get("fullName"),
       dob: data.get("dateOfBirth"),
       age: data.get("age"),
       hasPreviousTeam: data.get("hasPreviousTeam"),
       teamName: data.get("teamName"),
-      // "Other" stores the word itself ("uncle"), not the literal "other" —
+      // "Other" stores the word itself ("uncle"), not the literal "other";
       // the dashboard shows this string as-is, and "Uncle" tells staff more.
       relationship:
         relationship === "other" ? otherRelationship.trim() : relationship,
@@ -129,13 +128,12 @@ export function TrialForm() {
   }
 
   return (
-    // The form is always visible — critical, interactive content is never gated
-    // behind a scroll-reveal (it can fail to fire and leave the page blank).
+    // Always visible: critical interactive content is never gated behind a
+    // scroll-reveal, which can fail to fire and leave the page blank.
     <form
       className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025] shadow-[0_28px_90px_rgba(0,0,0,0.22)] backdrop-blur-sm"
       onSubmit={handleSubmit}
     >
-      {/* Step 01 — player */}
         <fieldset style={{ padding: "clamp(1.5rem, 4vw, 2.75rem)", border: 0, margin: 0 }}>
           <legend className="sr-only">Player details</legend>
           <StepHead step="01" kicker="Registration" title="Player details" />
@@ -215,7 +213,6 @@ export function TrialForm() {
               </div>
             </fieldset>
 
-            {/* Conditional: previous team name */}
             <div
               className="grid md:col-span-2"
               style={{
@@ -242,7 +239,6 @@ export function TrialForm() {
           </div>
         </fieldset>
 
-        {/* Step 02 — guardian */}
         <fieldset
           style={{
             padding: "clamp(1.5rem, 4vw, 2.75rem)",
@@ -282,7 +278,6 @@ export function TrialForm() {
               </div>
             </fieldset>
 
-            {/* Conditional: how "other" relates to the player */}
             <div
               className="grid md:col-span-2"
               style={{
@@ -374,7 +369,6 @@ export function TrialForm() {
           </div>
         </fieldset>
 
-        {/* Submit */}
         <div style={{ padding: "clamp(1.5rem, 4vw, 2.75rem)", borderTop: "1px solid var(--p-hairline)" }}>
           {submit.phase === "success" && (
             <div

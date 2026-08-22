@@ -8,7 +8,7 @@ import { SessionHeartbeat } from "./session-heartbeat";
 
 export const runtime = "nodejs";
 
-/* The dashboard shell — sidebar + topbar — wraps every signed-in admin page.
+/* The dashboard shell (sidebar + topbar) wraps every signed-in admin page.
    Login and change-password live outside this route group, so they stay bare. */
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();

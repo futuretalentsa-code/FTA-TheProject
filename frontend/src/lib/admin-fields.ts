@@ -1,11 +1,8 @@
 /**
- * Field readers for the admin content actions (sponsors, coaches, programs,
- * settings). The public write routes bound every field they accept; these give
- * the admin forms the same property. With two trusted admins the caps are less
- * about malice than consistency — but an unbounded field is still one paste
- * away from a multi-megabyte document, and these forms feed the public site.
- *
- * Lives in lib/ for the same reason as bulk-ids.ts: a "use server" module may
+ * Field readers for the admin content actions. The public write routes bound every
+ * field they accept; these give the admin forms the same property. An unbounded
+ * field is one paste away from a multi-megabyte document, and these feed the public
+ * site. Lives in lib/ for the same reason as bulk-ids.ts: a "use server" module may
  * only export async functions, so it cannot host a plain helper.
  */
 
@@ -17,11 +14,9 @@ export function readText(formData: FormData, name: string, max: number): string 
 }
 
 /**
- * Read an optional URL field that the public site will re-render (sponsor
- * logos into <img src>, coach photos). Held to https:// because anything else
- * is either mixed content that breaks the page (http://) or a scheme that has
- * no business being stored at all (javascript:, data:). Blank stays allowed —
- * every caller treats "no URL yet" as "show the placeholder".
+ * An optional URL the public site will re-render into an <img src>. Held to https://
+ * because anything else is either mixed content that breaks the page or a scheme with
+ * no business being stored (javascript:, data:). Blank stays allowed.
  */
 export function readHttpsUrl(formData: FormData, name: string): string {
   const value = readText(formData, name, 500);

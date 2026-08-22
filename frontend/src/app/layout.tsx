@@ -22,26 +22,19 @@ export const metadata: Metadata = {
     "Structured football coaching for players aged 4 to 18 at Damac Hills, Dubai.",
 };
 
-/* Runs before paint on every page, so the public site's reveal animations have
-   their motion state resolved before first paint (no flash), while marking the
-   <html> element — which is why <html> carries suppressHydrationWarning. It only
-   affects [data-proto] [data-reveal] elements, so admin/other pages are inert.
+/* Runs before paint so the reveal animations have their motion state resolved
+   before first paint, by marking <html> - which is why it carries
+   suppressHydrationWarning. Only [data-proto] [data-reveal] elements are affected.
 
-   The gate also has to cover for React being late. Setting data-proto-motion
-   hides every [data-reveal] via CSS immediately, but only React can reveal them
-   again — so between first paint and hydration the page is deliberately blank,
-   and on a phone over a slow link that gap is seconds, not milliseconds. It
-   reads as "the headings never loaded".
-
-   So until MarketingShell marks data-proto-ready, this stands in for the Reveal
-   component: it marks anything actually in the viewport with data-shown, which
-   the stylesheet treats exactly like data-inview. Two reasons it works this way
-   rather than just dropping the gate. It keeps the animation — data-shown
-   triggers the same CSS transition, so content still wipes in instead of
-   snapping. And it keeps the system alive: reveals below the fold still animate
-   normally once React takes over, instead of being switched off for the rest of
-   the page load. data-shown is never written by React, so there is nothing for
-   hydration to disagree with. */
+   It also has to cover for React being late: setting data-proto-motion hides every
+   [data-reveal] immediately, but only React can reveal them again, so on a slow
+   link the page is deliberately blank for seconds and reads as "the headings never
+   loaded". Until MarketingShell marks data-proto-ready, this stands in for Reveal
+   and marks anything actually in the viewport with data-shown, which the stylesheet
+   treats like data-inview. Shaped this way rather than by dropping the gate so that
+   content still animates in, and so reveals below the fold keep working once React
+   arrives. data-shown is never written by React, so hydration has nothing to
+   disagree with. */
 const motionGate = `(function(){try{
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var el=document.documentElement;

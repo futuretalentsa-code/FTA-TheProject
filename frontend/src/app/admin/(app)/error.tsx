@@ -1,7 +1,7 @@
 "use client";
 
-/* Catches errors thrown while rendering any dashboard page — most often the
-   database being unreachable — and shows a calm, actionable screen instead of
+/* Catches errors thrown while rendering any dashboard page, most often the
+   database being unreachable, and shows a calm, actionable screen instead of
    a raw 500. */
 export default function DashboardError({ reset }: { error: Error; reset: () => void }) {
   return (

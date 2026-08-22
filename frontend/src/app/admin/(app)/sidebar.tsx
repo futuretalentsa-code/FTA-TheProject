@@ -7,8 +7,6 @@ import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 
 const POSITION_LABEL: Record<string, string> = { owner: "Academy Owner", head_coach: "Head Coach" };
 
-// Icons kept inline + consistent (1.7 stroke). Built pages link; the rest are
-// honestly marked "soon" until their models/pages exist.
 const ICONS: Record<string, React.ReactNode> = {
   overview: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
   registrations: (

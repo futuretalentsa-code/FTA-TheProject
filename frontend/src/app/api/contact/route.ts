@@ -5,12 +5,11 @@ import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 // Mongoose needs the Node runtime (it does not run on Edge).
 export const runtime = "nodejs";
 
-// Same ceiling as the trial form: enough for anyone with a genuine follow-up
-// question, far too little to flood the inbox or the free-tier cluster.
+// Enough for a genuine follow-up, far too little to flood the inbox.
 const WINDOW_MS = 60 * 60 * 1000;
 const SUBMIT_LIMIT = 5;
 
-// Backstop for the per-IP limit above — same reasoning as /api/registrations:
+// Backstop for the per-IP limit above, same reasoning as /api/registrations:
 // x-forwarded-for is client-influenced, a route-wide ceiling is not.
 const GLOBAL_LIMIT = 100;
 
@@ -25,17 +24,13 @@ const isNonEmptyString = (v: unknown): v is string =>
   typeof v === "string" && v.trim().length > 0;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// "+<dial code> <national number>" — the shape the country select + number field
-// submits, identical to the trial form's, so both collections store one format.
+// The shape the country select + number field submits, same as the trial form's.
 const PHONE_RE = /^\+\d{1,4} \d{4,14}$/;
 
 /**
- * Public endpoint — the contact form POSTs here. No auth (anyone can write in).
- *
- * Every rule the form enforces is enforced again here: the client-side `required`
- * attributes are UX, this handler is what actually protects the data. Lengths are
- * capped to match the schema's maxlength, so an oversized field is a clean 400
- * rather than a Mongoose ValidationError surfacing as a 500.
+ * Public endpoint - the contact form POSTs here, no auth. Every rule the form
+ * enforces is enforced again here, and lengths are capped to match the schema so an
+ * oversized field is a clean 400 rather than a Mongoose error surfacing as a 500.
  */
 export async function POST(request: Request) {
   const limit = rateLimit(`contact:${getClientIp(request)}`, SUBMIT_LIMIT, WINDOW_MS);
@@ -61,8 +56,7 @@ export async function POST(request: Request) {
   if (!isNonEmptyString(body.email) || !EMAIL_RE.test(body.email.trim()) || body.email.trim().length > 200)
     errors.push("A valid email is required.");
 
-  // Optional field: absent or blank is fine, but a number that IS given has to
-  // be the canonical shape — the form cannot produce anything else.
+  // Optional, but a number that IS given has to be the canonical shape.
   const phone = isNonEmptyString(body.phone) ? body.phone.trim() : "";
   if (phone && !PHONE_RE.test(phone))
     errors.push("A valid phone number is required (country code, then the number).");
@@ -95,7 +89,7 @@ export async function POST(request: Request) {
 
     return Response.json({ ok: true }, { status: 201 });
   } catch (err) {
-    // Message only — the error object would carry the sender's details into the log.
+    // Message only: the error object would carry the sender's details into the log.
     console.error("Failed to save contact message:", err instanceof Error ? err.message : "unknown error");
     return Response.json(
       { error: "Could not send your message. Please try again." },

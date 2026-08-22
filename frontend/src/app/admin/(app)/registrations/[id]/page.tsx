@@ -19,7 +19,6 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
         ← All registrations
       </Link>
 
-      {/* Header */}
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 }}>
         <Avatar name={reg.player.fullName} size={48} />
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -32,7 +31,6 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
       </div>
 
       <div className="a-detail-grid">
-        {/* Left: details */}
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <section className="a-panel" style={{ padding: "6px 20px 8px" }}>
             <div className="a-panel-h" style={{ padding: "12px 0 4px" }}>
@@ -57,7 +55,6 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
           </section>
         </div>
 
-        {/* Right: actions + notes */}
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <section className="a-panel" style={{ padding: "16px 18px" }}>
             <span className="a-label">Status</span>

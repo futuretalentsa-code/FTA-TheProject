@@ -4,19 +4,9 @@ import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 
 /**
- * Keeps the dashboard live. Every `intervalMs` it calls router.refresh(), which
- * re-runs the server components for the current route and merges the new data
- * in — without a full navigation, and without discarding client state such as
- * an in-progress bulk selection or the scroll position.
- *
- * Two courtesies:
- *  - Polling pauses while the tab is hidden (no point querying a tab nobody is
- *    looking at), and fires once immediately when it becomes visible again, so
- *    coming back to the tab shows current data at once rather than after a wait.
- *  - It skips a tick while a refresh is still in flight, so a slow response can
- *    never stack requests.
- *
- * Renders nothing.
+ * Keeps the dashboard live: router.refresh() re-runs the route's server components
+ * and merges fresh data without a navigation, so client state (scroll, an in-progress
+ * bulk selection) survives. Paused on a hidden tab and fired once on re-focus.
  */
 export function AutoRefresh({ intervalMs = 20000 }: { intervalMs?: number }) {
   const router = useRouter();
@@ -29,8 +19,8 @@ export function AutoRefresh({ intervalMs = 20000 }: { intervalMs?: number }) {
       try {
         router.refresh();
       } finally {
-        // router.refresh() is fire-and-forget; the guard is really just a
-        // one-tick debounce against overlapping timers, released next frame.
+        // router.refresh() is fire-and-forget; this guard is a one-tick debounce
+        // against overlapping timers.
         setTimeout(() => {
           inFlight.current = false;
         }, 0);

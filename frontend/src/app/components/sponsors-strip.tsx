@@ -17,39 +17,27 @@ type SponsorArt = {
   darkField?: boolean;
 };
 
-/** Width of one sponsor cell at its widest — keep in sync with `.p-sponsor-item`. */
+/** Width of one sponsor cell at its widest; keep in sync with `.p-sponsor-item`. */
 const CELL_WIDTH = 184;
 
 /**
  * Artwork for the sponsors we ship locally, keyed by the `name` in `content.ts`.
  *
- * `scale` is what makes the five read as one set. Each file wraps its mark in a
- * different amount of dead canvas — Funding Horizons fills 82% of its height,
- * Ludott. only 15% — so the shared cell plus `object-fit: contain` sizes the
- * *canvas* uniformly and leaves the *marks* ranging from 118x66 down to 47x12.
- * These scales size the artwork instead of the file it arrived in.
+ * `scale` is what makes the five read as one set: each file wraps its mark in a
+ * different amount of dead canvas, so `object-fit: contain` sizes the *canvas*
+ * uniformly and leaves the marks ranging from 118x66 down to 47x12. These sizes
+ * the artwork instead.
  *
- * They are not a single formula. Normalising every mark to the same optical
- * area was tried first and it shrinks the two stacked lockups: Funding Horizons
- * and First Access each carry three tiers of type, so matching a one-line
- * wordmark on area leaves their smallest tier illegible. Single-line marks
- * (toga, Ludott., the Nike swoosh) are therefore sized to a ~37px cap height,
- * and the stacked lockups are allowed to run taller and wider until they nearly
- * fill the cell.
+ * Not one formula. Normalising every mark to equal optical area was tried and it
+ * shrinks the two stacked lockups (Funding Horizons, First Access) until their
+ * smallest tier is illegible, so single-line marks are sized to a ~37px cap height
+ * and the stacked ones are allowed to run taller.
  *
- * Each scale has a hard ceiling, and overshooting it clips the mark rather than
- * shrinking it — Ludott. lost its final full stop on phones at 3.2. The cell is
- * narrowest, relative to its height, at 1.81:1, so the artwork only stays
- * inside it while
- *
- *     scale <= 1.81 * canvasHeight / artworkWidth
- *
- * which is 1.22 here for Funding Horizons, 2.17 for First Access, 1.81 for
- * toga, 3.07 for Ludott. and 1.73 for Nike. The values below sit under those.
- *
- * They describe the specific file, so re-derive them if an asset is ever
- * replaced. The frame clips anything a scale pushes past the cell, so a stale
- * value can never disturb a neighbour.
+ * Overshooting clips the mark rather than shrinking it - Ludott. lost its final
+ * full stop on phones at 3.2. The cell is narrowest at 1.81:1, so a scale only
+ * stays inside it while scale <= 1.81 * canvasHeight / artworkWidth. The values
+ * below sit under that, and describe the specific file: re-derive them if an
+ * asset is ever replaced.
  */
 const sponsorLogos: Record<string, SponsorArt> = {
   "Funding Horizons": { image: fundingHorizonsLogo, scale: 1 },
@@ -87,7 +75,7 @@ function SponsorMark({ sponsor }: { sponsor: SponsorItem }) {
     );
   }
 
-  // Short marks (FA, YAY) render big; longer names render as a smaller wordmark.
+  // Short marks render big; longer names render as a smaller wordmark.
   const isShort = sponsor.mark.length <= 5 && !sponsor.mark.includes(" ");
   return (
     <span aria-hidden="true" className="p-sponsor-wordmark flex items-center gap-3">
@@ -117,11 +105,9 @@ export function SponsorsStrip({
   sponsors?: SponsorItem[];
 }) {
   return (
-    // The max-widths are what keep the wrap tidy: uncapped, five 184px cells
-    // break 4+1 through the middle sizes, which reads as an accident rather
-    // than a layout. Capping the row forces 2+2+1 on phones and 3+2 from tablet
-    // up, then releases at xl — the first width where all five fit on one line
-    // without squeezing the cell below the size the logos need.
+    // The max-widths are what keep the wrap tidy: uncapped, five 184px cells break
+    // 4+1 through the middle sizes, which reads as an accident. Capping the row
+    // forces 2+2+1 on phones and 3+2 from tablet up, releasing at xl.
     <div
       aria-label="Future Talents Academy sponsors"
       className={`mx-auto flex max-w-[26rem] flex-wrap items-center justify-center gap-x-6 gap-y-10 sm:max-w-[44rem] sm:gap-x-10 xl:max-w-none xl:gap-x-14 ${className}`}

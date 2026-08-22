@@ -11,20 +11,13 @@ import {
 } from "react";
 
 /**
- * Row selection for an admin list table — shared by Registrations and Messages.
+ * Row selection for an admin list table, shared by Registrations and Messages.
  *
- * The provider is a Client Component but the table rows stay server-rendered —
- * they are passed through as `children`, and only the checkboxes themselves are
- * client islands reading this context.
- *
- * Deliberately no <form>: the per-row Delete control is already a form, and
- * wrapping the table in another one would nest forms, which is invalid HTML and
- * breaks submission. The bulk bar calls the server actions directly instead,
- * building FormData by hand.
- *
- * The actions arrive as props rather than imports so one component serves both
- * lists; server actions are passed by reference from the server page, which is
- * also what keeps the collection's Mongoose imports out of this bundle.
+ * The rows stay server-rendered and pass through as `children`; only the checkboxes
+ * are client islands. Deliberately no <form> around the table: the per-row Delete is
+ * already a form and nesting forms is invalid HTML, so the bar builds FormData by
+ * hand. The actions arrive as props rather than imports, which is what lets one
+ * component serve both lists and keeps each one's Mongoose imports out of this bundle.
  */
 type BulkAction = (formData: FormData) => Promise<void>;
 type SelectionValue = {
@@ -50,9 +43,8 @@ export function SelectionProvider({
   children,
 }: {
   pageIds: string[];
-  /* Passed in from the server page. Importing REGISTRATION_STATUSES here would
-     reach into registrations-data.ts, which imports Mongoose — and pull the
-     whole MongoDB driver into the browser bundle. */
+  /* Passed in from the server page: importing REGISTRATION_STATUSES here would drag
+     Mongoose, and the whole MongoDB driver, into the browser bundle. */
   statuses: readonly string[];
   /** Singular name of a row, for the delete confirmation ("registration"). */
   noun: string;
@@ -64,10 +56,8 @@ export function SelectionProvider({
   const [isPending, startTransition] = useTransition();
   const [status, setStatus] = useState<string>(statuses[0] ?? "");
 
-  // Rows change under us — a status filter, a search, or a bulk delete. Reset the
-  // selection so the count can never describe rows that are no longer on screen.
-  // Adjusted during render rather than in an effect: React re-runs this component
-  // immediately with the new state, before anything is painted or children run.
+  // Rows change under us on a filter, a search or a bulk delete. Adjusted during
+  // render rather than in an effect, which eslint's set-state-in-effect rejects.
   const pageKey = pageIds.join(",");
   const [lastPageKey, setLastPageKey] = useState(pageKey);
   if (lastPageKey !== pageKey) {
@@ -179,7 +169,7 @@ export function RowCheckbox({ id, label }: { id: string; label: string }) {
   );
 }
 
-/** Header checkbox — selects or clears every row currently on the page. */
+/** Header checkbox: selects or clears every row currently on the page. */
 export function SelectAllCheckbox({ pageIds }: { pageIds: string[] }) {
   const { selected, toggle } = useSelection();
   const ref = useRef<HTMLInputElement>(null);
@@ -188,7 +178,7 @@ export function SelectAllCheckbox({ pageIds }: { pageIds: string[] }) {
   const all = pageIds.length > 0 && onPage === pageIds.length;
   const some = onPage > 0 && !all;
 
-  // "Partially selected" has no HTML attribute — it can only be set on the DOM node.
+  // "Partially selected" has no HTML attribute; it can only be set on the DOM node.
   useEffect(() => {
     if (ref.current) ref.current.indeterminate = some;
   }, [some]);

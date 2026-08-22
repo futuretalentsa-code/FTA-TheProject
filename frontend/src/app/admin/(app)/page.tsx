@@ -17,7 +17,7 @@ export default async function OverviewPage() {
   const session = await getSession();
   const firstName = (session?.name ?? "").split(/\s+/)[0] || "there";
   const now = new Date();
-  // Two independent collections — no reason to wait for one before starting the other.
+  // Two independent collections, so no reason to wait for one before starting the other.
   const [data, mail] = await Promise.all([getOverview(now), getMessagesOverview(now)]);
 
   const dateLabel = now.toLocaleDateString("en-GB", {
@@ -28,7 +28,6 @@ export default async function OverviewPage() {
 
   return (
     <>
-      {/* Greeting */}
       <div className="a-hello">
         <div>
           <h1>
@@ -68,7 +67,7 @@ export default async function OverviewPage() {
         </Link>
       </div>
 
-      {/* Attention — the registrations work queue */}
+      {/* The registrations work queue */}
       <section className="a-attn">
         <div className="a-attn-top">
           <span className="badge">
@@ -102,7 +101,6 @@ export default async function OverviewPage() {
         )}
       </section>
 
-      {/* Registration metrics */}
       <div className="a-metrics">
         <Metric tone="t-blue" label="New registrations" value={data.counts.new} foot="Awaiting first review" icon={<path d="M12 5v14M5 12h14" />} />
         <Metric tone="t-amber" label="In review" value={data.counts.reviewing} foot="Being processed" icon={<path d="M12 3v9l6 3" />} />
@@ -110,7 +108,6 @@ export default async function OverviewPage() {
         <Metric tone="t-gold" label="Total registrations" value={data.total} foot={`${data.newThisWeek} in the last 7 days`} icon={<><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6" /></>} />
       </div>
 
-      {/* Recent registrations */}
       <section className="a-panel">
         <div className="a-panel-h">
           <h2>Recent registrations</h2>
@@ -149,7 +146,7 @@ export default async function OverviewPage() {
         </Link>
       </div>
 
-      {/* The inbox work queue — same shape as the registrations one above */}
+      {/* The inbox work queue, same shape as the registrations one above */}
       <section className="a-attn">
         <div className="a-attn-top">
           <span className="badge">
@@ -184,7 +181,6 @@ export default async function OverviewPage() {
         )}
       </section>
 
-      {/* Message metrics */}
       <div className="a-metrics">
         <Metric tone="t-blue" label="Unread messages" value={mail.counts.new} foot="Not opened yet" icon={<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>} />
         <Metric tone="t-amber" label="Read" value={mail.counts.read} foot="Opened, no reply sent" icon={<path d="M12 3v9l6 3" />} />
@@ -192,7 +188,6 @@ export default async function OverviewPage() {
         <Metric tone="t-gold" label="Total messages" value={mail.total} foot={`${mail.newThisWeek} in the last 7 days`} icon={<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />} />
       </div>
 
-      {/* Recent messages */}
       <section className="a-panel">
         <div className="a-panel-h">
           <h2>Recent messages</h2>
@@ -253,8 +248,6 @@ function Metric({
   );
 }
 
-// A table row that navigates to the detail page. Uses Link on each cell's content
-// via a wrapping <tr> with an onClick-free approach: the whole row is a link target.
 function RowLink({
   id,
   r,

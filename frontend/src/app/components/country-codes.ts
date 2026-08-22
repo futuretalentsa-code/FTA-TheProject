@@ -1,8 +1,8 @@
 /**
  * International dialling codes for the trial form's phone field.
  *
- * Keyed by ISO 3166-1 alpha-2 because dial codes are not unique — +1 covers
- * both the US and Canada, +7 both Russia and Kazakhstan — and <option> values
+ * Keyed by ISO 3166-1 alpha-2 because dial codes are not unique (+1 covers
+ * both the US and Canada, +7 both Russia and Kazakhstan) and <option> values
  * have to be distinct. The form stores `${dial} ${number}`.
  */
 export type Country = {

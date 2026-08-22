@@ -61,7 +61,7 @@ export function MessageStatusPill({ status }: { status: ContactMessageStatus }) 
   );
 }
 
-/** One-line preview of a message body — the full text lives on the detail page. */
+/** One-line preview of a message body; the full text lives on the detail page. */
 export function messagePreview(text: string, max = 90): string {
   const flat = text.replace(/\s+/g, " ").trim();
   return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;

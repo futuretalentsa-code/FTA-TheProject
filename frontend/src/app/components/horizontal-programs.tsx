@@ -17,21 +17,14 @@ const pathwayImages = [
   eliteImage,
 ];
 
-/* ==========================================================================
-   The pathway, read sideways.
+/* The pathway, read sideways: the viewport pins and the rail travels left, so four
+   cards occupy one composed screen instead of three of scrolling.
 
-   The vertical version of this section was four full-width rows — roughly
-   three screens of scrolling for four cards. Here the viewport pins and the
-   rail of cards travels left instead, so the same content occupies one
-   composed screen.
-
-   The layout is NOT pinned by default. `data-pinned` is written by GSAP once
-   the pinned animation is actually running, and the stylesheet keys the
-   full-height/overflow-hidden layout off that attribute. Without JS, without
-   GSAP, on mobile, or under reduced motion the rail stays a plain horizontal
-   swipe strip with every card reachable — the section can never end up with
-   content it is holding off-screen and no way to move it.
-   ========================================================================== */
+   The layout is NOT pinned by default. `data-pinned` is written by GSAP once the
+   animation is actually running, and the stylesheet keys the full-height layout off
+   that attribute. Without JS, on mobile or under reduced motion the rail stays a
+   plain swipe strip, so the section can never hold content off-screen with no way
+   to reach it. */
 
 export function HorizontalPrograms() {
   const root = useRef<HTMLElement>(null);
@@ -50,17 +43,16 @@ export function HorizontalPrograms() {
 
       const mm = gsap.matchMedia();
 
-      // Desktop only. A JS-driven pin cannot hold against iOS momentum
-      // scrolling, which runs on the compositor and delivers scroll events too
-      // late to keep the transform in step — the section just slides past and
-      // the scrub never advances. Phones get the swipe strip instead, which is
-      // the layout this component renders by default.
+      // Desktop only. A JS-driven pin cannot hold against iOS momentum scrolling,
+      // which runs on the compositor and delivers scroll events too late to keep
+      // the transform in step: the section slides past and the scrub never
+      // advances. Phones get the swipe strip this component renders by default.
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         view.dataset.pinned = "true";
 
-        // Read live rather than captured: invalidateOnRefresh re-runs these on
-        // every resize and after the image-load refresh, so a card that grows
-        // when its photo arrives still gets scrolled all the way through.
+        // Read live rather than captured: invalidateOnRefresh re-runs these on every
+        // resize and after the image-load refresh, so a card that grows when its
+        // photo arrives still gets scrolled all the way through.
         const distance = () => Math.max(0, track.scrollWidth - view.clientWidth);
 
         gsap.to(track, {

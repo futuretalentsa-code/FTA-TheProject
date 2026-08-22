@@ -85,7 +85,6 @@ export default async function HowItWorksPage() {
   return (
     <MarketingShell contact={contact}>
       <main>
-        {/* --- Intro ------------------------------------------------------ */}
         <section
           style={{
             paddingTop: "calc(76px + clamp(2.5rem, 7vw, 5rem))",
@@ -108,7 +107,6 @@ export default async function HowItWorksPage() {
           </div>
         </section>
 
-        {/* --- The four stages -------------------------------------------- */}
         <section style={{ background: "var(--p-ink-raised)", paddingBlock: "var(--p-bay)" }}>
           <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
             <Reveal as="h2" variant="mask" className="p-h2" style={{ maxWidth: "18ch" }}>
@@ -140,7 +138,6 @@ export default async function HowItWorksPage() {
           </div>
         </section>
 
-        {/* --- After the trial -------------------------------------------- */}
         <section style={{ paddingBlock: "var(--p-bay)" }}>
           <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
             <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
@@ -199,7 +196,6 @@ export default async function HowItWorksPage() {
           </div>
         </section>
 
-        {/* --- How to register + CTA --------------------------------------- */}
         <section style={{ background: "var(--p-ink-raised)", paddingBlock: "var(--p-bay)" }}>
           <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
             <div className="p-rule" style={{ maxWidth: 260, marginBottom: "1.5rem" }} />

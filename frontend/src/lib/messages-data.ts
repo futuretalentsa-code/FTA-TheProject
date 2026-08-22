@@ -53,7 +53,7 @@ function escapeRegex(input: string) {
 
 /**
  * Newest-first list, optionally filtered by status and/or a free-text term.
- * The body is searched too — staff look for "summer camp" as often as for a name.
+ * The body is searched too, since staff look for "summer camp" as often as for a name.
  */
 export async function listMessages(
   status?: ContactMessageStatus,
@@ -77,7 +77,7 @@ export type MessagesOverview = {
   counts: Record<ContactMessageStatus, number>;
   total: number;
   newThisWeek: number;
-  unanswered: MessageRow[]; // status "new", oldest first — the work queue
+  unanswered: MessageRow[]; // status "new", oldest first, the work queue
   recent: MessageRow[]; // latest few, any status
 };
 

@@ -1,11 +1,9 @@
-/* ==========================================================================
-   FTA prototype — scoped design system.
+/* FTA prototype: the scoped design system.
    Every selector is nested under [data-proto] so nothing here can reach the
-   live site, which shares the same global stylesheet.
-   ========================================================================== */
+   live site, which shares the same global stylesheet. */
 
 [data-proto] {
-  /* Ink ramp — deeper than the live site so photography reads as the light source */
+  /* Ink ramp, deeper than the live site so photography reads as the light source */
   --p-ink: #0a0908;
   --p-ink-raised: #121110;
   --p-ink-edge: #1c1a17;
@@ -21,20 +19,20 @@
 
   /* Modular scale, ~1.3 ratio. Display ceiling stays at 6rem.
      Min is tuned so the longest hero line ("Build your future.") clears a
-     360px viewport without overflowing — the viewport is part of the design. */
+     360px viewport without overflowing; the viewport is part of the design. */
   --p-display: clamp(2.3rem, 8.6vw, 6rem);
   --p-h2: clamp(2rem, 5.2vw, 3.6rem);
   --p-h3: clamp(1.15rem, 1.6vw, 1.4rem);
   --p-body: clamp(1rem, 0.95vw, 1.125rem);
   --p-meta: clamp(0.7rem, 0.78vw, 0.8rem);
 
-  /* Rhythm — deliberately two different section rates, not one uniform pad */
+  /* Rhythm: deliberately two different section rates, not one uniform pad */
   --p-bay: clamp(5.5rem, 11vw, 10rem);
   --p-bay-tight: clamp(3.5rem, 6vw, 5.5rem);
   --p-gutter: clamp(1.25rem, 4vw, 3.5rem);
   --p-max: 1400px;
 
-  /* Semantic z-scale — no arbitrary 9999 */
+  /* Semantic z-scale, no arbitrary 9999 */
   --z-base: 0;
   --z-media-overlay: 10;
   --z-sticky: 20;
@@ -54,9 +52,7 @@
   color: var(--p-on-gold);
 }
 
-/* --------------------------------------------------------------------------
-   Typography
-   -------------------------------------------------------------------------- */
+/* Typography */
 
 [data-proto] .p-display,
 [data-proto] .p-h2,
@@ -95,7 +91,7 @@
 }
 
 /* The one meta voice: wide-tracked small caps, tabular figures for real data.
-   Used for coordinates, ages and counts — never as a decorative section eyebrow. */
+   Used for coordinates, ages and counts, never as a decorative section eyebrow. */
 [data-proto] .p-meta {
   font-size: var(--p-meta);
   letter-spacing: 0.16em;
@@ -105,7 +101,7 @@
   color: var(--p-cream-50);
 }
 
-/* Squad-number numerals — the brand's signature display device */
+/* Squad-number numerals, the brand's signature display device */
 [data-proto] .p-numeral {
   font-family: var(--font-oswald), "Arial Narrow", sans-serif;
   font-weight: 700;
@@ -114,9 +110,7 @@
   letter-spacing: -0.04em;
 }
 
-/* --------------------------------------------------------------------------
-   Rules — the section-divider system that replaces the uppercase eyebrow
-   -------------------------------------------------------------------------- */
+/* Rules: the section-divider system that replaces the uppercase eyebrow */
 
 [data-proto] .p-rule {
   display: flex;
@@ -145,9 +139,7 @@
   );
 }
 
-/* --------------------------------------------------------------------------
-   Buttons
-   -------------------------------------------------------------------------- */
+/* Buttons */
 
 [data-proto] .p-btn {
   --btn-bg: transparent;
@@ -176,7 +168,7 @@
     border-color 420ms var(--p-ease);
 }
 
-/* Wipe fill — the hover reads as a stadium light sweeping across, not a tint */
+/* Wipe fill: the hover reads as a stadium light sweeping across, not a tint */
 [data-proto] .p-btn::before {
   content: "";
   position: absolute;
@@ -288,9 +280,7 @@
   transform: translateX(4px);
 }
 
-/* --------------------------------------------------------------------------
-   Forms — minimal transparent fields, hairline underline, gold on focus.
-   -------------------------------------------------------------------------- */
+/* Forms: minimal transparent fields, hairline underline, gold on focus. */
 
 [data-proto] .p-label {
   display: block;
@@ -336,7 +326,7 @@
   outline: none;
 }
 
-/* Phone field — dialling-code select + national number, sharing one baseline */
+/* Phone field: dialling-code select + national number, sharing one baseline */
 [data-proto] .p-phone-row {
   display: flex;
   align-items: stretch;
@@ -350,7 +340,7 @@
 
 /* A native <select> paints the same text closed and open. The options need full
    country names to stay findable, but the closed control only wants flag + code
-   — so the real select is laid transparent over a face that draws just that.
+   so the real select is laid transparent over a face that draws just that.
    Fixed width, so switching countries never nudges the number field. */
 [data-proto] .p-select-shell {
   position: relative;
@@ -368,7 +358,7 @@
   border-color: rgb(247 245 240 / 42%);
 }
 
-/* The select is invisible but still the focusable, keyboard-driven control —
+/* The select is invisible but still the focusable, keyboard-driven control,
    so the underline lights up from focus *within* the shell. */
 [data-proto] .p-select-shell:focus-within {
   border-color: var(--p-gold);
@@ -420,7 +410,7 @@
   color-scheme: dark;
 }
 
-/* The dropdown list itself is OS-rendered — these keep it off a white default */
+/* The dropdown list itself is OS-rendered, so these keep it off a white default */
 [data-proto] .p-select-native option {
   background: var(--p-ink-raised);
   color: var(--p-cream);
@@ -473,9 +463,7 @@
   background: var(--p-gold);
 }
 
-/* --------------------------------------------------------------------------
-   Focus — one visible treatment everywhere
-   -------------------------------------------------------------------------- */
+/* Focus: one visible treatment everywhere */
 
 [data-proto] :focus-visible {
   outline: 2px solid var(--p-gold);
@@ -483,9 +471,7 @@
   border-radius: 1px;
 }
 
-/* --------------------------------------------------------------------------
-   Media
-   -------------------------------------------------------------------------- */
+/* Media */
 
 [data-proto] .p-media {
   position: relative;
@@ -512,7 +498,7 @@
   /* Both axes shrink together on small screens so the cell never gets narrower
      than the widest logo canvas is tall (Nike's is 1.78:1). Below that ratio
      `object-fit: contain` starts sizing off the width instead of the height,
-     and only some of the five would shrink — which is exactly the mismatched
+     and only some of the five would shrink, which is exactly the mismatched
      look the scales exist to remove. */
   width: min(11.5rem, 38vw);
   height: min(5rem, 21vw);
@@ -535,17 +521,13 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  /* Drops the baked-in dark rectangles some files ship with straight into the
-     section: every mark in the strip is lighter than --p-ink-raised, so the
-     mark survives untouched while anything darker resolves to the backdrop.
-     Preferred over `screen`, which lifts First Access's dark navy field six
-     levels above the background and leaves a faint visible box.
-
-     This only works while nothing between here and the section background
-     isolates the blending group, so keep opacity, filter, transform, clip-path
-     and will-change off .p-sponsor-item and .p-sponsor-frame — any one of them
-     silently turns the blend into a no-op and the dark boxes come back. That is
-     why the opacity and hover lift below sit on the logo itself. */
+  /* Drops the dark rectangles some files ship with into the section: every mark
+     is lighter than --p-ink-raised, so it survives while anything darker resolves
+     to the backdrop. Only works while nothing between here and the section
+     background isolates the blending group, so keep opacity, filter, transform,
+     clip-path and will-change off .p-sponsor-item and .p-sponsor-frame - any one
+     silently makes the blend a no-op and the dark boxes come back. That is why
+     the opacity and hover lift below sit on the logo itself. */
   mix-blend-mode: lighten;
 }
 
@@ -568,7 +550,7 @@
 
 /* First Access, Ludott. and Nike carry their marks on a solid dark rectangle
    rather than transparency. First Access's is a dark navy, not black, so
-   crushing the contrast first pushes those near-black pixels to true black —
+   crushing the contrast first pushes those near-black pixels to true black,
    which `lighten` above then resolves to exactly the section background. */
 [data-proto] .p-sponsor-logo-blend {
   filter: contrast(1.2);
@@ -647,9 +629,7 @@
   );
 }
 
-/* --------------------------------------------------------------------------
-   Ticker
-   -------------------------------------------------------------------------- */
+/* Ticker */
 
 [data-proto] .p-ticker {
   display: flex;
@@ -670,12 +650,10 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Scroll reveals.
-   The DEFAULT state is fully visible — the hidden start state is only applied
+/* Scroll reveals.
+   The DEFAULT state is fully visible; the hidden start state is only applied
    once JS has confirmed motion is wanted (see the head script in layout.tsx).
-   No JS, a headless renderer, or reduced-motion all render the finished page.
-   -------------------------------------------------------------------------- */
+   No JS, a headless renderer, or reduced-motion all render the finished page. */
 
 [data-proto-motion="on"] [data-reveal] {
   opacity: 0;
@@ -698,7 +676,7 @@
 
 /* The settled state clips OUTSIDE the border box, never flush to it. Display
    type here runs at line-height < 1, so the glyphs legitimately overflow their
-   own box — a flush inset(0 0 0 0) shaved the bottom off round letters. The
+   own box: a flush inset(0 0 0 0) shaved the bottom off round letters. The
    negative insets keep the mask wipe interpolating (inset → inset) while
    guaranteeing nothing is ever cropped once revealed. */
 /* data-shown is the pre-hydration stand-in written by the head script in
@@ -710,9 +688,7 @@
   clip-path: inset(-0.5em -0.5em -0.5em -0.5em);
 }
 
-/* --------------------------------------------------------------------------
-   Reduced motion — everything resolves instantly to its final state
-   -------------------------------------------------------------------------- */
+/* Reduced motion: everything resolves instantly to its final state */
 
 @media (prefers-reduced-motion: reduce) {
   [data-proto] *,
@@ -733,18 +709,16 @@
   }
 }
 
-/* --------------------------------------------------------------------------
-   Scroll-driven sections (GSAP ScrollTrigger).
+/* Scroll-driven sections (GSAP ScrollTrigger).
 
    The DEFAULT layout of both sections is the one that works with no JS at all:
    the rail is a horizontal swipe strip, the facility panels are a plain column
    of images. GSAP writes data-pinned="true" only once its animation is live,
-   and everything below keys off that attribute — so a failed script, a blocked
+   and everything below keys off that attribute, so a failed script, a blocked
    bundle or reduced motion degrades to readable content rather than to a
-   viewport holding four cards it will never move.
-   -------------------------------------------------------------------------- */
+   viewport holding four cards it will never move. */
 
-/* --- Horizontal rail ------------------------------------------------------- */
+/* Horizontal rail */
 
 [data-proto] .p-hrail-viewport {
   overflow-x: auto;
@@ -838,7 +812,7 @@
 
 /* The photo absorbs whatever height the copy leaves instead of being given a
    fixed size. A pinned viewport clips, and a card that overflows it is the
-   exact failure this section exists to avoid — a phone in landscape has barely
+   exact failure this section exists to avoid: a phone in landscape has barely
    380px to work with, so nothing here may assume a tall window. */
 [data-proto] .p-hrail-viewport[data-pinned="true"] .p-hrail-figure {
   flex: 1 1 auto;

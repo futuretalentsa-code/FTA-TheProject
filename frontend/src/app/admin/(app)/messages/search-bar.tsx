@@ -21,7 +21,7 @@ export function MessagesSearch({
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    // On mount — and again once the URL catches up — these are equal, so this
+    // On mount, and again once the URL catches up, these are equal, so this
     // guard stops the effect from firing a redundant navigation.
     if (value === initialQuery) return;
 

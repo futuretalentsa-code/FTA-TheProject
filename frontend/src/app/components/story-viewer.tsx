@@ -35,10 +35,7 @@ export type StoryGroup = {
   slides: readonly StorySlide[];
 };
 
-/**
- * Example academy data. Each card is a story group and can contain any number
- * of image or video slides.
- */
+/* Example academy data: each card is a story group of image or video slides. */
 export const academyStoryGroups = [
   {
     id: "portraits",

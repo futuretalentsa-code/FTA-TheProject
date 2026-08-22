@@ -45,9 +45,8 @@ export function LoginForm() {
     }
   }
 
-  // Explicit Enter-to-submit. The native submit button already provides implicit
-  // submission, but it can be swallowed (some password managers capture Enter in
-  // the password field), so this guarantees it. requestSubmit() routes through
+  // Explicit Enter-to-submit: implicit submission can be swallowed (some password
+  // managers capture Enter in the password field). requestSubmit() routes through
   // onSubmit above, whose re-entrancy guard makes a double-fire a no-op.
   function onKeyDown(event: KeyboardEvent<HTMLFormElement>) {
     if (event.key === "Enter" && !submitting.current) {

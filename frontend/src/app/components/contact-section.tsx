@@ -11,10 +11,9 @@ const fieldClasses =
 const labelClasses =
   "block font-display text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45";
 
-/* The country code lives in its own select, so the number field is digits only.
-   A leading 0 is a national trunk prefix — it is never dialled internationally,
-   so it is dropped rather than sent on to the academy. (Same rule as the trial
-   form; kept identical so both forms store the same shape.) */
+/* The country code lives in its own select, so the number field is digits only. A
+   leading 0 is a national trunk prefix, never dialled internationally, so it is
+   dropped. Identical to the trial form's, so both store the same shape. */
 function sanitizeNationalNumber(value: string) {
   return value.replace(/\D/g, "").replace(/^0+/, "");
 }
@@ -75,9 +74,8 @@ export function ContactSection() {
         body: JSON.stringify({
           name: data.get("name"),
           email: data.get("email"),
-          // Rejoined here so the API and dashboard still see one phone string.
-          // The field is optional, so an empty number stays empty rather than
-          // being stored as a bare dialling code.
+          // Rejoined so the API and dashboard see one phone string. The field is
+          // optional, so an empty number stays empty, not a bare dialling code.
           phone: phone ? `${selectedCountry?.dial ?? ""} ${phone}` : "",
           message: data.get("message"),
         }),
@@ -89,14 +87,14 @@ export function ContactSection() {
         return;
       }
 
-      // form.reset() only clears uncontrolled fields — the phone pair is React
+      // form.reset() only clears uncontrolled fields, and the phone pair is React
       // state, so it has to be cleared explicitly or the number survives.
       form.reset();
       setPhone("");
       setCountryIso(DEFAULT_COUNTRY_ISO);
       setSubmitted(true);
     } catch {
-      // Network failure — the request never reached the route handler.
+      // Network failure: the request never reached the route handler.
       setError("Could not reach the server. Check your connection and try again.");
     } finally {
       setSending(false);
@@ -192,8 +190,8 @@ export function ContactSection() {
               </label>
             </div>
 
-            {/* Two controls, so this is a <div> with a bound <label> rather than
-                a wrapping <label> — the same structure the trial form uses. */}
+            {/* Two controls, so a <div> with a bound <label> rather than a wrapping
+                one - the same structure the trial form uses. */}
             <div className="grid gap-1">
               <label className={labelClasses} htmlFor="contactPhone">
                 Phone Number <span className="normal-case tracking-normal text-white/30">(optional)</span>

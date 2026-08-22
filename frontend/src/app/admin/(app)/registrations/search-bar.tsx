@@ -4,13 +4,10 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 /**
- * Search box for the registrations list. The term lives in the URL (?q=), so
- * the server component stays the single source of truth and any given search is
- * a shareable, back-button-able link. Typing is debounced so a query runs once
- * the parent stops typing, not once per keystroke.
- *
- * The current term and status arrive as props rather than via useSearchParams —
- * the Next docs prefer reading them from the page and passing them down.
+ * Search box for the registrations list. The term lives in the URL (?q=), so the
+ * server component stays the single source of truth and a search is a shareable,
+ * back-button-able link. The current values arrive as props rather than via
+ * useSearchParams, and typing is debounced.
  */
 export function RegistrationsSearch({
   initialQuery,
@@ -24,7 +21,7 @@ export function RegistrationsSearch({
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    // On mount — and again once the URL catches up — these are equal, so this
+    // On mount, and again once the URL catches up, these are equal, so this
     // guard stops the effect from firing a redundant navigation.
     if (value === initialQuery) return;
 

@@ -55,7 +55,7 @@ export async function getPublicSponsors(): Promise<SponsorItem[]> {
       logoUrl: d.logoUrl || undefined,
     }));
   } catch {
-    // DB unreachable — keep the site up with the hardcoded set.
+    // DB unreachable: keep the site up with the hardcoded set.
     return fallback;
   }
 }

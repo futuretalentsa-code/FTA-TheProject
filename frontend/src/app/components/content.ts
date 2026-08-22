@@ -1,10 +1,6 @@
-/**
- * Prototype content + art direction.
- *
- * Every `photo` value is a verified Unsplash photo ID standing in for a client
- * asset. Swapping one for a real academy photo is a one-line change here — no
- * component needs to be touched.
- */
+/* Prototype content and art direction. Every `photo` is a verified Unsplash id
+   standing in for a client asset; swapping in a real photo is a one-line change
+   here, with no component touched. */
 
 import type { StaticImageData } from "next/image";
 import islamSlimaniImage from "@/assets/images/IslamSlimani.jpg";
@@ -12,16 +8,12 @@ import madjidBougherraImage from "@/assets/images/MadjidBougherra.jpg";
 import portrait1Image from "@/assets/images/portrait1.jpeg";
 import portrait2Image from "@/assets/images/portrait2.jpeg";
 
-/**
- * A photo is either a stand-in (Unsplash id) or a delivered client asset
- * (a static import). Exactly one of the two — never both, never neither — so
- * the resolver in `Img` can tell them apart without a flag.
- */
+/* A photo is either a stand-in (Unsplash id) or a delivered client asset (a static
+   import) - exactly one of the two, so `Img` can tell them apart without a flag. */
 export type Photo =
   | {
       id: string;
       src?: never;
-      /** Alt text is part of the voice, not an accessibility afterthought. */
       alt: string;
     }
   | {
@@ -101,9 +93,8 @@ export const photos = {
     alt: "A young player standing alone in front of an empty net",
   },
 
-  // Delivered client assets. Both come off the camera with an EXIF rotation
-  // flag (stored landscape, shot portrait); next/image's optimizer auto-orients
-  // them, so they must go through `Img` rather than a bare <img>.
+  // Delivered client assets. Both carry an EXIF rotation flag (stored landscape,
+  // shot portrait), which next/image's optimizer honours and a bare <img> does not.
   portrait1: {
     src: portrait1Image,
     alt: "Two academy players in white and gold FTA tracksuits, seated for a studio portrait",
@@ -114,10 +105,8 @@ export const photos = {
   },
 } as const satisfies Record<string, Photo>;
 
-/**
- * The pathway is a genuine ordered sequence — 4 to 18, each stage feeding the
- * next — which is what earns it numbering. No other section is numbered.
- */
+/* The pathway is a genuine ordered sequence, 4 to 18, each stage feeding the next,
+   which is what earns it numbering. No other section is numbered. */
 export const pathway = [
   {
     step: "01",
@@ -292,11 +281,8 @@ export const navLinks = [
   ["Contact Us", "/contact"],
 ] as const;
 
-/**
- * Real academy sponsors, in the order the client wants them displayed. Each
- * `name` keys the artwork in `sponsors-strip.tsx`; `mark` is the text stand-in
- * that renders only if no logo is matched for that name.
- */
+/* Real academy sponsors, in the client's display order. `name` keys the artwork in
+   sponsors-strip.tsx; `mark` is the text stand-in used when no logo matches. */
 export const sponsors = [
   { name: "Funding Horizons", mark: "FH", detail: "" },
   { name: "First Access Properties", mark: "FA", detail: "Properties" },

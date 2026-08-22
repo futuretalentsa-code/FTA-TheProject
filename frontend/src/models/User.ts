@@ -1,10 +1,9 @@
 import { Schema, model, models, type HydratedDocument } from "mongoose";
 import bcrypt from "bcryptjs";
 
-// Per admin-dashboard-content.md section 14: exactly two administrator
-// accounts are expected (owner + head coach), both with identical, complete
-// access. `position` is a display label only — it must never gate what a
-// user can do. There is no "staff" or restricted role in v1.
+// Exactly two administrator accounts are expected (owner + head coach), both with
+// identical, complete access. `position` is a display label only and must never gate
+// what a user can do; there is no restricted role.
 export type AdminPosition = "owner" | "head_coach";
 
 export interface UserDoc {

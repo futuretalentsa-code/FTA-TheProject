@@ -2,7 +2,7 @@ import Image from "next/image";
 import ftaLogo from "@/assets/icons/FTAlogo.jpg";
 import { ChangePasswordForm } from "./change-password-form";
 
-/* Same shell as the login page — an admin lands here straight from it on first
+/* Same shell as the login page: an admin lands here straight from it on first
    sign-in, so the two screens read as one step, not two different products. */
 export default function ChangePasswordPage() {
   return (

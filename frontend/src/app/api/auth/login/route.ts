@@ -12,12 +12,11 @@ export const runtime = "nodejs";
 // guessing run down but does not stop it; this does.
 const WINDOW_MS = 15 * 60 * 1000;
 const IP_LIMIT = 10; // one source, any account
-const EMAIL_LIMIT = 5; // one account, any source — the leg that spoofed IPs cannot dodge
+const EMAIL_LIMIT = 5; // one account, any source; the leg that spoofed IPs cannot dodge
 
-// Cost-12 hash of a random throwaway value nobody knows. An unknown email must
-// pay the same bcrypt bill as a wrong password: skipping the compare answers in
-// ~1ms instead of ~100ms, and that gap is a yes/no oracle for whether an address
-// has an account — the exact thing the identical 401 message exists to hide.
+// Cost-12 hash of a throwaway value. An unknown email must pay the same bcrypt bill
+// as a wrong password: skipping the compare answers in ~1ms instead of ~100ms, and
+// that gap is the yes/no oracle the identical 401 message exists to hide.
 const DUMMY_HASH = "$2b$12$mXRwIsTXmoeEOIgD.LTcNO4ZGqWOtf2ESJwEzmNDP/E9Yja2iYn8K";
 
 export async function POST(request: Request) {
@@ -54,7 +53,7 @@ export async function POST(request: Request) {
     await bcrypt.compare(password, DUMMY_HASH); // burn the same cost; result unused
   }
 
-  // Same message either way — never reveal whether the email exists.
+  // Same message either way: never reveal whether the email exists.
   if (!user || !ok) {
     return Response.json({ error: "Incorrect email or password." }, { status: 401 });
   }

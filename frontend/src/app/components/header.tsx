@@ -11,8 +11,8 @@ import { onLenisReady } from "./parts";
 
 const headerNavLinks = navLinks.filter(([label]) => label !== "Academy");
 
-/* Shared public header — fixed on every marketing page, with a translucent
-   background after scrolling and a full-screen mobile overlay. */
+/* Shared public header: fixed on every marketing page, translucent once scrolled,
+   with a full-screen mobile overlay. */
 export function ProtoHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -68,11 +68,10 @@ export function ProtoHeader() {
     };
   }, []);
 
-  // Holding the page still behind the open menu takes TWO locks. `overflow:
-  // hidden` only stops native scrolling — Lenis drives the page by calling
-  // scrollTo itself and scrolls straight through it (measured: the page ran
-  // 2475px → 3411px under an open menu). lenis.stop() is what actually holds
-  // it; the instance arrives asynchronously, hence onLenisReady.
+  // Holding the page still behind the open menu takes TWO locks. `overflow: hidden`
+  // only stops native scrolling; Lenis drives the page by calling scrollTo itself and
+  // runs straight through it (measured: 2475px to 3411px under an open menu). The
+  // instance arrives asynchronously, hence onLenisReady.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -100,10 +99,9 @@ export function ProtoHeader() {
         style={{
           zIndex: "var(--z-sticky)",
           transition: "background-color 400ms ease, border-color 400ms ease, backdrop-filter 400ms ease",
-          // Solid, never translucent, while the menu is open — at 78% the page
-          // slid visibly behind the logo row. The blur belongs to the
-          // scrolled-and-closed look only; see the containing-block note on the
-          // panel below for why it must be off whenever the menu is showing.
+          // Solid, never translucent, while the menu is open: at 78% the page slid
+          // visibly behind the logo row. See the containing-block note on the panel
+          // below for why the blur must be off whenever the menu is showing.
           backgroundColor: open ? "var(--p-ink)" : scrolled ? "rgb(10 9 8 / 78%)" : "transparent",
           borderBottom: `1px solid ${scrolled || open ? "var(--p-hairline)" : "transparent"}`,
           backdropFilter: scrolled && !open ? "blur(14px) saturate(1.4)" : "none",
@@ -200,19 +198,17 @@ export function ProtoHeader() {
         </div>
       </header>
 
-      {/* Mobile overlay — a SIBLING of <header>, deliberately, not a child.
+      {/* Mobile overlay - a SIBLING of <header>, deliberately, not a child.
 
-          A non-`none` backdrop-filter makes an element the containing block for
-          its position:fixed descendants. While this panel lived inside <header>,
-          opening the menu switched that blur on, so `top: 76 / bottom: 0` began
-          resolving against the header's own 77px box instead of the viewport:
-          the opaque panel collapsed to 40px tall and every menu link spilled out
-          over the page copy underneath. Outside the header, no ancestor filter
-          can trap it again.
+          A non-`none` backdrop-filter makes an element the containing block for its
+          position:fixed descendants. Inside <header>, opening the menu switched that
+          blur on, so `top: 76 / bottom: 0` resolved against the header's own 77px box
+          instead of the viewport: the panel collapsed to 40px tall and every link
+          spilled over the page copy. Outside the header, no ancestor filter can trap
+          it again.
 
-          `flex-col` is a class rather than an inline style for the same reason
-          the CTA above sits in a plain wrapper: an inline `display` outranks any
-          class, so `lg:hidden` could never actually hide this. */}
+          `flex-col` is a class, not an inline style: an inline `display` outranks any
+          class, so `lg:hidden` could never hide this. */}
       <div
         className="flex flex-col lg:hidden"
         style={{
@@ -223,16 +219,15 @@ export function ProtoHeader() {
           background: "var(--p-ink)",
           padding: "var(--p-gutter)",
           gap: "0.5rem",
-          // Short phones: the link stack can outgrow the panel, so let it scroll
-          // instead of running off the bottom edge, and keep that overscroll
-          // from reaching the locked page behind it.
+          // Short phones: let the link stack scroll instead of running off the
+          // bottom edge, and keep that overscroll off the locked page behind it.
           overflowY: "auto",
           overscrollBehavior: "contain",
           transform: open ? "translateY(0)" : "translateY(-8px)",
           opacity: open ? 1 : 0,
           pointerEvents: open ? "auto" : "none",
-          // Closed, it must leave the a11y tree and the tab order too, not just
-          // fade out. Delayed to the end of the transition so the exit still plays.
+          // Closed, it must leave the tab order too. Delayed to the end of the
+          // transition so the exit still plays.
           visibility: open ? "visible" : "hidden",
           transition:
             "opacity 360ms var(--p-ease), transform 360ms var(--p-ease), visibility 0s linear " +

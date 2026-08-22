@@ -26,7 +26,7 @@ export async function updateStatusAction(formData: FormData) {
 }
 
 /**
- * Permanently remove a registration. Mainly for clearing out test submissions —
+ * Permanently remove a registration. Mainly for clearing out test submissions;
  * real ones should be moved to "archived" instead, which keeps the record.
  */
 export async function deleteRegistrationAction(formData: FormData) {

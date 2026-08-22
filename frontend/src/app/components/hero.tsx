@@ -5,15 +5,10 @@ import Link from "next/link";
 import mainSectionImage from "@/assets/images/mainsection.jpeg";
 import { Reveal, useParallax } from "./parts";
 
-/* Hero — full-bleed floodlit photo, oversized display type cropping against
-the bottom edge, a gold marker rail down the side. The photo drifts on a
-parallax while the type holds.
-
-Motion here uses the same reveal mechanism as the rest of the page: the
-VISIBLE state is the CSS default, and the hidden start state only exists
-under [data-proto-motion="on"] once the browser has confirmed motion. No JS,
-a headless capture, or reduced-motion all paint the finished hero — content
-   is never gated on an animation clock advancing. */
+/* Motion here uses the same reveal mechanism as the rest of the page: the visible
+   state is the CSS default, and the hidden start state only exists under
+   [data-proto-motion="on"]. No JS, a headless capture or reduced motion all paint
+   the finished hero, so nothing is gated on an animation clock advancing. */
 export function Hero() {
   const photoRef = useParallax(0.16);
 
@@ -23,7 +18,7 @@ export function Hero() {
       style={{ paddingBottom: "clamp(2.5rem, 6vh, 5rem)" }}
       aria-label="Future Talents Academy"
     >
-      {/* Photo layer — scaled a touch so parallax never exposes an edge */}
+      {/* Scaled a touch so the parallax never exposes an edge */}
       <div
         // @ts-expect-error polymorphic ref
         ref={photoRef}
@@ -41,7 +36,6 @@ export function Hero() {
       </div>
       <div className="p-scrim p-scrim-hero" />
 
-      {/* Left marker rail */}
       <div
         className="absolute left-0 top-0 hidden h-full items-center md:flex"
         style={{ paddingLeft: "calc(var(--p-gutter) - 0.5rem)", zIndex: "var(--z-media-overlay)" }}
@@ -88,7 +82,7 @@ export function Hero() {
             className="block"
             style={{ color: "var(--p-gold)", marginTop: "0.16em" }}
           >
-            Talent ain't enough.
+            Talent ain&apos;t enough.
           </Reveal>
         </h1>
 
@@ -111,7 +105,6 @@ export function Hero() {
         </Reveal>
       </div>
 
-      {/* Scroll cue */}
       <div
         className="absolute bottom-6 right-0 hidden items-center gap-3 md:flex"
         style={{ paddingRight: "var(--p-gutter)", zIndex: "var(--z-media-overlay)" }}

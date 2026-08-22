@@ -1,9 +1,8 @@
 import { connectDatabase } from "@/lib/mongodb";
 import Registration, { type RegistrationStatus } from "@/models/Registration";
-// Note authors are `ref: "User"`. Nothing else in the dashboard's read path
-// touches the User model, so without this import the schema is unregistered on
-// the connection and populate() throws. Passed to populate() explicitly below
-// rather than imported for side effect alone, so bundling can never drop it.
+// Note authors are `ref: "User"`, and nothing else in the read path touches that
+// model, so without this the schema is unregistered and populate() throws. Passed to
+// populate() explicitly rather than imported for side effect, which bundling can drop.
 import User from "@/models/User";
 
 export const REGISTRATION_STATUSES: RegistrationStatus[] = [
@@ -74,9 +73,8 @@ function escapeRegex(input: string) {
 }
 
 /**
- * Newest-first list, optionally filtered by status and/or a free-text term.
- * The term is matched as a case-insensitive substring across the fields staff
- * actually search by — name, reference, email, phone, relationship.
+ * Newest-first list, optionally filtered by status and/or a free-text term, matched
+ * case-insensitively across name, reference, email, phone and relationship.
  */
 export async function listRegistrations(
   status?: RegistrationStatus,
@@ -131,7 +129,7 @@ export type Overview = {
   counts: Record<RegistrationStatus, number>;
   total: number;
   newThisWeek: number;
-  pending: RegistrationRow[]; // status "new", oldest first — the work queue
+  pending: RegistrationRow[]; // status "new", oldest first, the work queue
   recent: RegistrationRow[]; // latest few, any status
 };
 

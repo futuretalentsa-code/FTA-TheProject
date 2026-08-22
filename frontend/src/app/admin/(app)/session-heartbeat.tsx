@@ -6,20 +6,12 @@ import { useRouter } from "next/navigation";
 /**
  * Keeps the session alive only while a dashboard tab is genuinely open.
  *
- * Every `intervalMs` it POSTs to /api/auth/refresh, which re-issues the
- * short-lived (SESSION_IDLE) session token. The interval must stay comfortably
- * below SESSION_IDLE so a tab that is merely backgrounded — where browsers
- * throttle timers — still refreshes in time; that is why it pings regardless of
- * visibility (switching tabs must NOT log you out) rather than pausing on hidden
- * like the data poller does.
- *
- * When the window closes the pings stop, the token lapses within SESSION_IDLE,
- * and the next request (this heartbeat, the data poller, or a navigation) is
- * unauthenticated — the middleware then sends the browser to /admin/login. A 401
- * here short-circuits straight to login so a returning tab doesn't sit on a
- * stale, already-logged-out page.
- *
- * Renders nothing.
+ * POSTs /api/auth/refresh to re-issue the short-lived token. The interval must stay
+ * comfortably below SESSION_IDLE so a backgrounded tab, where browsers throttle
+ * timers, still refreshes in time - hence pinging regardless of visibility, since
+ * switching tabs must not log you out. Close the window and the pings stop, the
+ * token lapses, and the proxy sends the next request to /admin/login. A 401 here
+ * short-circuits there so a returning tab never sits on a logged-out page.
  */
 export function SessionHeartbeat({ intervalMs = 50000 }: { intervalMs?: number }) {
   const router = useRouter();
@@ -37,13 +29,13 @@ export function SessionHeartbeat({ intervalMs = 50000 }: { intervalMs?: number }
           router.replace("/admin/login");
         }
       } catch {
-        // Transient network error — leave the token to the next tick. A real
-        // outage past SESSION_IDLE lapses the session, which is acceptable.
+        // Transient network error; the next tick retries. A real outage past
+        // SESSION_IDLE lapses the session, which is acceptable.
       }
     }
 
-    // Slide immediately on mount so a tab restored just inside the idle window
-    // is extended at once, and one restored past it is bounced to login now.
+    // Slide immediately so a tab restored inside the idle window is extended at
+    // once, and one restored past it is bounced to login now.
     beat();
 
     const timer = setInterval(beat, intervalMs);

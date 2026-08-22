@@ -12,7 +12,7 @@ export async function updateSettings(formData: FormData) {
 
   // `website` stays a bare domain (the footer renders `https://${site}` and
   // prepending the scheme itself is what keeps that link https-only), and
-  // `instagram` is a handle, not a URL — so both are plain capped text here.
+  // `instagram` is a handle, not a URL, so both are plain capped text here.
   const data = {
     academyName: readText(formData, "academyName", 120),
     tagline: readText(formData, "tagline", 200),

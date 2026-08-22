@@ -6,16 +6,13 @@ import { getClientIp, rateLimit, tooManyRequests } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 
 // Anyone can post here, so the ceiling is what stops a script from filling the
-// dashboard — and the free-tier 512MB Atlas cluster — overnight. A family
-// enrolling several children stays well inside it.
+// dashboard, and the free-tier 512MB cluster, overnight.
 const WINDOW_MS = 60 * 60 * 1000;
 const SUBMIT_LIMIT = 5;
 
-// Backstop for the per-IP limit above: x-forwarded-for is ultimately
-// client-influenced, so a spoofer can mint fresh per-IP buckets — but no header
-// games get past a ceiling on the route itself. Sized far above any real hour
-// of sign-ups; its job is to bound what one flood can write to the free-tier
-// cluster, not to police individuals.
+// Backstop for the per-IP limit: x-forwarded-for is client-influenced, so a spoofer
+// can mint fresh per-IP buckets, but no header games get past a ceiling on the route
+// itself. Sized far above any real hour of sign-ups.
 const GLOBAL_LIMIT = 100;
 
 type Payload = {
@@ -33,13 +30,13 @@ const isNonEmptyString = (v: unknown): v is string =>
   typeof v === "string" && v.trim().length > 0;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-// "+<dial code> <national number>" — the shape the trial form submits.
+// "+<dial code> <national number>", the shape the trial form submits.
 const PHONE_RE = /^\+\d{1,4} \d{4,14}$/;
 
 /**
- * Public endpoint — the trial-registration form POSTs here. No auth (anyone can
- * submit a trial request). Validates the client-approved form's fields, then
- * stores one Registration with status "new" for the admin dashboard to triage.
+ * Public endpoint - the trial form POSTs here, no auth. Every rule the form enforces
+ * is enforced again below; the client-side checks are UX, this is what protects the
+ * data. Stores one Registration with status "new" for the dashboard to triage.
  */
 export async function POST(request: Request) {
   const limit = rateLimit(`registrations:${getClientIp(request)}`, SUBMIT_LIMIT, WINDOW_MS);
@@ -57,13 +54,10 @@ export async function POST(request: Request) {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  // Validate exactly the fields the form sends.
   const errors: string[] = [];
 
-  // Upper bounds mirror the schema's maxlength. Without them a single POST can
-  // store a multi-megabyte name, which is the cheapest way to fill a free-tier
-  // cluster; checking here also turns that into a clean 400 rather than a
-  // Mongoose ValidationError surfacing as a 500.
+  // Upper bounds mirror the schema's maxlength. Uncapped, one POST can store a
+  // multi-megabyte name; checking here also makes that a clean 400, not a 500.
   if (!isNonEmptyString(body.fullName) || body.fullName.trim().length > 120)
     errors.push("fullName is required (120 characters or fewer).");
 
@@ -80,8 +74,7 @@ export async function POST(request: Request) {
     body.hasPreviousTeam === "yes" ? true : body.hasPreviousTeam === "no" ? false : null;
   if (played === null) errors.push("hasPreviousTeam must be 'yes' or 'no'.");
 
-  // Free text now: "mom"/"dad" or whatever the "other" branch supplied
-  // ("uncle", "grandmother"). Bounded so it stays a label, not a paragraph.
+  // Free text: "mom"/"dad", or whatever the "other" branch supplied ("uncle").
   if (!isNonEmptyString(body.relationship) || body.relationship.trim().length > 40)
     errors.push("relationship is required (40 characters or fewer).");
   if (!isNonEmptyString(body.email) || !EMAIL_RE.test(body.email) || body.email.trim().length > 200)
@@ -105,9 +98,8 @@ export async function POST(request: Request) {
   try {
     await connectDatabase();
 
-    // Not captured: the reference is generated and stored (for admin triage) but
-    // deliberately not returned — it is internal, and its sequence would leak the
-    // registration count to anyone inspecting the response.
+    // Generated and stored for admin triage but deliberately not returned: the
+    // sequence would leak the registration count to anyone reading the response.
     await Registration.create({
       player: {
         fullName: (body.fullName as string).trim(),
@@ -129,8 +121,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: true }, { status: 201 });
   } catch (err) {
     // Message only, never the error object: a Mongoose ValidationError carries the
-    // rejected document, which would put a child's name, DOB, guardian email and
-    // phone into the host's plaintext process log.
+    // rejected document, which would put a child's details in the process log.
     console.error("Failed to save registration:", err instanceof Error ? err.message : "unknown error");
     return Response.json(
       { error: "Could not save your registration. Please try again." },

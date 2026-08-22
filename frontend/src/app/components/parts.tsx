@@ -6,24 +6,13 @@ import type { CSSProperties, ReactNode } from "react";
 import type Lenis from "lenis";
 import type { Photo } from "./content";
 
-/* --------------------------------------------------------------------------
-   Photo.
-
-   Served through next/image, which re-encodes to AVIF/WebP and resizes per
-   device from our own origin, so a phone downloads a fraction of the bytes a
-   hotlinked Unsplash original costs. Client assets drop in behind this same
-   component; only the resolver changes.
-
-   Two loading modes, and the difference matters:
-     priority — an LCP image. Eager AND high fetchPriority. The hero only.
-     eager    — load now, but do not compete with the hero for bandwidth. For
-                photos the browser cannot see coming: anything parked outside
-                the viewport by a transform (a horizontal rail card, a stacked
-                panel waiting below the fold). Native lazy loading keys off
-                viewport intersection, so those never start downloading until
-                they are animated in — which is exactly what an empty panel
-                sliding into frame looks like.
-   -------------------------------------------------------------------------- */
+/* Photo, served through next/image so a phone downloads a fraction of what a
+   hotlinked original costs. Two loading modes, and the difference matters:
+     priority - an LCP image (eager + high fetchPriority). The hero only.
+     eager    - load now without competing with the hero. For photos a transform
+                has parked outside the viewport: native lazy loading keys off
+                intersection, so those never start downloading until they
+                animate in, which looks exactly like an empty panel. */
 
 // One canonical source per photo; next/image derives the responsive set from
 // it. Must stay in sync with `images.remotePatterns[0].search` in next.config.
@@ -51,10 +40,8 @@ export function Img({
   const loading = priority || eager ? "eager" : "lazy";
   const fetchPriority = priority ? "high" : "auto";
 
-  // A delivered client asset. next/image reads the intrinsic size off the
-  // import, so no width/height hint is needed — and the optimizer calls
-  // sharp's .rotate(), which auto-orients EXIF-rotated camera files. That
-  // last part is why these belong here and not in a bare <img>.
+  // A delivered client asset: next/image reads the intrinsic size off the
+  // import, and the optimizer's sharp .rotate() auto-orients EXIF camera files.
   if (photo.src) {
     return (
       <Image
@@ -73,9 +60,7 @@ export function Img({
     <Image
       src={unsplash(photo.id)}
       alt={photo.alt}
-      // Intrinsic hint only — every call site sizes the box with
-      // `h-full w-full object-cover`, so these set the pre-load aspect ratio
-      // and nothing else.
+      // Intrinsic hint only; every call site sizes the box in CSS.
       width={2000}
       height={1333}
       sizes={sizes}
@@ -87,12 +72,9 @@ export function Img({
   );
 }
 
-/* --------------------------------------------------------------------------
-   Reveal — adds data-inview="true" when the element scrolls into view.
-   The finished (visible) state is the CSS default; the hidden start state only
-   exists while <html data-proto-motion="on">, so anything that can't animate
-   simply renders complete. See prototype.css and layout.tsx.
-   -------------------------------------------------------------------------- */
+/* Reveal - sets data-inview="true" when scrolled into view. The visible state is
+   the CSS default; the hidden start state exists only under
+   [data-proto-motion="on"], so anything that cannot animate renders complete. */
 
 export function Reveal({
   children,
@@ -112,10 +94,8 @@ export function Reveal({
   id?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
-  // Must match on server and client to avoid a hydration mismatch, so it starts
-  // false everywhere. This is safe because the hidden start state only exists
-  // under [data-proto-motion="on"], which is set client-side after JS confirms
-  // motion — until then the CSS default is fully visible regardless of inView.
+  // Starts false on server and client alike to avoid a hydration mismatch. Safe
+  // because the hidden start state only exists under [data-proto-motion="on"].
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -142,28 +122,15 @@ export function Reveal({
     io.observe(el);
 
     /**
-     * The observer alone is not trustworthy for content that is already on
-     * screen. The mask variant clips itself to zero height, and Chrome will not
-     * report a self-clipped element as intersecting — below the fold that is
-     * harmless (the first scroll re-evaluates every observer), but an element
-     * visible at load gets no such second chance and stays invisible until you
-     * refresh or switch tabs.
+     * The observer alone is not trustworthy for content already on screen: the
+     * mask variant clips itself to zero height, and Chrome will not report a
+     * self-clipped element as intersecting. Below the fold the first scroll
+     * re-evaluates it; at load it would stay invisible for good.
      *
-     * So measure the box ourselves: getBoundingClientRect() reports layout
-     * geometry, which clip-path does not affect. This only ever reveals things
-     * that are genuinely in the viewport, so scroll-reveal still works for
-     * everything below the fold.
-     *
-     * A single check at mount is not enough — two separate races beat it:
-     *   1. Before fonts and images settle the box can measure zero height, so
-     *      the element reads as off-screen.
-     *   2. On a client-side navigation the new page mounts BEFORE Next resets
-     *      the scroll position, so the element is measured against wherever the
-     *      previous page was scrolled to. (This is what left the /partners
-     *      heading blank on arrival but fine after navigating away and back.)
-     *
-     * So it keeps watching — next frame, shortly after, and on any scroll or
-     * resize — until the element is genuinely in the viewport, then stops.
+     * So measure the box instead - getBoundingClientRect() reads layout
+     * geometry, which clip-path does not affect. Re-checked until it resolves,
+     * because unsettled fonts and images measure zero height, and a client-side
+     * navigation mounts the page before Next resets the scroll position.
      */
     let settle = 0;
     let raf = 0;
@@ -193,8 +160,6 @@ export function Reveal({
     raf = requestAnimationFrame(() => {
       if (!revealIfOnScreen()) settle = window.setTimeout(revealIfOnScreen, 250);
     });
-    // Passive: these only read geometry. Both are removed the moment the element
-    // resolves, so a settled page carries no idle listeners.
     window.addEventListener("scroll", onViewportChange, { passive: true });
     window.addEventListener("resize", onViewportChange, { passive: true });
 
@@ -208,7 +173,7 @@ export function Reveal({
   return (
     <Comp
       id={id}
-      // @ts-expect-error — ref typing across the polymorphic tag union
+      // @ts-expect-error ref typing across the polymorphic tag union
       ref={ref}
       data-reveal={variant ?? ""}
       data-inview={inView ? "true" : "false"}
@@ -220,10 +185,8 @@ export function Reveal({
   );
 }
 
-/* --------------------------------------------------------------------------
-useParallax — translates an element by a fraction of scroll progress while
-it is on screen. Transform only; rAF-throttled; disabled for reduced motion.
-   -------------------------------------------------------------------------- */
+/* Translates an element by a fraction of scroll progress while it is on screen.
+   Transform only, rAF-throttled, off for reduced motion. */
 
 export function useParallax(strength = 0.12) {
   const ref = useRef<HTMLElement>(null);
@@ -271,16 +234,10 @@ export function useParallax(strength = 0.12) {
   return ref;
 }
 
-/* --------------------------------------------------------------------------
-   SmoothScroll — Lenis, mounted once. Off for reduced motion.
-
-   Lenis is created asynchronously (dynamic import) and lives behind reduced
-   motion, so anything that needs the live instance cannot simply read a getter
-   at mount — it has to wait. onLenisReady() is that wait: it fires now if the
-   instance already exists, otherwise as soon as SmoothScroll creates one, and
-   never fires at all when smooth scroll is off. GSAP's ScrollTrigger uses it to
-   stay in step with Lenis; nothing else here depends on GSAP.
-   -------------------------------------------------------------------------- */
+/* Lenis, mounted once, off for reduced motion. It is created asynchronously by
+   dynamic import, so a consumer cannot just read a getter at mount: onLenisReady
+   fires now if the instance exists, when SmoothScroll creates one, or never if
+   smooth scroll is off. ScrollTrigger uses it to stay in step with Lenis. */
 
 let lenisInstance: Lenis | null = null;
 const lenisWaiters = new Set<(lenis: Lenis) => void>();
@@ -330,10 +287,6 @@ export function SmoothScroll() {
 
   return null;
 }
-
-/* --------------------------------------------------------------------------
-   ScrollProgress — a thin gold bar tracking read position. position:fixed.
-   -------------------------------------------------------------------------- */
 
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
