@@ -33,7 +33,7 @@ export function Footer() {
             <div className="mt-1 flex gap-2.5">
               {[
                 [instagramLogo, `https://instagram.com/${contact.instagram}`, "Instagram"],
-                [twitterLogo, "#top", "X / Twitter"],
+                [twitterLogo, "https://www.tiktok.com/@futuretalents.academy", "Tiktok"],
               ].map(([src, href, label], i) => (
                 <a
                   key={i}
