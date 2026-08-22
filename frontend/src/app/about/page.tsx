@@ -221,7 +221,7 @@ export default async function AboutPage() {
                     className="aspect-[16/8]"
                   />
                   <p className="p-body text-white/70">
-                    The Developmental stage is the next level up and is suitable
+                    The Developmentale stage is the next level up and is suitable
                     for children aged 4-7 years of age. At this stage, students
                     are taught a variety of drills and practices that develop a
                     child&apos;s fundamental fine motor skills, such as balance,
