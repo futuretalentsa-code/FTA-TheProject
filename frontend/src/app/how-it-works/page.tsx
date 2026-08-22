@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "How Trials Work | Future Talents Academy",
   description:
-    "How a trial at Future Talents Academy works — from your registration, to the call, to the session itself, and what happens after it. Plus how to register.",
+    "How a trial at Future Talents Academy works, from your registration, to the call, to the session itself, and what happens after it. Plus how to register.",
 };
 
 /* The four stages between sending a registration and joining a group. */
@@ -26,19 +26,19 @@ const stages = [
     step: "02",
     title: "We read it",
     body:
-      "Every registration is read by the academy team — not filtered by a machine. We look at the player's age and experience to work out which group and which session would actually suit them.",
+      "Every registration is read by the academy team, not filtered by a machine. We look at the player's age and experience to work out which group and which session would actually suit them.",
   },
   {
     step: "03",
     title: "We call you",
     body:
-      "We phone or message you on the number you gave us to arrange a trial session: a date, a time, and what to bring. The trial is the real thing — your player trains with the group that fits their age.",
+      "We phone or message you on the number you gave us to arrange a trial session: a date, a time, and what to bring. The trial is the real thing: your player trains with the group that fits their age.",
   },
   {
     step: "04",
     title: "The coaches decide",
     body:
-      "Our coaches watch the session and make a call. Either your player joins a group straight away, or we tell you exactly what needs work first — and how we would get them there.",
+      "Our coaches watch the session and make a call. Either your player joins a group straight away, or we tell you exactly what needs work first, and how we would get them there.",
   },
 ] as const;
 
@@ -54,7 +54,7 @@ const outcomes = [
     label: "Outcome B",
     title: "We build you up",
     body:
-      "If they are not there yet, that is not a rejection. The coaches tell you what is missing — technique, fitness, confidence, game understanding — and where we would place your player to develop it. Plenty of our players joined this way.",
+      "If they are not there yet, that is not a rejection. The coaches tell you what is missing (technique, fitness, confidence, game understanding) and where we would place your player to develop it. Plenty of our players joined this way.",
   },
 ] as const;
 
@@ -95,13 +95,13 @@ export default async function HowItWorksPage() {
           <div className="mx-auto" style={{ maxWidth: "var(--p-max)", paddingInline: "var(--p-gutter)" }}>
             <div className="p-rule" style={{ maxWidth: 340, marginBottom: "1.5rem" }} />
             <span className="p-meta" style={{ color: "var(--p-gold)" }}>
-              Trials · Ages 4–18 · Damac Hills, Dubai
+              Trials · Ages 4-18 · Damac Hills, Dubai
             </span>
             <Reveal as="h1" variant="mask" className="p-display" style={{ marginTop: "1rem", maxWidth: "12ch" }}>
               How it works
             </Reveal>
             <p className="p-body" style={{ marginTop: "1.5rem", maxWidth: "58ch" }}>
-              You don&apos;t sign up for a place at Future Talents Academy — you sign up for a
+              You don&apos;t sign up for a place at Future Talents Academy. You sign up for a
               trial. Here is exactly what happens between the moment you send the form and the
               moment your player walks onto the pitch, with nothing hidden in between.
             </p>

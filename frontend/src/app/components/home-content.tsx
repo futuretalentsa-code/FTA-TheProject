@@ -158,7 +158,7 @@ function Academy() {
           />
           <Reveal as="p" className="p-body" style={{ fontSize: "clamp(1.1rem, 1.5vw, 1.35rem)", color: "var(--p-cream)", lineHeight: 1.6 }}>
             We build confident, skillful players through structured coaching and a real
-            community — where a child&apos;s development matters every bit as much as the
+            community, where a child&apos;s development matters every bit as much as the
             result on matchday.
           </Reveal>
 
@@ -235,7 +235,7 @@ function EliteBand() {
           meets the <span style={{ color: "var(--p-gold)" }}>pressure.</span>
         </Reveal>
         <Reveal as="p" className="p-body" style={{ fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)", color: "var(--p-cream)", maxWidth: "46ch" }}>
-          The Elite Pathway trains the players who want the next level — conditioning,
+          The Elite Pathway trains the players who want the next level: conditioning,
           video analysis, and scouted fixtures against the strongest sides in the region.
         </Reveal>
         <div>
@@ -275,7 +275,7 @@ function Venue() {
         <div className="order-1 flex flex-col gap-9 lg:order-2">
           <SectionHead index="03" kicker="The Venue" title={<>Damac Hills, Dubai</>} />
           <Reveal as="p" className="p-body" style={{ fontSize: "1.1rem", color: "var(--p-cream)", lineHeight: 1.65 }}>
-            Full-size grass and floodlit pitches, changing facilities and easy parking —
+            Full-size grass and floodlit pitches, changing facilities and easy parking,
             purpose-built for training, matchdays and holiday camps.
           </Reveal>
           <div className="flex flex-col divide-y" style={{ borderColor: "var(--p-hairline)" }}>

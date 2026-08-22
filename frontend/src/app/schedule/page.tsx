@@ -53,29 +53,29 @@ const dateSections: Array<{ title: string; items: DateItem[] }> = [
 ];
 
 const downtownPrimary: ScheduleRow[] = [
-  { ages: "3YO–10YO", timing: "4PM TO 5PM", days: "MONDAY" },
-  { ages: "3YO–10YO", timing: "6PM TO 7PM", days: "WEDNESDAY" },
-  { ages: "3YO–10YO", timing: "5PM TO 6PM", days: "FRIDAY" },
+  { ages: "3YO-10YO", timing: "4PM TO 5PM", days: "MONDAY" },
+  { ages: "3YO-10YO", timing: "6PM TO 7PM", days: "WEDNESDAY" },
+  { ages: "3YO-10YO", timing: "5PM TO 6PM", days: "FRIDAY" },
 ];
 
 const downtownSecondary: ScheduleRow[] = [
-  { ages: "11YO–12YO", timing: "5PM – 6PM", days: "MONDAY" },
-  { ages: "11YO–12YO", timing: "5PM – 6PM", days: "FRIDAY" },
+  { ages: "11YO-12YO", timing: "5PM TO 6PM", days: "MONDAY" },
+  { ages: "11YO-12YO", timing: "5PM TO 6PM", days: "FRIDAY" },
 ];
 
 const downtownElite: ScheduleRow[] = [
-  { ages: "13YO–15YO", timing: "6PM – 7:30PM", days: "MONDAY" },
-  { ages: "13YO–15YO", timing: "6PM – 7:30PM", days: "FRIDAY" },
+  { ages: "13YO-15YO", timing: "6PM TO 7:30PM", days: "MONDAY" },
+  { ages: "13YO-15YO", timing: "6PM TO 7:30PM", days: "FRIDAY" },
 ];
 
 const studioCity: ScheduleRow[] = [
-  { ages: "3YO–12YO", timing: "5PM – 6PM", days: "TUESDAY" },
-  { ages: "3YO–12YO", timing: "5PM – 6PM", days: "THURSDAY" },
+  { ages: "3YO-12YO", timing: "5PM TO 6PM", days: "TUESDAY" },
+  { ages: "3YO-12YO", timing: "5PM TO 6PM", days: "THURSDAY" },
 ];
 
 const siliconOasis: ScheduleRow[] = [
-  { ages: "10YO–17YO", timing: "6PM – 7:30PM", days: "TUESDAY" },
-  { ages: "10YO–17YO", timing: "6PM – 7:30PM", days: "THURSDAY" },
+  { ages: "10YO-17YO", timing: "6PM TO 7:30PM", days: "TUESDAY" },
+  { ages: "10YO-17YO", timing: "6PM TO 7:30PM", days: "THURSDAY" },
 ];
 
 function DividerLabel({ children }: { children: React.ReactNode }) {

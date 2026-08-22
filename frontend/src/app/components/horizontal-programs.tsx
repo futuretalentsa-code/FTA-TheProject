@@ -121,7 +121,7 @@ export function HorizontalPrograms() {
             </div>
           </div>
           <p className="p-body" style={{ maxWidth: "38ch" }}>
-            From first touches to elite competition — every group trains to an
+            From first touches to elite competition, every group trains to an
             age-appropriate curriculum with a clear route to the next stage.
           </p>
         </div>
@@ -201,7 +201,7 @@ export function HorizontalPrograms() {
               Find the right stage
             </h3>
             <p className="p-body" style={{ fontSize: "0.95rem" }}>
-              One free session on the pitch tells us — and you — exactly where a
+              One free session on the pitch tells us (and you) exactly where a
               player fits.
             </p>
             <Link href="/book-trial" className="p-btn p-btn-primary self-start">

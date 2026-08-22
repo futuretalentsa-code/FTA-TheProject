@@ -21,7 +21,7 @@ export function ProgramForm({
         </label>
         <label style={{ display: "block" }}>
           <span className="a-label" style={{ display: "block", marginBottom: 6 }}>Age group</span>
-          <input className="a-input" name="ageGroup" defaultValue={program?.ageGroup} placeholder="4–6" required />
+          <input className="a-input" name="ageGroup" defaultValue={program?.ageGroup} placeholder="4-6" required />
         </label>
       </div>
 
@@ -47,7 +47,7 @@ export function ProgramForm({
 
       <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer" }}>
         <input type="checkbox" name="active" defaultChecked={program?.active ?? true} style={{ width: 18, height: 18, accentColor: "var(--a-gold)" }} />
-        <span className="a-body">Active — visible on the public site</span>
+        <span className="a-body">Active (visible on the public site)</span>
       </label>
 
       <div style={{ display: "flex", gap: 10, marginTop: 4 }}>

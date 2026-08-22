@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./admin.css";
 
 export const metadata: Metadata = {
-  title: "Admin — Future Talents Academy",
+  title: "Admin · Future Talents Academy",
   robots: { index: false, follow: false },
 };
 

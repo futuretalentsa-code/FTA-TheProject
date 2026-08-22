@@ -365,7 +365,7 @@ export function TrialForm() {
                     setPhone(sanitizeNationalNumber(event.target.value))
                   }
                   pattern="[0-9]{4,14}"
-                  title="Digits only — no country code, we take that from the list"
+                  title="Digits only, no country code. We take that from the list"
                   maxLength={14}
                   required
                 />
@@ -390,7 +390,7 @@ export function TrialForm() {
                 fontSize: "0.95rem",
               }}
             >
-              Thanks — your trial request has been received. Our team will be in touch soon.
+              Thanks, your trial request has been received. Our team will be in touch soon.
             </div>
           )}
           {submit.phase === "error" && (

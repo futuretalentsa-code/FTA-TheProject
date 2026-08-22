@@ -81,7 +81,7 @@ export default async function OverviewPage() {
         </div>
         {data.pending.length === 0 ? (
           <div className="a-arow" style={{ color: "var(--a-ink-muted)" }}>
-            <span className="a-body">You&apos;re all caught up — no registrations waiting for review.</span>
+            <span className="a-body">You&apos;re all caught up. No registrations waiting for review.</span>
           </div>
         ) : (
           data.pending.map((r) => (
@@ -163,7 +163,7 @@ export default async function OverviewPage() {
         </div>
         {mail.unanswered.length === 0 ? (
           <div className="a-arow" style={{ color: "var(--a-ink-muted)" }}>
-            <span className="a-body">Inbox clear — no messages waiting to be read.</span>
+            <span className="a-body">Inbox clear. No messages waiting to be read.</span>
           </div>
         ) : (
           mail.unanswered.map((m) => (

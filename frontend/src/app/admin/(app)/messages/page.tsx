@@ -92,7 +92,7 @@ export default async function MessagesPage({
               {query
                 ? active === "all"
                   ? "Check the spelling, or search by email or phone."
-                  : `Nothing ${active} matches — try the All tab.`
+                  : `Nothing ${active} matches. Try the All tab.`
                 : active === "all"
                   ? "Enquiries from the public Contact Us form will appear here."
                   : "Try a different status filter."}
@@ -136,7 +136,7 @@ export default async function MessagesPage({
                     </td>
                     <td>
                       <Link href={`/admin/messages/${m.id}`} style={{ color: "inherit", display: "block" }}>
-                        {m.phone ?? "—"}
+                        {m.phone ?? "-"}
                       </Link>
                     </td>
                     <td>

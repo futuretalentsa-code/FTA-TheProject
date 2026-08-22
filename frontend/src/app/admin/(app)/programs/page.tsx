@@ -62,7 +62,7 @@ export default async function ProgramsPage() {
                     </td>
                     <td style={{ fontVariantNumeric: "tabular-nums" }}>{p.ageGroup}</td>
                     <td style={{ fontVariantNumeric: "tabular-nums" }}>{p.sessionsPerWeek}/wk</td>
-                    <td style={{ fontVariantNumeric: "tabular-nums" }}>{p.capacity || "—"}</td>
+                    <td style={{ fontVariantNumeric: "tabular-nums" }}>{p.capacity || "-"}</td>
                     <td>
                       <span className={`a-pill ${p.active ? "approved" : "archived"}`}>
                         <span className="pd" />

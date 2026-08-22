@@ -28,7 +28,7 @@ export function Footer() {
               </span>
             </div>
             <p className="p-body" style={{ fontSize: "0.9rem", maxWidth: "34ch" }}>
-              Developing skillful, confident footballers in Dubai — one session at a time.
+              Developing skillful, confident footballers in Dubai, one session at a time.
             </p>
             <div className="mt-1 flex gap-2.5">
               {[

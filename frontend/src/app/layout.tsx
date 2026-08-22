@@ -19,7 +19,7 @@ const oswald = localFont({
 export const metadata: Metadata = {
   title: "Future Talents Academy | Football Academy in Dubai",
   description:
-    "Structured football coaching for players aged 4–18 at Damac Hills, Dubai.",
+    "Structured football coaching for players aged 4 to 18 at Damac Hills, Dubai.",
 };
 
 /* Runs before paint on every page, so the public site's reveal animations have

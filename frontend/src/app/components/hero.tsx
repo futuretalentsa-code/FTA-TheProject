@@ -67,7 +67,7 @@ export function Hero() {
       >
         <Reveal delay={120} className="mb-6 flex items-center gap-4">
           <span className="p-meta" style={{ color: "var(--p-gold)" }}>
-            Est. Dubai — Ages 4–18
+            Est. Dubai · Ages 4-18
           </span>
           <span className="hidden h-px flex-1 sm:block" style={{ background: "var(--p-hairline)", maxWidth: 180 }} />
         </Reveal>
@@ -97,7 +97,7 @@ export function Hero() {
           className="mt-9 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between"
         >
           <p className="p-body" style={{ maxWidth: "42ch", color: "var(--p-cream-70)" }}>
-            A structured football pathway for players aged 4 to 18 — certified coaching,
+            A structured football pathway for players aged 4 to 18: certified coaching,
             real league competition, and a club that plays for more than the scoreline.
           </p>
           <div className="flex flex-wrap gap-3">

@@ -32,7 +32,7 @@ export function SponsorForm({
         <span className="a-label" style={{ display: "block", marginBottom: 6 }}>Logo URL</span>
         <input className="a-input" name="logoUrl" defaultValue={sponsor?.logoUrl} placeholder="https://… (leave blank for a name placeholder)" />
         <span className="a-body a-muted" style={{ fontSize: 12, marginTop: 6, display: "block" }}>
-          No logo yet? Leave blank — the name is shown as a placeholder until you add one.
+          No logo yet? Leave blank and the name is shown as a placeholder until you add one.
         </span>
       </label>
 
@@ -43,7 +43,7 @@ export function SponsorForm({
         </label>
         <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", height: 44 }}>
           <input type="checkbox" name="active" defaultChecked={sponsor?.active ?? true} style={{ width: 18, height: 18, accentColor: "var(--a-gold)" }} />
-          <span className="a-body">Active — visible on the public site</span>
+          <span className="a-body">Active (visible on the public site)</span>
         </label>
       </div>
 

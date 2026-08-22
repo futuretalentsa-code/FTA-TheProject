@@ -121,7 +121,7 @@ export const photos = {
 export const pathway = [
   {
     step: "01",
-    age: "4–6",
+    age: "4-6",
     name: "Little Talents",
     summary:
       "First touches, balance and the plain joy of chasing a ball. Sessions are short, loud and built around play rather than drills.",
@@ -130,7 +130,7 @@ export const pathway = [
   },
   {
     step: "02",
-    age: "7–9",
+    age: "7-9",
     name: "Foundation",
     summary:
       "Technique starts to hold under pressure. Players learn to receive on the half-turn, pass with intent, and read what is in front of them.",
@@ -139,7 +139,7 @@ export const pathway = [
   },
   {
     step: "03",
-    age: "10–13",
+    age: "10-13",
     name: "Development",
     summary:
       "Tactical shape, positional responsibility and real competitive minutes across the DOFA and YFL calendars.",
@@ -148,10 +148,10 @@ export const pathway = [
   },
   {
     step: "04",
-    age: "14–18",
+    age: "14-18",
     name: "Elite Pathway",
     summary:
-      "High-performance training for players chasing the next level — conditioning, video review, and exposure to scouting networks.",
+      "High-performance training for players chasing the next level: conditioning, video review, and exposure to scouting networks.",
     detail: ["Full programme", "Four times weekly", "Scouted fixtures"],
     photo: photos.strike,
   },
@@ -249,7 +249,7 @@ export const commitments = [
   },
   {
     title: "Real competition",
-    body: "Regular DOFA and YFL fixtures across Dubai — not just training against teammates.",
+    body: "Regular DOFA and YFL fixtures across Dubai, not just training against teammates.",
   },
   {
     title: "A club, not a class",
@@ -269,12 +269,12 @@ export const tickerItems = [
 
 export const testimonials = [
   {
-    quote: "[Placeholder — a real parent testimonial belongs here.]",
+    quote: "[Placeholder: a real parent testimonial belongs here.]",
     name: "Academy parent",
     meta: "Foundation, 2 seasons",
   },
   {
-    quote: "[Placeholder — a real parent testimonial belongs here.]",
+    quote: "[Placeholder: a real parent testimonial belongs here.]",
     name: "Academy parent",
     meta: "Elite Pathway, 4 seasons",
   },

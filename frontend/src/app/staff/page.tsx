@@ -47,7 +47,7 @@ export default async function StaffPage() {
               className="mt-9 max-w-[54ch] text-[clamp(1.05rem,1.8vw,1.35rem)] leading-[1.7] text-white/65"
               delay={100}
             >
-              Certified staff working to a shared curriculum — the same faces,
+              Certified staff working to a shared curriculum: the same faces,
               season after season.
             </Reveal>
           </div>

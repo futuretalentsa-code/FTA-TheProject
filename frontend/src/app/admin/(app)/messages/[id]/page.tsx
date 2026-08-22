@@ -109,7 +109,7 @@ export default async function MessageDetail({ params }: { params: Promise<{ id: 
                   that contains a newline, so a reflowed line would glue the bold
                   word to the next one. */}
               Opens your mail app. Mark the message <b>Replied</b>{" "}
-              once you&apos;ve sent it — there is no outbound mail from the dashboard yet.
+              once you&apos;ve sent it. There is no outbound mail from the dashboard yet.
             </p>
             <a
               href={replyHref}

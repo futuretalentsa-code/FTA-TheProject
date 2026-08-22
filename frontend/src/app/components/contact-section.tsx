@@ -231,7 +231,7 @@ export function ContactSection() {
                   onChange={(event) => setPhone(sanitizeNationalNumber(event.target.value))}
                   pattern="[0-9]{4,14}"
                   placeholder="50 000 0000"
-                  title="Digits only — no country code, we take that from the list"
+                  title="Digits only, no country code. We take that from the list"
                   type="tel"
                   value={phone}
                 />
@@ -256,7 +256,7 @@ export function ContactSection() {
                 className="rounded-lg border border-fta-gold/30 bg-fta-gold/10 px-4 py-3 text-sm leading-6 text-fta-gold"
                 role="status"
               >
-                Thanks — your message has reached the academy. We&apos;ll get back
+                Thanks, your message has reached the academy. We&apos;ll get back
                 to you at the email address you gave us.
               </p>
             )}

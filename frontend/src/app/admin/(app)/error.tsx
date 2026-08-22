@@ -13,7 +13,7 @@ export default function DashboardError({ reset }: { error: Error; reset: () => v
       </div>
       <h1 className="a-headline">Can&apos;t reach the database</h1>
       <p className="a-body a-muted" style={{ marginTop: 8, maxWidth: "48ch", marginInline: "auto" }}>
-        The dashboard couldn&apos;t connect to MongoDB. This is usually an Atlas access issue — your
+        The dashboard couldn&apos;t connect to MongoDB. This is usually an Atlas access issue: your
         current IP may need to be added to the cluster&apos;s Network Access list, or the free
         cluster may be paused.
       </p>

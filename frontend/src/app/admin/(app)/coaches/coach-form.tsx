@@ -32,7 +32,7 @@ export function CoachForm({
         <span className="a-label" style={{ display: "block", marginBottom: 6 }}>Photo URL</span>
         <input className="a-input" name="photoUrl" defaultValue={coach?.photoUrl} placeholder="https://… (leave blank for an initials placeholder)" />
         <span className="a-body a-muted" style={{ fontSize: 12, marginTop: 6, display: "block" }}>
-          No photo yet? Leave this blank — a lettered placeholder is shown until you add one.
+          No photo yet? Leave this blank and a lettered placeholder is shown until you add one.
         </span>
       </label>
 
@@ -43,7 +43,7 @@ export function CoachForm({
         </label>
         <label style={{ display: "flex", alignItems: "center", gap: 10, cursor: "pointer", height: 44 }}>
           <input type="checkbox" name="published" defaultChecked={coach?.published ?? true} style={{ width: 18, height: 18, accentColor: "var(--a-gold)" }} />
-          <span className="a-body">Published — visible on the public site</span>
+          <span className="a-body">Published (visible on the public site)</span>
         </label>
       </div>
 

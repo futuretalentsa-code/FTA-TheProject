@@ -59,14 +59,14 @@ export default async function SponsorsPage() {
                         <b>{s.name}</b>
                       </div>
                     </td>
-                    <td>{s.tier || "—"}</td>
+                    <td>{s.tier || "-"}</td>
                     <td>
                       {s.website ? (
                         <a href={s.website} target="_blank" rel="noopener noreferrer" style={{ color: "#a8842f" }}>
                           {s.website.replace(/^https?:\/\//, "")}
                         </a>
                       ) : (
-                        "—"
+                        "-"
                       )}
                     </td>
                     <td>

@@ -196,7 +196,7 @@ export default async function AboutPage() {
 
             <article className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04]">
               <div className="border-b border-fta-gold/25 p-7 sm:p-10">
-                <span className="p-meta text-fta-gold">Group 01 · Ages 3–7</span>
+                <span className="p-meta text-fta-gold">Group 01 · Ages 3-7</span>
                 <h3 className="mt-3 font-display text-[clamp(2rem,5vw,3.8rem)] font-bold uppercase leading-none text-white">
                   Developmental / Happy Feet
                 </h3>

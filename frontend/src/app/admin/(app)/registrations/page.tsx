@@ -94,7 +94,7 @@ export default async function RegistrationsPage({
               {query
                 ? active === "all"
                   ? "Check the spelling, or search by reference, email or phone."
-                  : `Nothing ${active} matches — try the All tab.`
+                  : `Nothing ${active} matches. Try the All tab.`
                 : active === "all"
                   ? "Trial requests from the public Book a Trial form will appear here."
                   : "Try a different status filter."}

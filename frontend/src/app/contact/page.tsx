@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contact Us | Future Talents Academy",
   description:
-    "Get in touch with Future Talents Academy in Damac Hills, Dubai — send us a message or reach us by phone, Instagram, or in person.",
+    "Get in touch with Future Talents Academy in Damac Hills, Dubai. Send us a message or reach us by phone, Instagram, or in person.",
 };
 
 export default async function ContactPage() {
