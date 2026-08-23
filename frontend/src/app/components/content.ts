@@ -346,3 +346,52 @@ export const contact = {
   instagram: "futuretalents.academy",
   location: "Damac Hills, Dubai, United Arab Emirates",
 } as const;
+
+/* The three training locations behind the home page's Venue switcher.
+
+   Names and addresses are resolved from the map links the client sent, so they
+   are real. Everything else is still owed by the client and is therefore
+   OPTIONAL rather than invented:
+
+     photo   - omitted, so the panel shows a plain black plate. Real photos are
+               coming; adding one is a single line here and nothing else moves.
+     phone   - omitted, so the panel falls back to the Settings number the
+               dashboard edits. Per-venue numbers can be filled in later.
+     summary - omitted rather than written from guesswork about each ground.
+     badges  - same: facility claims have to come from the academy, not from us.
+
+   Anything left out is simply not rendered, so the section is complete and
+   truthful as it stands and gains detail as the client supplies it. */
+export type VenueLocation = {
+  step: string;
+  name: string;
+  address: string;
+  /** The client's own Google Maps link for this ground. */
+  mapUrl: string;
+  /** Falls back to the Settings primary phone when omitted. */
+  phone?: string;
+  summary?: string;
+  badges?: string[];
+  photo?: Photo;
+};
+
+export const venues: VenueLocation[] = [
+  {
+    step: "01",
+    name: "Dubai Polo & Equestrian Club",
+    address: "Polo Homes, Arabian Ranches, Dubai",
+    mapUrl: "https://maps.app.goo.gl/QN836sCjnkyaYFUY8",
+  },
+  {
+    step: "02",
+    name: "HCT Dubai, Academic City",
+    address: "Sheikh Zayed bin Hamdan Al Nahyan Street, Academic City, Dubai",
+    mapUrl: "https://maps.app.goo.gl/QrtCwG5L525hnUMT9",
+  },
+  {
+    step: "03",
+    name: "Ballers",
+    address: "Al Ohood Street, Downtown Dubai, Dubai",
+    mapUrl: "https://maps.app.goo.gl/keAu3oCwkxkianhD6",
+  },
+];

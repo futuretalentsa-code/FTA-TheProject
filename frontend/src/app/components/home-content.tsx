@@ -6,16 +6,12 @@ import theAcademyImage from "@/assets/images/TheAcademy.png";
 import askFortrialImage from "@/assets/images/askfortrial.jpeg";
 import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
-import { Img, Reveal } from "./parts";
+import { Reveal } from "./parts";
 import { HorizontalPrograms } from "./horizontal-programs";
+import { VenueSwitcher } from "./venue-switcher";
 import { AcademyStoryViewer } from "./story-viewer";
 import { usePublicData, type ContactInfo } from "./public-data";
-import {
-  commitments,
-  photos,
-  testimonials,
-  tickerItems,
-} from "./content";
+import { commitments, testimonials, tickerItems } from "./content";
 
 /* The homepage. MarketingShell provides the [data-proto] styling scope, smooth
    scroll, sticky header and footer, and is the only place [data-proto] is set, so
@@ -30,7 +26,7 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
         <Academy />
         <HorizontalPrograms />
         <EliteBand />
-        <Venue />
+        <VenueSwitcher />
         <Gallery />
         <Testimonials />
         <ContactCTA />
@@ -238,55 +234,6 @@ function EliteBand() {
         </div>
       </div>
     </section>
-  );
-}
-
-
-function Venue() {
-  const { contact } = usePublicData();
-  return (
-    <Shell id="venue" bg="var(--p-ink-raised)">
-      <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
-        <Reveal variant="mask" className="order-2 lg:order-1">
-          <figure className="p-media p-media-hover relative h-full min-h-[400px]">
-            <div className="p-media-tone h-full">
-              <Img photo={photos.venue} sizes="(max-width: 1024px) 100vw, 48vw" className="h-full w-full object-cover" />
-            </div>
-            <div className="p-scrim p-scrim-card" />
-            <figcaption
-              className="p-meta absolute bottom-6 left-6"
-              style={{ zIndex: "var(--z-media-overlay)", color: "var(--p-cream)" }}
-            >
-              Floodlit · Full-size grass · Matchday-ready
-            </figcaption>
-          </figure>
-        </Reveal>
-
-        <div className="order-1 flex flex-col gap-9 lg:order-2">
-          <SectionHead index="03" kicker="The Venue" title={<>Damac Hills, Dubai</>} />
-          <Reveal as="p" className="p-body" style={{ fontSize: "1.1rem", color: "var(--p-cream)", lineHeight: 1.65 }}>
-            Full-size grass and floodlit pitches, changing facilities and easy parking,
-            purpose-built for training, matchdays and holiday camps.
-          </Reveal>
-          <div className="flex flex-col divide-y" style={{ borderColor: "var(--p-hairline)" }}>
-            {[
-              ["Location", contact.location],
-              ["Call", `${contact.phonePrimary} · ${contact.phoneSecondary}`],
-              ["Online", contact.site],
-            ].map(([label, value]) => (
-              <Reveal key={label} className="flex flex-col gap-1 py-4 sm:flex-row sm:items-baseline sm:gap-8" style={{ borderTop: "1px solid var(--p-hairline)" }}>
-                <span className="p-meta" style={{ minWidth: 90 }}>
-                  {label}
-                </span>
-                <span className="p-body" style={{ fontSize: "1rem", color: "var(--p-cream)", margin: 0 }}>
-                  {value}
-                </span>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Shell>
   );
 }
 

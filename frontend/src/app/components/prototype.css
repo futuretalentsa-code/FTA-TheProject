@@ -830,3 +830,132 @@
   height: auto;
   min-height: 90px;
 }
+
+/* Venue switcher: numbered tabs + one animated panel.
+
+   The tabs borrow the Pathway rail's numbering and the .p-choice pill's
+   selected state (gold rule, gold text) so a "chosen" control reads the same
+   way everywhere on the site. Below 640px the row scrolls sideways rather than
+   dividing into three columns too narrow to hold a place name. */
+
+[data-proto] .p-tabs {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  /* Bleed to the gutter edge so a scrolled tab is not clipped mid-word */
+  margin-inline: calc(var(--p-gutter) * -1);
+  padding-inline: var(--p-gutter);
+}
+
+[data-proto] .p-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+[data-proto] .p-tab {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 0.85rem;
+  min-height: 62px;
+  padding: 0 1.4rem;
+  border: 0;
+  border-top: 1px solid rgb(247 245 240 / 20%);
+  background: transparent;
+  color: var(--p-cream-70);
+  cursor: pointer;
+  scroll-snap-align: start;
+  text-align: left;
+  transition:
+    border-color 420ms var(--p-ease),
+    color 420ms var(--p-ease),
+    background-color 420ms var(--p-ease);
+}
+
+[data-proto] .p-tab:hover {
+  border-color: rgb(247 245 240 / 42%);
+  color: var(--p-cream);
+}
+
+[data-proto] .p-tab-index {
+  font-size: 1.1rem;
+  color: var(--p-cream-50);
+  transition: color 420ms var(--p-ease);
+}
+
+[data-proto] .p-tab-name {
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+[data-proto] .p-tab[aria-selected="true"] {
+  border-color: var(--p-gold);
+  color: var(--p-gold);
+  background: rgb(205 164 90 / 8%);
+}
+
+[data-proto] .p-tab[aria-selected="true"] .p-tab-index {
+  color: var(--p-gold);
+}
+
+/* The photo is taken out of flow so its intrinsic shape can never set the row
+   height: a portrait file among landscape ones would otherwise make the page
+   grow by hundreds of pixels the moment its tab is chosen (measured: 432px ->
+   906px). Height now comes from the text column alone, so every location
+   occupies the same box whatever the client's photos turn out to be. */
+[data-proto] .p-venue-figure {
+  min-height: 400px;
+}
+
+/* A floor as well, so the shortest location cannot shorten the page under a
+   reader who is mid-scroll. */
+[data-proto] .p-venue-panel {
+  min-height: 420px;
+}
+
+[data-proto] .p-venue-panel:focus-visible {
+  outline-offset: 8px;
+}
+
+/* Stand-in for a photo the client has not delivered: a black plate sitting in
+   the exact box the photo will fill. Not flat #000 - a faint gold-tinted wash
+   keeps it reading as a deliberate plate rather than a failed image. */
+[data-proto] .p-venue-plate {
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(205 164 90 / 6%), transparent 62%),
+    var(--p-ink);
+}
+
+/* Facility pill, the same treatment as the rail's "Ages 7-9" tag */
+[data-proto] .p-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--p-gold-dim);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: var(--p-meta);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-gold);
+}
+
+@media (min-width: 640px) {
+  [data-proto] .p-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow-x: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  [data-proto] .p-tab-name {
+    white-space: normal;
+  }
+}
