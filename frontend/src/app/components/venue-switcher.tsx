@@ -7,7 +7,7 @@ import { usePublicData } from "./public-data";
 import { venues } from "./content";
 
 /* The Venue section as a three-way switcher, sharing the numbered visual
-   language of the Pathway rail: "01 Damac Hills", "02 ...", "03 ...".
+   language of the Pathway rail: "01 <ground>", "02 ...", "03 ...".
 
    Click-driven, not scroll-driven. No ScrollTrigger and no Lenis involvement -
    the only thing animated is opacity/transform on the panel, so nothing here
@@ -20,6 +20,13 @@ import { venues } from "./content";
 
 const OUT = { duration: 0.18, y: -14 };
 const IN = { duration: 0.34, y: 16 };
+
+// Checked at the moment of use, not cached: the OS setting can be toggled while
+// the page is open, and both halves of the swap have to agree about it - gating
+// only the exit tween leaves the entrance still fading under reduced motion.
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function VenueSwitcher() {
   const { contact } = usePublicData();
@@ -38,7 +45,7 @@ export function VenueSwitcher() {
       // Entrance, re-run by the dependency below each time the content swaps.
       // Skipped on mount: nothing has moved yet, so there is nothing to reveal.
       const el = panel.current;
-      if (el && !firstRun.current) {
+      if (el && !firstRun.current && !prefersReducedMotion()) {
         tween.current = gsap.fromTo(
           el,
           { opacity: 0, y: IN.y },
@@ -60,7 +67,7 @@ export function VenueSwitcher() {
 
     const el = panel.current;
     // No element, or motion turned down: swap straight over, no tween.
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (!el || prefersReducedMotion()) {
       setActive(next);
       return;
     }
