@@ -391,8 +391,8 @@ export const venues: VenueLocation[] = [
     step: "02",
     name: "HCT Dubai, Academic City",
     address: "Sheikh Zayed bin Hamdan Al Nahyan Street, Academic City, Dubai",
-    mapUrl: "https://maps.app.goo.gl/QrtCwG5L525hnUMT9",
-    coords: { lat: 25.1104903, lng: 55.3928964 },
+    mapUrl: "https://maps.app.goo.gl/Jkhc6bVPvstihjDP9",
+    coords: { lat: 25.1080423, lng: 55.3906462 },
   },
   {
     step: "03",
