@@ -384,8 +384,8 @@ export const venues: VenueLocation[] = [
     step: "01",
     name: "Studio City",
     address: "Polo Homes, Arabian Ranches, Dubai",
-    mapUrl: "https://maps.app.goo.gl/QN836sCjnkyaYFUY8",
-    coords: { lat: 25.0380251, lng: 55.2532308 },
+    mapUrl: "https://maps.app.goo.gl/8wMcCX31CAagyPFd7",
+    coords: { lat: 25.1080423, lng: 55.3906462 },
   },
   {
     step: "02",
