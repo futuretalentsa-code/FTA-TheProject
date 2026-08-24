@@ -382,7 +382,7 @@ export type VenueLocation = {
 export const venues: VenueLocation[] = [
   {
     step: "01",
-    name: "Dubai Polo & Equestrian Club",
+    name: "Studio City",
     address: "Polo Homes, Arabian Ranches, Dubai",
     mapUrl: "https://maps.app.goo.gl/QN836sCjnkyaYFUY8",
     coords: { lat: 25.0380251, lng: 55.2532308 },
@@ -396,7 +396,7 @@ export const venues: VenueLocation[] = [
   },
   {
     step: "03",
-    name: "Ballers",
+    name: "Downtown",
     address: "Al Ohood Street, Downtown Dubai, Dubai",
     mapUrl: "https://maps.app.goo.gl/keAu3oCwkxkianhD6",
     coords: { lat: 25.189598, lng: 55.280186 },
