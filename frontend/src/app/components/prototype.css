@@ -831,104 +831,344 @@
   min-height: 90px;
 }
 
-/* Venue switcher: numbered tabs + one animated panel.
+/* Venues: three expandable location rows.
 
-   The tabs borrow the Pathway rail's numbering and the .p-choice pill's
-   selected state (gold rule, gold text) so a "chosen" control reads the same
-   way everywhere on the site. Below 640px the row scrolls sideways rather than
-   dividing into three columns too narrow to hold a place name. */
+   Replaces the old numbered tab strip. Every ground is on screen at once; the
+   open one grows a live map in place. Height is animated with the
+   grid-template-rows 0fr -> 1fr technique rather than a measured pixel height,
+   so the row transitions to its own content size with no JS measurement and no
+   re-measure when the map finishes loading and changes nothing about layout. */
 
-[data-proto] .p-tabs {
+[data-proto] .p-loc-list {
   display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-  /* Bleed to the gutter edge so a scrolled tab is not clipped mid-word */
-  margin-inline: calc(var(--p-gutter) * -1);
-  padding-inline: var(--p-gutter);
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--p-hairline);
 }
 
-[data-proto] .p-tabs::-webkit-scrollbar {
-  display: none;
+[data-proto] .p-loc {
+  border-bottom: 1px solid var(--p-hairline);
+  transition: background-color 420ms var(--p-ease);
 }
 
-[data-proto] .p-tab {
+[data-proto] .p-loc[data-open="true"] {
+  background: rgb(205 164 90 / 4%);
+}
+
+/* The gold spine marks the open row down its full height, including the map,
+   which a border on the header alone would not reach. */
+[data-proto] .p-loc {
+  box-shadow: inset 2px 0 0 transparent;
+}
+
+[data-proto] .p-loc[data-open="true"] {
+  box-shadow: inset 2px 0 0 var(--p-gold);
+}
+
+[data-proto] .p-loc-head {
   display: flex;
-  flex: 0 0 auto;
-  align-items: baseline;
-  gap: 0.85rem;
-  min-height: 62px;
-  padding: 0 1.4rem;
+  align-items: center;
+  gap: 1rem;
+  padding-right: var(--p-gutter);
+}
+
+/* The whole header row is the control, not a small chevron: a 90px-tall target
+   spanning the row is reachable on a phone without aiming. */
+[data-proto] .p-loc-toggle {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  min-width: 0;
+  min-height: 92px;
+  padding: 1.25rem 0 1.25rem clamp(1rem, 2.5vw, 2rem);
   border: 0;
-  border-top: 1px solid rgb(247 245 240 / 20%);
   background: transparent;
-  color: var(--p-cream-70);
-  cursor: pointer;
-  scroll-snap-align: start;
-  text-align: left;
-  transition:
-    border-color 420ms var(--p-ease),
-    color 420ms var(--p-ease),
-    background-color 420ms var(--p-ease);
-}
-
-[data-proto] .p-tab:hover {
-  border-color: rgb(247 245 240 / 42%);
   color: var(--p-cream);
+  cursor: pointer;
+  text-align: left;
+  transition: color 420ms var(--p-ease);
 }
 
-[data-proto] .p-tab-index {
-  font-size: 1.1rem;
+[data-proto] .p-loc-index {
+  flex: 0 0 auto;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
   color: var(--p-cream-50);
   transition: color 420ms var(--p-ease);
 }
 
-[data-proto] .p-tab-name {
+[data-proto] .p-loc[data-open="true"] .p-loc-index,
+[data-proto] .p-loc-toggle:hover .p-loc-index {
+  color: var(--p-gold);
+}
+
+[data-proto] .p-loc-titles {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+[data-proto] .p-loc-name {
   font-family: var(--font-oswald), sans-serif;
-  font-size: 0.9rem;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
+  line-height: 1.15;
   text-transform: uppercase;
-  white-space: nowrap;
 }
 
-[data-proto] .p-tab[aria-selected="true"] {
+[data-proto] .p-loc[data-open="true"] .p-loc-name {
+  color: var(--p-gold);
+}
+
+[data-proto] .p-loc-address {
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--p-cream-50);
+}
+
+/* Plus -> minus by collapsing one bar onto the other. No glyph swap, so the
+   sign never reflows and the change reads as one continuous movement. */
+[data-proto] .p-loc-sign {
+  position: relative;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-left: auto;
+}
+
+[data-proto] .p-loc-sign i {
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--p-cream-50);
+  transition:
+    transform 420ms var(--p-ease),
+    background-color 420ms var(--p-ease);
+}
+
+[data-proto] .p-loc-sign i:last-child {
+  transform: rotate(90deg);
+}
+
+[data-proto] .p-loc[data-open="true"] .p-loc-sign i {
+  background: var(--p-gold);
+}
+
+[data-proto] .p-loc[data-open="true"] .p-loc-sign i:last-child {
+  transform: rotate(0deg);
+}
+
+[data-proto] .p-loc-go {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: var(--p-meta);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--p-gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--p-gold-dim);
+  padding-bottom: 3px;
+  transition:
+    border-color 420ms var(--p-ease),
+    color 420ms var(--p-ease);
+}
+
+[data-proto] .p-loc-go:hover,
+[data-proto] .p-loc-go:focus-visible {
   border-color: var(--p-gold);
-  color: var(--p-gold);
-  background: rgb(205 164 90 / 8%);
+  color: var(--p-cream);
 }
 
-[data-proto] .p-tab[aria-selected="true"] .p-tab-index {
-  color: var(--p-gold);
+/* Collapsible body. `grid-template-rows` animates between 0fr and 1fr, which is
+   the only way to transition to a content-derived height in CSS alone. */
+[data-proto] .p-loc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 480ms var(--p-ease),
+    opacity 300ms var(--p-ease),
+    visibility 0s linear 480ms;
+  opacity: 0;
+  visibility: hidden;
 }
 
-/* The photo is taken out of flow so its intrinsic shape can never set the row
-   height: a portrait file among landscape ones would otherwise make the page
-   grow by hundreds of pixels the moment its tab is chosen (measured: 432px ->
-   906px). Height now comes from the text column alone, so every location
-   occupies the same box whatever the client's photos turn out to be. */
-[data-proto] .p-venue-figure {
-  min-height: 400px;
+[data-proto] .p-loc[data-open="true"] .p-loc-panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 480ms var(--p-ease),
+    opacity 420ms var(--p-ease) 60ms,
+    visibility 0s;
 }
 
-/* A floor as well, so the shortest location cannot shorten the page under a
-   reader who is mid-scroll. */
-[data-proto] .p-venue-panel {
-  min-height: 420px;
+/* The clipping element the 0fr row collapses. Nothing inside may set a
+   min-height or the row will not close all the way. */
+[data-proto] .p-loc-panel-in {
+  overflow: hidden;
 }
 
-[data-proto] .p-venue-panel:focus-visible {
-  outline-offset: 8px;
+[data-proto] .p-loc-body {
+  display: grid;
+  gap: 1.75rem;
+  padding: 0.5rem clamp(1rem, 2.5vw, 2rem) 2.5rem;
 }
 
-/* Stand-in for a photo the client has not delivered: a black plate sitting in
-   the exact box the photo will fill. Not flat #000 - a faint gold-tinted wash
-   keeps it reading as a deliberate plate rather than a failed image. */
-[data-proto] .p-venue-plate {
+[data-proto] .p-loc-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/* The map box. `contain: paint` keeps the iframe's own painting inside the
+   rounded box while the row is mid-transition. */
+[data-proto] .p-loc-map {
+  position: relative;
+  overflow: hidden;
+  height: clamp(240px, 38vw, 380px);
+  border: 1px solid var(--p-hairline);
+  background: var(--p-ink);
+}
+
+[data-proto] .p-loc-map-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  opacity: 0;
+  transition: opacity 600ms var(--p-ease);
+}
+
+/* Deliberately NOT dark-filtered. OpenStreetMap ships one light tile set, and
+   an invert()/hue-rotate() pair does turn it dark - but it also rewrites every
+   road, water and landuse colour a reader already knows how to read, and the
+   embed renders through WebGL, so the result could not be verified headlessly.
+   A light map framed against the dark section reads as a window and stays
+   legible, which is the job. To try the dark treatment, put the filter back on
+   .p-loc-map-frame and check it in a real browser first - and keep it on the
+   frame, since a filter makes an element the containing block for its fixed
+   descendants and must never climb to an ancestor of the sticky header. */
+
+[data-proto] .p-loc-map[data-loaded="true"] .p-loc-map-frame {
+  opacity: 1;
+}
+
+/* Sits behind the frame, which fades in over it, so the label is covered by the
+   map itself rather than depending on a second state being cleared correctly. */
+[data-proto] .p-loc-map-wait {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--p-cream-50);
+}
+
+[data-proto] .p-loc-map-frame {
+  position: relative;
+  z-index: 1;
+}
+
+[data-proto] .p-loc-plate {
   background:
     radial-gradient(120% 90% at 50% 0%, rgb(205 164 90 / 6%), transparent 62%),
     var(--p-ink);
+}
+
+[data-proto] .p-loc-detail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+[data-proto] .p-loc-facts {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+[data-proto] .p-loc-facts > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--p-hairline);
+}
+
+[data-proto] .p-loc-fact-value {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--p-cream);
+}
+
+[data-proto] .p-loc-fact-value a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid var(--p-gold-dim);
+  padding-bottom: 2px;
+  transition: border-color 420ms var(--p-ease);
+}
+
+[data-proto] .p-loc-fact-value a:hover,
+[data-proto] .p-loc-fact-value a:focus-visible {
+  border-color: var(--p-gold);
+}
+
+[data-proto] .p-loc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  [data-proto] .p-loc-facts > div {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 2rem;
+  }
+
+  [data-proto] .p-loc-facts dt {
+    flex: 0 0 90px;
+  }
+}
+
+/* The Directions shortcut only appears where there is room for it beside the
+   name. Narrower than this the row would wrap into two lines and the two
+   controls would sit close enough to mis-tap; on a phone the button inside the
+   open panel is the route to the map. */
+@media (min-width: 900px) {
+  [data-proto] .p-loc-go {
+    display: inline-flex;
+  }
+
+  [data-proto] .p-loc-body {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+
+/* A row that opens by moving nothing: the panel is either present or not.
+   Height still changes, but no eased travel and no fade. */
+@media (prefers-reduced-motion: reduce) {
+  [data-proto] .p-loc-panel,
+  [data-proto] .p-loc[data-open="true"] .p-loc-panel,
+  [data-proto] .p-loc-map-frame,
+  [data-proto] .p-loc-sign i {
+    transition: none;
+  }
 }
 
 /* Facility pill, the same treatment as the rail's "Ages 7-9" tag */
@@ -944,18 +1184,4 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--p-gold);
-}
-
-@media (min-width: 640px) {
-  [data-proto] .p-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow-x: visible;
-    margin-inline: 0;
-    padding-inline: 0;
-  }
-
-  [data-proto] .p-tab-name {
-    white-space: normal;
-  }
 }

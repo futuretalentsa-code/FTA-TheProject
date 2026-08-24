@@ -368,6 +368,10 @@ export type VenueLocation = {
   address: string;
   /** The client's own Google Maps link for this ground. */
   mapUrl: string;
+  /** Marker for the in-page map. Read out of `mapUrl` itself (the !3d/!4d pair
+      in the resolved Google link), so it is the client's own pin, not a guess.
+      Omitted = no embedded map for that ground, only the Directions link. */
+  coords?: { lat: number; lng: number };
   /** Falls back to the Settings primary phone when omitted. */
   phone?: string;
   summary?: string;
@@ -381,17 +385,20 @@ export const venues: VenueLocation[] = [
     name: "Dubai Polo & Equestrian Club",
     address: "Polo Homes, Arabian Ranches, Dubai",
     mapUrl: "https://maps.app.goo.gl/QN836sCjnkyaYFUY8",
+    coords: { lat: 25.0380251, lng: 55.2532308 },
   },
   {
     step: "02",
     name: "HCT Dubai, Academic City",
     address: "Sheikh Zayed bin Hamdan Al Nahyan Street, Academic City, Dubai",
     mapUrl: "https://maps.app.goo.gl/QrtCwG5L525hnUMT9",
+    coords: { lat: 25.1104903, lng: 55.3928964 },
   },
   {
     step: "03",
     name: "Ballers",
     address: "Al Ohood Street, Downtown Dubai, Dubai",
     mapUrl: "https://maps.app.goo.gl/keAu3oCwkxkianhD6",
+    coords: { lat: 25.189598, lng: 55.280186 },
   },
 ];

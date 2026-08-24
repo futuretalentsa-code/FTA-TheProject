@@ -8,7 +8,7 @@ import { MarketingShell } from "./shell";
 import { Hero } from "./hero";
 import { Reveal } from "./parts";
 import { HorizontalPrograms } from "./horizontal-programs";
-import { VenueSwitcher } from "./venue-switcher";
+import { VenuesSection } from "./venues-section";
 import { AcademyStoryViewer } from "./story-viewer";
 import { usePublicData, type ContactInfo } from "./public-data";
 import { commitments, testimonials, tickerItems } from "./content";
@@ -26,7 +26,7 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
         <Academy />
         <HorizontalPrograms />
         <EliteBand />
-        <VenueSwitcher />
+        <VenuesSection />
         <Gallery />
         <Testimonials />
         <ContactCTA />
