@@ -9,7 +9,7 @@ import { Reveal } from "../components/parts";
 export const metadata: Metadata = {
   title: "Schedule 25/26 | Future Talents Academy",
   description:
-    "Future Talents Academy term dates, camps, holidays, and training schedules for Downtown, Studio City, and Silicon Oasis.",
+    "Future Talents Academy term dates, camps, holidays, and training schedules for Downtown, Academic City HCT, and Studio City.",
 };
 
 type DateItem = {
@@ -52,30 +52,36 @@ const dateSections: Array<{ title: string; items: DateItem[] }> = [
   },
 ];
 
+/* One row per training day, because ScheduleRow.days holds a single day and the
+   grid paints one pill from it — a group that trains three days is three rows
+   sharing an age band and a time, not one row with a comma list.
+
+   The client gave start times only. End times are DERIVED on a one-hour session,
+   so they are the one part of this table that is an assumption rather than
+   supplied data; the previous schedule ran its older groups for 90 minutes, so
+   confirm the senior slots before this goes in front of parents. */
 const downtownPrimary: ScheduleRow[] = [
-  { ages: "3YO-10YO", timing: "4PM TO 5PM", days: "MONDAY" },
-  { ages: "3YO-10YO", timing: "6PM TO 7PM", days: "WEDNESDAY" },
-  { ages: "3YO-10YO", timing: "5PM TO 6PM", days: "FRIDAY" },
+  { ages: "4YO-13YO", timing: "5PM", days: "MONDAY" },
+  { ages: "4YO-13YO", timing: "5PM", days: "WEDNESDAY" },
+  { ages: "4YO-13YO", timing: "5PM", days: "FRIDAY" },
 ];
 
 const downtownSecondary: ScheduleRow[] = [
-  { ages: "11YO-12YO", timing: "5PM TO 6PM", days: "MONDAY" },
-  { ages: "11YO-12YO", timing: "5PM TO 6PM", days: "FRIDAY" },
+  { ages: "14YO-16YO", timing: "6PM", days: "MONDAY" },
+  { ages: "14YO-16YO", timing: "6PM", days: "WEDNESDAY" },
+  { ages: "14YO-16YO", timing: "6PM", days: "FRIDAY" },
 ];
 
-const downtownElite: ScheduleRow[] = [
-  { ages: "13YO-15YO", timing: "6PM TO 7:30PM", days: "MONDAY" },
-  { ages: "13YO-15YO", timing: "6PM TO 7:30PM", days: "FRIDAY" },
+const academicCity: ScheduleRow[] = [
+  { ages: "4YO-13YO", timing: "5PM", days: "TUESDAY" },
+  { ages: "4YO-13YO", timing: "5PM", days: "THURSDAY" },
+  { ages: "14YO-17YO", timing: "7:30PM", days: "TUESDAY" },
+  { ages: "14YO-17YO", timing: "7:30PM", days: "THURSDAY" },
 ];
 
 const studioCity: ScheduleRow[] = [
-  { ages: "3YO-12YO", timing: "5PM TO 6PM", days: "TUESDAY" },
-  { ages: "3YO-12YO", timing: "5PM TO 6PM", days: "THURSDAY" },
-];
-
-const siliconOasis: ScheduleRow[] = [
-  { ages: "10YO-17YO", timing: "6PM TO 7:30PM", days: "TUESDAY" },
-  { ages: "10YO-17YO", timing: "6PM TO 7:30PM", days: "THURSDAY" },
+  { ages: "4YO-12YO", timing: "5:30PM", days: "TUESDAY" },
+  { ages: "4YO-12YO", timing: "5:30PM", days: "THURSDAY" },
 ];
 
 function DividerLabel({ children }: { children: React.ReactNode }) {
@@ -216,8 +222,14 @@ export default async function SchedulePage() {
                 <ScheduleGrid rows={downtownPrimary} />
                 <ScheduleGrid rows={downtownSecondary} />
               </div>
-              <div className="mx-auto mt-12 max-w-[670px]">
-                <ScheduleGrid rows={downtownElite} />
+            </section>
+
+            <section aria-labelledby="academic-city-heading">
+              <div id="academic-city-heading">
+                <LocationHeading>Academic City HCT</LocationHeading>
+              </div>
+              <div className="mx-auto mt-12 max-w-[880px]">
+                <ScheduleGrid rows={academicCity} />
               </div>
             </section>
 
@@ -227,15 +239,6 @@ export default async function SchedulePage() {
               </div>
               <div className="mx-auto mt-12 max-w-[880px]">
                 <ScheduleGrid rows={studioCity} />
-              </div>
-            </section>
-
-            <section aria-labelledby="silicon-oasis-heading">
-              <div id="silicon-oasis-heading">
-                <LocationHeading>Silicon Oasis</LocationHeading>
-              </div>
-              <div className="mx-auto mt-12 max-w-[880px]">
-                <ScheduleGrid rows={siliconOasis} />
               </div>
             </section>
           </div>

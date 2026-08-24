@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import mainSectionImage from "@/assets/images/mainsection.jpeg";
+import { photos } from "./content";
 import { Reveal, useParallax } from "./parts";
 
 /* Motion here uses the same reveal mechanism as the rest of the page: the visible
@@ -25,12 +26,29 @@ export function Hero() {
         className="absolute inset-0"
         style={{ scale: "1.12" }}
       >
+        {/* Two plates, one slot: the landscape frame crops badly at phone width, so a
+            portrait one takes over below md. Both sit inside the parallax box and both
+            keep `priority` — whichever is displayed is that device’s LCP. The `0px`
+            branch in each `sizes` is what keeps the hidden one cheap: a display:none
+            <img> is still fetched, but against a 0px slot the browser takes the
+            smallest srcset candidate instead of the full-width plate. A <picture>
+            would skip the fetch outright, but portrait1 carries an EXIF rotation flag
+            that only next/image's optimizer honours (see `photos` in content.ts) — a
+            bare <img> renders it sideways. */}
+        <Image
+          src={photos.portrait1.src}
+          alt={photos.portrait1.alt}
+          priority
+          sizes="(min-width: 768px) 0px, 100vw"
+          className="block h-full w-full object-cover object-center md:hidden"
+          draggable={false}
+        />
         <Image
           src={mainSectionImage}
           alt="Future Talents Academy players and coaches celebrating with medals and trophies"
           priority
-          sizes="100vw"
-          className="h-full w-full object-cover"
+          sizes="(min-width: 768px) 100vw, 0px"
+          className="hidden h-full w-full object-cover object-center md:block"
           draggable={false}
         />
       </div>
