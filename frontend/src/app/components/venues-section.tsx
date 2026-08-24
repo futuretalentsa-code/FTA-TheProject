@@ -87,7 +87,7 @@ export function VenuesSection() {
             </div>
             <p className="p-body" style={{ maxWidth: "40ch" }}>
               Three grounds across Dubai. Open one for the map, the address and
-              the number to call &mdash; or head straight to directions.
+              the number to call, or head straight to directions.
             </p>
           </div>
         </div>
