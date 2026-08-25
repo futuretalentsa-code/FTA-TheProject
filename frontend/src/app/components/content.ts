@@ -382,23 +382,23 @@ export type VenueLocation = {
 export const venues: VenueLocation[] = [
   {
     step: "01",
-    name: "Studio City",
-    address: "Polo Homes, Arabian Ranches, Dubai",
-    mapUrl: "https://maps.app.goo.gl/8wMcCX31CAagyPFd7",
-    coords: { lat: 25.1080423, lng: 55.3906462 },
-  },
-  {
-    step: "02",
-    name: "HCT Dubai, Academic City",
-    address: "Sheikh Zayed bin Hamdan Al Nahyan Street, Academic City, Dubai",
-    mapUrl: "https://maps.app.goo.gl/Jkhc6bVPvstihjDP9",
-    coords: { lat: 25.1080423, lng: 55.3906462 },
-  },
-  {
-    step: "03",
     name: "Downtown",
     address: "Al Ohood Street, Downtown Dubai, Dubai",
     mapUrl: "https://maps.app.goo.gl/keAu3oCwkxkianhD6",
     coords: { lat: 25.189598, lng: 55.280186 },
+  },
+  {
+    step: "02",
+    name: "Studio City",
+    address: "Polo Homes, Arabian Ranches, Dubai",
+    mapUrl: "https://maps.app.goo.gl/G6wVgUq3sucyoPD56",
+    coords: { lat: 25.037975, lng: 55.253265 },
+  },
+  {
+    step: "03",
+    name: "HCT Dubai, Academic City",
+    address: "Sheikh Zayed bin Hamdan Al Nahyan Street, Academic City, Dubai",
+    mapUrl: "https://maps.app.goo.gl/Jkhc6bVPvstihjDP9",
+    coords: { lat: 25.1080423, lng: 55.3906462 },
   },
 ];

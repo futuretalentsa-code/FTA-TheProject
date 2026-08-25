@@ -22,12 +22,20 @@ if (!SEED_ADMIN_PASSWORD) {
   throw new Error("SEED_ADMIN_PASSWORD is not set. Check frontend/.env.local");
 }
 
-const ADMINS = [
-  { name: "Rashid Al Falasi", email: "rashid@futuretalents.ae", position: "owner" as const },
-  { name: "Youssef Haddad", email: "youssef@futuretalents.ae", position: "head_coach" as const },
+// The academy's two real accounts. Names are placeholders pending the client's
+// preferred spelling; the email + position are final.
+const ADMINS: { name: string; email: string; position: "owner" | "head_coach" }[] = [
+  { name: "Academy Owner", email: "bouteldja.90@outlook.fr", position: "owner" },
+  { name: "Head Manager", email: "zekraouiabdou233@gmail.com", position: "head_coach" },
 ];
 
 async function main() {
+  if (ADMINS.length !== 2) {
+    throw new Error(
+      "ADMINS is not filled in. Add exactly two accounts (owner + head coach) to the ADMINS array above."
+    );
+  }
+
   await mongoose.connect(MONGODB_URI!);
 
   for (const admin of ADMINS) {
