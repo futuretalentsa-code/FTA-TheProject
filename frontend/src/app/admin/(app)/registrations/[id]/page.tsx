@@ -52,6 +52,10 @@ export default async function RegistrationDetail({ params }: { params: Promise<{
             <Field label="Relationship" value={<span style={{ textTransform: "capitalize" }}>{reg.guardian.relationship}</span>} />
             <Field label="Email" value={<a href={`mailto:${reg.guardian.email}`} style={{ color: "#a8842f" }}>{reg.guardian.email}</a>} />
             <Field label="Phone" value={<a href={`tel:${reg.guardian.phone.replace(/\s/g, "")}`} style={{ color: "#a8842f" }}>{reg.guardian.phone}</a>} />
+            <Field
+              label="Consent"
+              value={reg.consentedAt ? `Given ${formatDate(reg.consentedAt)}` : "Not recorded (sent before the consent box)"}
+            />
           </section>
         </div>
 

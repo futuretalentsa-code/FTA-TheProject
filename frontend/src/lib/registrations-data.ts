@@ -21,6 +21,7 @@ export type RegistrationRow = {
   previousTeam: { played: boolean; teamName: string | null };
   status: RegistrationStatus;
   createdAt: string;
+  consentedAt: string;
 };
 
 export type NoteView = { author: string; text: string; createdAt: string };
@@ -35,6 +36,7 @@ type LeanReg = {
   previousTeam?: { played?: boolean; teamName?: string };
   status?: RegistrationStatus;
   createdAt?: Date;
+  consentedAt?: Date;
   notes?: { author?: { name?: string } | unknown; text?: string; createdAt?: Date }[];
 };
 
@@ -58,6 +60,7 @@ function toRow(r: LeanReg): RegistrationRow {
     },
     status: r.status ?? "new",
     createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : "",
+    consentedAt: r.consentedAt ? new Date(r.consentedAt).toISOString() : "",
   };
 }
 

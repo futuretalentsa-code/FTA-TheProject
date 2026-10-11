@@ -326,6 +326,23 @@
   outline: none;
 }
 
+/* A field that needs another look: its underline holds the gold of focus, and the
+   note beneath speaks in the label's voice, so the warning stays in the palette */
+[data-proto] .p-input[aria-invalid="true"] {
+  border-color: var(--p-gold);
+}
+
+[data-proto] .p-field-note {
+  margin-top: 0.7rem;
+  font-family: var(--font-oswald), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--p-gold);
+}
+
 /* Phone field: dialling-code select + national number, sharing one baseline */
 [data-proto] .p-phone-row {
   display: flex;
@@ -461,6 +478,52 @@
 
 [data-proto] .p-choice[data-selected="true"] .p-choice-dot {
   background: var(--p-gold);
+}
+
+/* Consent checkbox: drawn in the form's own vocabulary, a hairline square that
+   fills gold when ticked, like the .p-choice dot. Still a real checkbox, so the
+   keyboard, screen readers and the global focus ring all work unchanged. */
+[data-proto] .p-check {
+  display: flex;
+  cursor: pointer;
+  /* Centred on the whole statement, however many lines it wraps to */
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--p-cream-70);
+  text-wrap: pretty;
+}
+
+[data-proto] .p-check input {
+  appearance: none;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid rgb(247 245 240 / 30%);
+  border-radius: 3px;
+  background: transparent center / 12px 12px no-repeat;
+  cursor: pointer;
+  transition:
+    border-color 500ms var(--p-ease),
+    background-color 200ms var(--p-ease);
+}
+
+/* Same measure as the .p-body small print under the button, so both wrap alike */
+[data-proto] .p-check span {
+  max-width: 68ch;
+}
+
+[data-proto] .p-check:hover input {
+  border-color: rgb(247 245 240 / 52%);
+}
+
+[data-proto] .p-check input:checked {
+  border-color: var(--p-gold);
+  background-color: var(--p-gold);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6l4.5-5' fill='none' stroke='%230a0908' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 /* Focus: one visible treatment everywhere */

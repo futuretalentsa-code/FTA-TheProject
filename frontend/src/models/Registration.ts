@@ -24,7 +24,7 @@ const registrationSchema = new Schema(
     player: {
       fullName: { type: String, required: true, trim: true, maxlength: 120 },
       dob: { type: Date, required: true },
-      age: { type: Number, required: true, min: 3, max: 99 },
+      age: { type: Number, required: true, min: 4, max: 18 },
     },
 
     previousTeam: {
@@ -37,6 +37,11 @@ const registrationSchema = new Schema(
       email: { type: String, required: true, trim: true, lowercase: true, maxlength: 200 },
       phone: { type: String, required: true, trim: true, maxlength: 40 },
     },
+
+    // When the guardian ticked the form's consent box. Required by the route for
+    // every new submission; absent on registrations made before the box existed
+    // (2026-10-11), so it is not `required` here.
+    consentedAt: { type: Date },
 
     status: {
       type: String,

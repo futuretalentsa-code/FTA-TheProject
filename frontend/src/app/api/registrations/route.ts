@@ -24,6 +24,7 @@ type Payload = {
   relationship?: unknown;
   email?: unknown;
   phone?: unknown;
+  consent?: unknown;
 };
 
 const isNonEmptyString = (v: unknown): v is string =>
@@ -32,6 +33,19 @@ const isNonEmptyString = (v: unknown): v is string =>
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // "+<dial code> <national number>", the shape the trial form submits.
 const PHONE_RE = /^\+\d{1,4} \d{4,14}$/;
+
+// The academy coaches ages 4 to 18, the same range the form's date picker allows.
+const MIN_AGE = 4;
+const MAX_AGE = 18;
+
+/** Whole years from a YYYY-MM-DD birth date to today. */
+function ageFrom(dob: Date) {
+  const now = new Date();
+  let age = now.getUTCFullYear() - dob.getUTCFullYear();
+  const m = now.getUTCMonth() - dob.getUTCMonth();
+  if (m < 0 || (m === 0 && now.getUTCDate() < dob.getUTCDate())) age -= 1;
+  return age;
+}
 
 /**
  * Public endpoint - the trial form POSTs here, no auth. Every rule the form enforces
@@ -64,11 +78,14 @@ export async function POST(request: Request) {
   if (isNonEmptyString(body.teamName) && body.teamName.trim().length > 120)
     errors.push("teamName must be 120 characters or fewer.");
 
-  const dobDate = typeof body.dob === "string" ? new Date(body.dob) : null;
-  if (!dobDate || Number.isNaN(dobDate.getTime())) errors.push("A valid dob is required.");
-
-  const age = Number(body.age);
-  if (!Number.isInteger(age) || age < 3 || age > 99) errors.push("age must be between 3 and 99.");
+  const dobDate =
+    typeof body.dob === "string" && /^\d{4}-\d{2}-\d{2}$/.test(body.dob) ? new Date(body.dob) : null;
+  // The stored age is worked out from the date of birth here, never taken from the
+  // client, so the two can't disagree. `body.age` is ignored.
+  const age = dobDate && !Number.isNaN(dobDate.getTime()) ? ageFrom(dobDate) : null;
+  if (age === null) errors.push("A valid date of birth is required.");
+  else if (age < MIN_AGE || age > MAX_AGE)
+    errors.push(`We train players aged ${MIN_AGE} to ${MAX_AGE}. Please check the date of birth.`);
 
   const played =
     body.hasPreviousTeam === "yes" ? true : body.hasPreviousTeam === "no" ? false : null;
@@ -81,6 +98,9 @@ export async function POST(request: Request) {
     errors.push("A valid email is required.");
   if (!isNonEmptyString(body.phone) || !PHONE_RE.test(body.phone.trim()))
     errors.push("A valid phone number is required (country code, then the number).");
+  // Strictly true, not truthy: the consent box must have been ticked.
+  if (body.consent !== true)
+    errors.push("Please tick the consent box to agree to how we use these details.");
 
   if (errors.length > 0) {
     return Response.json({ error: "Validation failed.", details: errors }, { status: 400 });
@@ -116,6 +136,8 @@ export async function POST(request: Request) {
         email: (body.email as string).trim(),
         phone: (body.phone as string).trim(),
       },
+      // Server time, not the client's: the record of when consent was given.
+      consentedAt: new Date(),
     });
 
     return Response.json({ ok: true }, { status: 201 });

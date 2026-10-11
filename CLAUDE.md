@@ -146,6 +146,10 @@ Two limits of the in-memory design, both fine today and both worth knowing befor
 
 Two fields carry more logic than their single stored string suggests:
 
+**Consent is required (added 2026-10-11).** The form ends with a required checkbox (`.p-check`): the submitter agrees to the academy storing the details and contacting them about the trial. The "By submitting this form…" line under the Submit button stays as it is. The route rejects anything but `consent === true` and stamps `consentedAt` with server time; the dashboard detail page shows it under Guardian. It is not `required` in the schema because registrations from before the box have no value. No privacy policy page exists yet, so the checkbox links to nothing.
+
+**Ages are 4 to 18, inclusive (2026-10-11).** The date picker's `min`/`max` only offer birthdays in that range; the Age field is read-only and filled only once the date is complete and in range, because a date input reports every keystroke of the year (`0002`, `0019`…) and the old code showed ages like 2024 mid-typing. The out-of-range message appears the moment the date is complete, gated on the year having four real digits (≥ 1000) so the partial years never flash it. The route ignores the client's `age` and works it out from `dob` itself, rejecting anything outside 4 to 18; the schema's `min`/`max` match.
+
 - **Phone** — a country `<select>` (`components/country-codes.ts`, keyed by ISO because `+1` and `+7` each cover two countries) plus a digits-only national number, rejoined at submit into one `"+971 501234567"` string. A leading trunk `0` is stripped. The select is laid transparent over a face showing flag + code, so its dropdown can carry full country names while the closed control stays narrow.
 - **Relationship** — `mom` / `dad` / `other`; picking "other" reveals a free-text box and **stores the word itself** (`"uncle"`), never the literal `"other"`. So the dashboard renders `guardian.relationship` as-is, and no schema change or migration was needed.
 

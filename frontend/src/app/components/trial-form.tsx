@@ -4,15 +4,34 @@ import { FormEvent, useState } from "react";
 
 import { COUNTRIES, DEFAULT_COUNTRY_ISO, countryFor } from "./country-codes";
 
-/* Age from a YYYY-MM-DD string, computed client-side as the DOB is entered. */
-function calculateAge(dateOfBirth: string) {
-  if (!dateOfBirth) return "";
+/* The academy coaches ages 4 to 18; the API enforces the same range. */
+const MIN_AGE = 4;
+const MAX_AGE = 18;
+
+const toIsoDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+/* The date picker's limits: the oldest birthday still aged 18 today (the day after
+   turning 19), and the youngest birthday already aged 4. */
+function birthDateBounds() {
+  const now = new Date();
+  const oldest = new Date(now.getFullYear() - MAX_AGE - 1, now.getMonth(), now.getDate() + 1);
+  const youngest = new Date(now.getFullYear() - MIN_AGE, now.getMonth(), now.getDate());
+  return { min: toIsoDate(oldest), max: toIsoDate(youngest) };
+}
+
+/* Age from a YYYY-MM-DD string, or null until the date is a complete one inside the
+   4 to 18 range. A date input reports each keystroke of the year ("0002", "0019",
+   "0198"…), so only an in-range result is ever shown. */
+function calculateAge(dateOfBirth: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateOfBirth)) return null;
   const birth = new Date(`${dateOfBirth}T00:00:00`);
+  if (Number.isNaN(birth.getTime())) return null;
   const now = new Date();
   let age = now.getFullYear() - birth.getFullYear();
   const m = now.getMonth() - birth.getMonth();
   if (m < 0 || (m === 0 && now.getDate() < birth.getDate())) age -= 1;
-  return age >= 0 ? String(age) : "";
+  return age >= MIN_AGE && age <= MAX_AGE ? age : null;
 }
 
 /* The country code lives in its own select, so the number field is digits only. A
@@ -60,17 +79,18 @@ export function TrialForm() {
   const [relationship, setRelationship] = useState<"mom" | "dad" | "other" | "">("");
   const [otherRelationship, setOtherRelationship] = useState("");
   const [dateOfBirth, setDateOfBirth] = useState("");
-  const [age, setAge] = useState("");
   const [countryIso, setCountryIso] = useState(DEFAULT_COUNTRY_ISO);
   const [phone, setPhone] = useState("");
+  const [consent, setConsent] = useState(false);
   const [submit, setSubmit] = useState<SubmitState>({ phase: "idle" });
 
   const selectedCountry = countryFor(countryIso);
-
-  function handleDateChange(value: string) {
-    setDateOfBirth(value);
-    setAge(calculateAge(value));
-  }
+  const age = calculateAge(dateOfBirth);
+  const dobBounds = birthDateBounds();
+  // Shown the moment the date is complete. The year must have four real digits
+  // first, so the partial years a date input reports mid-typing ("0002",
+  // "0201"…) never flash the message.
+  const dobError = Number(dateOfBirth.slice(0, 4)) >= 1000 && age === null;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,7 +100,7 @@ export function TrialForm() {
     const payload = {
       fullName: data.get("fullName"),
       dob: data.get("dateOfBirth"),
-      age: data.get("age"),
+      age,
       hasPreviousTeam: data.get("hasPreviousTeam"),
       teamName: data.get("teamName"),
       // "Other" stores the word itself ("uncle"), not the literal "other";
@@ -90,6 +110,7 @@ export function TrialForm() {
       email: data.get("parentEmail"),
       // Rejoined here so the API and dashboard still see one phone string.
       phone: `${countryFor(countryIso)?.dial ?? ""} ${phone}`,
+      consent,
     };
 
     setSubmit({ phase: "submitting" });
@@ -115,9 +136,9 @@ export function TrialForm() {
       setRelationship("");
       setOtherRelationship("");
       setDateOfBirth("");
-      setAge("");
       setPhone("");
       setCountryIso(DEFAULT_COUNTRY_ISO);
+      setConsent(false);
       setSubmit({ phase: "success" });
     } catch {
       setSubmit({
@@ -163,11 +184,19 @@ export function TrialForm() {
                 id="dateOfBirth"
                 name="dateOfBirth"
                 type="date"
-                max={new Date().toISOString().split("T")[0]}
+                min={dobBounds.min}
+                max={dobBounds.max}
                 value={dateOfBirth}
-                onChange={(e) => handleDateChange(e.target.value)}
+                onChange={(e) => setDateOfBirth(e.target.value)}
+                aria-invalid={dobError}
+                aria-describedby={dobError ? "dateOfBirthError" : undefined}
                 required
               />
+              {dobError && (
+                <p id="dateOfBirthError" className="p-field-note">
+                  We train players aged {MIN_AGE} to {MAX_AGE}. Please check the date of birth.
+                </p>
+              )}
             </div>
 
             <div>
@@ -178,13 +207,11 @@ export function TrialForm() {
                 className="p-input"
                 id="age"
                 name="age"
-                type="number"
-                min="3"
-                max="99"
-                placeholder="Age"
-                value={age}
-                onChange={(e) => setAge(e.target.value)}
-                required
+                type="text"
+                placeholder="From date of birth"
+                value={age ?? ""}
+                readOnly
+                tabIndex={-1}
               />
             </div>
 
@@ -404,6 +431,22 @@ export function TrialForm() {
               {submit.message}
             </div>
           )}
+          {/* Required consent to how the academy uses these details. The route
+              enforces it too. */}
+          <label className="p-check" htmlFor="consent">
+            <input
+              id="consent"
+              name="consent"
+              type="checkbox"
+              checked={consent}
+              onChange={(event) => setConsent(event.target.checked)}
+              required
+            />
+            <span>
+              I consent to Future Talents Academy storing the details in this form and using
+              them to contact me about this trial.
+            </span>
+          </label>
           <button
             type="submit"
             className="p-btn p-btn-primary rounded-full transition-all duration-500 ease-out hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
