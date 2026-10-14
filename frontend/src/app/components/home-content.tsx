@@ -17,6 +17,10 @@ import { commitments, testimonials, tickerItems } from "./content";
    scroll, sticky header and footer, and is the only place [data-proto] is set, so
    the dark/gold look never reaches the admin dashboard. */
 
+/* Hidden until the client sends real parent testimonials. Put the quotes in
+   `testimonials` (content.ts), then flip this to true. */
+const SHOW_TESTIMONIALS = false;
+
 export function HomeContent({ contact }: { contact: ContactInfo }) {
   return (
     <MarketingShell contact={contact}>
@@ -28,7 +32,7 @@ export function HomeContent({ contact }: { contact: ContactInfo }) {
         <EliteBand />
         <VenuesSection />
         <Gallery />
-        <Testimonials />
+        {SHOW_TESTIMONIALS && <Testimonials />}
         <ContactCTA />
       </main>
     </MarketingShell>
