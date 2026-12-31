@@ -64,6 +64,7 @@ export function Sidebar({
   const isCoaches = pathname.startsWith("/admin/coaches");
   const isSponsors = pathname.startsWith("/admin/sponsors");
   const isSettings = pathname.startsWith("/admin/settings");
+  const isProfile = pathname.startsWith("/admin/profile");
 
   return (
     <aside className="a-sidebar">
@@ -114,7 +115,12 @@ export function Sidebar({
       </nav>
 
       <div className="a-sb-foot">
-        <div className="a-acct">
+        <Link
+          href="/admin/profile"
+          className={`a-acct${isProfile ? " active" : ""}`}
+          aria-current={isProfile ? "page" : undefined}
+          title="Your account"
+        >
           <span className="a-av av-gold">
             {name
               .split(/\s+/)
@@ -127,7 +133,7 @@ export function Sidebar({
             <b>{name}</b>
             <span>{POSITION_LABEL[position] ?? position}</span>
           </span>
-        </div>
+        </Link>
       </div>
     </aside>
   );

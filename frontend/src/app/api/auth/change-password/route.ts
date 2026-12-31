@@ -68,13 +68,15 @@ export async function POST(request: Request) {
   user.forcePasswordChange = false;
   await user.save();
 
-  // Re-issue the session so the "must change password" flag is cleared.
+  // Re-issue the session so the "must change password" flag is cleared. `sst` is
+  // carried over, not reset: a change from the account page happens mid-session and
+  // must not restart the 8-hour absolute cap.
   const token = await signSession({
     sub: String(user._id),
     name: user.name,
     position: user.position,
     pwc: false,
-    sst: Math.floor(Date.now() / 1000),
+    sst: session.sst,
   });
   const store = await cookies();
   store.set(SESSION_COOKIE, token, sessionCookieOptions());

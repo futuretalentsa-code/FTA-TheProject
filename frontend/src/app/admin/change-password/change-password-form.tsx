@@ -4,14 +4,21 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { Spinner } from "../spinner";
 
-export function ChangePasswordForm() {
+/* Shared by the forced first-login screen and the account page. `inline` is the
+   account-page mode: stay on the page and confirm, instead of moving on to the
+   dashboard the way the first-login step does. */
+export function ChangePasswordForm({ inline = false }: { inline?: boolean }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    // Captured before the first await: React nulls currentTarget afterwards.
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setSaved(false);
     const currentPassword = String(data.get("currentPassword") || "");
     const newPassword = String(data.get("newPassword") || "");
     const confirm = String(data.get("confirm") || "");
@@ -51,6 +58,13 @@ export function ChangePasswordForm() {
         setBusy(false);
         return;
       }
+      if (inline) {
+        form.reset();
+        setSaved(true);
+        setBusy(false);
+        router.refresh();
+        return;
+      }
       router.push("/admin");
       router.refresh();
     } catch {
@@ -64,6 +78,15 @@ export function ChangePasswordForm() {
       {error && (
         <div className="a-error" role="alert">
           {error}
+        </div>
+      )}
+      {saved && (
+        <div
+          role="status"
+          className="a-body"
+          style={{ padding: "10px 14px", border: "1px solid #cfe6d4", background: "var(--a-green-t)", color: "#2f6a3d", borderRadius: "var(--a-radius-md)" }}
+        >
+          Password updated.
         </div>
       )}
       <div>
@@ -118,11 +141,11 @@ export function ChangePasswordForm() {
         className="a-btn a-btn-primary"
         type="submit"
         disabled={busy}
-        style={{ width: "100%", marginTop: 4 }}
+        style={inline ? { alignSelf: "flex-start", marginTop: 4 } : { width: "100%", marginTop: 4 }}
         aria-busy={busy}
       >
         {busy && <Spinner />}
-        {busy ? "Saving…" : "Save & continue"}
+        {busy ? "Saving…" : inline ? "Update password" : "Save & continue"}
       </button>
     </form>
   );

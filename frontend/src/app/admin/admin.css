@@ -253,7 +253,10 @@
 [data-admin] .a-nav .a-ct { margin-left: auto; font-weight: 700; font-size: 11px; min-width: 20px; height: 18px; padding: 0 6px; display: grid; place-items: center; border-radius: var(--a-radius-pill, 999px); background: var(--a-blue); color: #fff; }
 [data-admin] .a-nav .a-soon { margin-left: auto; font-family: var(--font-oswald), sans-serif; font-size: 8.5px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--a-sb-muted); }
 [data-admin] .a-sb-foot { padding: 12px; border-top: 1px solid var(--a-sb-border); }
-[data-admin] .a-acct { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--a-radius-sm); width: 100%; }
+[data-admin] .a-acct { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--a-radius-sm); width: 100%; transition: background-color var(--a-t) ease; }
+[data-admin] .a-acct:hover { background: rgba(247, 245, 240, 0.05); }
+[data-admin] .a-acct.active { background: var(--a-sidebar-2); }
+[data-admin] .a-acct.active .m b { color: var(--a-gold); }
 [data-admin] .a-acct .m { min-width: 0; line-height: 1.25; }
 [data-admin] .a-acct .m b { font-weight: 600; font-size: 13px; display: block; }
 [data-admin] .a-acct .m span { font-size: 11px; color: var(--a-sb-muted); }

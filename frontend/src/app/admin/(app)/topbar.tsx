@@ -10,6 +10,7 @@ function sectionFromPath(pathname: string): string {
   if (pathname.startsWith("/admin/coaches")) return "Coaches";
   if (pathname.startsWith("/admin/sponsors")) return "Sponsors";
   if (pathname.startsWith("/admin/settings")) return "Settings";
+  if (pathname.startsWith("/admin/profile")) return "Your account";
   return "Overview";
 }
 
